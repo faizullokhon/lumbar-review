@@ -1,0 +1,14 @@
+{
+  "name": "lumbar-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive clinical evidence review dashboard",
+  "scripts": {
+    "build": "node build-content.mjs",
+    "check": "node --check app.js && node --check data.js"
+  },
+  "devDependencies": {
+    "marked": "17.0.5"
+  }
+}
