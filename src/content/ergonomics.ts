@@ -26,7 +26,7 @@ export const ergonomics: GuideTopic[] = [
       en: 'Workplace guidance and comfort. A 2012 review of five chair studies found less discomfort with adjustable chairs plus training, but only one study took place in an office.',
       ru: 'Рекомендации по рабочему месту и удобство. В обзоре 2012 года (пять исследований) регулируемые кресла вместе с обучением уменьшали дискомфорт, но в офисе проводилось только одно из них.',
     },
-    grade: 'mixed',
+    grade: 'insufficient',
     refs: ['chair-2012', 'hse-dse', 'aaos-desk'],
   },
   {
@@ -415,7 +415,7 @@ export const ergonomics: GuideTopic[] = [
       },
       {
         en: 'Sit down or walk before 30 minutes of standing still is up.',
-        ru: 'Если стоите неподвижно, садитесь или пройдитесь, пока не прошло 30 минут.',
+        ru: 'Если стоите неподвижно, садитесь или пройдитесь, не дожидаясь, пока пройдёт 30 минут.',
       },
       {
         en: 'Wear comfortable shoes and shift your weight from foot to foot.',

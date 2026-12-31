@@ -1,3 +1,16 @@
 node_modules/
+dist/
 .DS_Store
 .vercel/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+# private medical data must never be committed
+*.lumbar
+lumbar-backup-*
+lumbar-record*
+*private*
+*.dcm
+*.bmp

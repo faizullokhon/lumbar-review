@@ -22,7 +22,7 @@
   --bone: #cfc6b1; --bone-line: #8c8268; --disc: #6fb0d6; --disc-strong: #92c9e8; --disc-soft: #17303f; --nerve: #e0b050; --canal: #22343a;
   --back: #2f9cc4; --leg: #d9742f;
   --danger: #f4a197; --on-danger: #2c0a07; --danger-soft: #3b1e1b; --warn: #ecc673; --warn-soft: #352a10; --ok: #8fd0a2; --ok-soft: #17301e;
-  --fig-body: #a9c4cc; --fig-far: #56707a; --fig-bone: #efe7d5; --fig-disc: #4f97c2; --fig-prop: #4a5c60; --fig-line: #dfe9e7;
+  --fig-body: #a9c4cc; --fig-far: #56707a; --fig-bone: #efe7d5; --fig-disc: #4f97c2; --fig-prop: #4a5c60; --fig-line: #dfe9e7; --fig-edge: #162125;
   --shadow: 0 1px 2px #0006, 0 8px 24px #0005;
   color-scheme: dark;
 }

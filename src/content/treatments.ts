@@ -1,7 +1,6 @@
 import type { Treatment } from './types';
 
-/* General information. Categories of medicine only, with no doses and no personal advice.
-   NICE NG59 was updated in July 2026. Its page could not be opened, and secondary sources report that the parts used here did not change. */
+/* General information. Categories of medicine only, with no doses and no personal advice. */
 export const treatments: Treatment[] = [
   // Active care
   {
@@ -40,12 +39,12 @@ export const treatments: Treatment[] = [
       ru: 'Регулярные занятия с человеком, который учит движениям и подбирает их под вас. Занятия бывают индивидуальными и групповыми.',
     },
     benefit: {
-      en: 'A Cochrane review of 249 trials found that exercise eased long-lasting back pain by about 15 points out of 100 compared with no treatment or usual care.',
-      ru: 'В обзоре Cochrane (249 исследований) упражнения уменьшали длительную боль в спине примерно на 15 баллов из 100 по сравнению с отсутствием лечения или обычной помощью.',
+      en: 'A Cochrane review of 249 trials found that exercise eased long-lasting back pain by about 15 points out of 100 compared with no treatment, usual care or placebo.',
+      ru: 'В обзоре Cochrane (249 исследований) упражнения уменьшали длительную боль в спине примерно на 15 баллов из 100 по сравнению с отсутствием лечения, обычной помощью или плацебо.',
     },
     limits: {
-      en: 'The gain in daily function was smaller, about 7 points. The type you keep doing is the best type to choose. Exercise has not been shown to change a disc on MRI.',
-      ru: 'Повседневные возможности улучшались меньше, примерно на 7 баллов. Лучше выбрать те упражнения, которые вы готовы делать долго. Что упражнения меняют диск на МРТ, не доказано.',
+      en: 'The gain in daily function was smaller, about 7 points, which is less than the authors count as important. The type you keep doing is the best type to choose. Exercise has not been shown to change a disc on MRI.',
+      ru: 'Повседневные возможности улучшались меньше, примерно на 7 баллов, и авторы не считают такую разницу существенной. Лучше выбрать те упражнения, которые вы готовы делать долго. Что упражнения меняют диск на МРТ, не доказано.',
     },
     risks: {
       en: 'Mostly soreness or a brief flare. Cost and travel can get in the way.',
@@ -128,11 +127,11 @@ export const treatments: Treatment[] = [
     },
     limits: {
       en: 'The evidence is of low or very low certainty and mostly covers general back pain. Long-term benefit is unclear. WHO lists massage as something that may be offered along with active care.',
-      ru: 'Достоверность данных низкая или очень низкая, и относятся они в основном к общей боли в спине. Долгосрочная польза неясна. ВОЗ допускает массаж как дополнение к активной помощи.',
+      ru: 'Достоверность данных низкая или очень низкая, и относятся они в основном к обычной боли в спине. Долгосрочная польза неясна. ВОЗ допускает массаж как дополнение к активной помощи.',
     },
     risks: {
       en: 'Soreness for a day or two. Regular paid sessions can replace the exercise that helps longer.',
-      ru: 'Болезненность в течение дня-двух. Постоянные платные сеансы иногда вытесняют упражнения, а их эффект держится дольше.',
+      ru: 'Болезненность в течение дня-двух. Постоянные платные сеансы иногда вытесняют упражнения, у которых эффект держится дольше.',
     },
     grade: 'mixed',
     ask: {
@@ -155,7 +154,7 @@ export const treatments: Treatment[] = [
     },
     limits: {
       en: 'In acute back pain, a Cochrane overview found that it probably makes no difference to function compared with placebo. Benefit for disc-related leg pain is uncertain. The click is not a disc or bone going back into place.',
-      ru: 'По данным сводного обзора Cochrane, при острой боли в спине она, вероятно, влияет на повседневные возможности не больше, чем плацебо. Польза при боли в ноге из-за диска под вопросом. Щелчок не означает, что диск или позвонок встал на место.',
+      ru: 'По данным сводного обзора Cochrane, при острой боли в спине они, вероятно, влияют на повседневные возможности не больше, чем плацебо. Польза при боли в ноге из-за диска под вопросом. Щелчок не означает, что диск или позвонок встал на место.',
     },
     risks: {
       en: 'Soreness is common. Serious harm is rare, and nobody knows exactly how rare. Avoid it if you have new weakness, numbness or symptoms that are getting worse, until you have been examined.',
@@ -178,7 +177,7 @@ export const treatments: Treatment[] = [
     },
     benefit: {
       en: 'In a 2024 trial of 220 people with long-lasting sciatica from a disc, it reduced leg pain and disability more than sham needling. The difference was measured at 4 weeks and was still present, though smaller, at 52.',
-      ru: 'В исследовании 2024 года (220 человек с длительным ишиасом из-за диска) оно уменьшило боль в ноге и ограничения сильнее, чем имитация. Разницу измерили через 4 недели, через 52 недели она сохранялась, но стала меньше.',
+      ru: 'В исследовании 2024 года (220 человек с длительным ишиасом из-за диска) через 4 недели оно уменьшило боль в ноге и ограничения сильнее, чем имитация. Через 52 недели разница сохранялась, но стала меньше.',
     },
     limits: {
       en: 'Sources disagree. That trial came from one country and needs repeating, and NICE advises against acupuncture for back pain and sciatica. It does not repair a disc.',
@@ -247,7 +246,7 @@ export const treatments: Treatment[] = [
     grade: 'unsupported',
     ask: {
       en: 'Would the money for a device be better spent on a few supervised sessions?',
-      ru: 'Не лучше ли потратить деньги на несколько занятий со специалистом, чем на прибор?',
+      ru: 'Может быть, разумнее потратить эти деньги на несколько занятий со специалистом?',
     },
     refs: ['who-lbp-2023', 'nice-ng59'],
   },
@@ -318,8 +317,8 @@ export const treatments: Treatment[] = [
       ru: 'Одно пилотное исследование дало обнадёживающий сигнал: из 13 человек, которые сочетали стол с физиотерапией, операции избежали 10, а в контрольной группе только двое.',
     },
     limits: {
-      en: 'Only 24 people were randomised, so the result could easily be chance. Larger trials of traction, which works in a similar way, found little or no benefit.',
-      ru: 'Рандомизировали всего 24 человека, поэтому результат вполне может быть случайным. Более крупные исследования вытяжения, похожего по принципу, пользы почти не нашли.',
+      en: 'Only 24 people were randomised, so the result could easily be chance, and pain and disability did not differ between the groups. Larger trials of traction, which works in a similar way, found little or no benefit.',
+      ru: 'Рандомизировали всего 24 человека, поэтому результат вполне может быть случайным, а боль и ограничения в группах не различались. Более крупные исследования вытяжения, похожего по принципу, пользы почти не нашли.',
     },
     risks: {
       en: 'Being upside down raises pressure in the eyes and can affect blood pressure. It is a poor idea with glaucoma, heart disease or uncontrolled blood pressure. Falls happen when getting on and off.',
@@ -507,8 +506,8 @@ export const treatments: Treatment[] = [
       ru: 'Врач вводит кортикостероид, часто вместе с местным анестетиком, в пространство вокруг нервных корешков, обычно под контролем визуализации.',
     },
     benefit: {
-      en: 'The American Academy of Neurology (AAN) concluded in 2025 that injections can modestly reduce leg pain and disability from a root problem for up to about three months.',
-      ru: 'Американская академия неврологии (AAN) в 2025 году пришла к выводу, что при поражении корешка инъекции могут умеренно уменьшить боль в ноге и ограничения примерно на срок до трёх месяцев.',
+      en: 'The American Academy of Neurology (AAN) concluded in 2025 that injections can modestly reduce pain and disability from a nerve root problem for up to about three months.',
+      ru: 'Американская академия неврологии (AAN) в 2025 году пришла к выводу, что при поражении корешка инъекции могут умеренно уменьшить боль и ограничения на срок примерно до трёх месяцев.',
     },
     limits: {
       en: 'Experts disagree. A BMJ panel in 2025 strongly advised against these injections for spine pain that has lasted three months or longer, because 81 trials showed little or no gain over sham. The AAN pooled a broader set of nerve root studies and found its benefit in the short term. The BMJ looked only at chronic pain, with sham as a key comparison. A US pain medicine society has published a critique of the BMJ work. Neither source shows lasting pain relief.',
@@ -545,7 +544,7 @@ export const treatments: Treatment[] = [
       en: 'Infection, a tear in the dural sac, nerve injury, a new herniation or another operation. Rapidly growing weakness or cauda equina symptoms are a separate, urgent matter.',
       ru: 'Инфекция, повреждение дурального мешка, травма нерва, повторная грыжа или ещё одна операция. Быстро нарастающая слабость или признаки синдрома конского хвоста требуют срочной помощи, это отдельная ситуация.',
     },
-    grade: 'mixed',
+    grade: 'moderate',
     ask: {
       en: 'Do my symptoms, examination and scan point to the same root, and what happens if I wait another six weeks?',
       ru: 'Указывают ли мои симптомы, осмотр и снимок на один корешок и что будет, если подождать ещё шесть недель?',
@@ -595,7 +594,7 @@ export const treatments: Treatment[] = [
     },
     limits: {
       en: 'A review of trials did not find reliable relief of back pain. It is not a treatment for a disc.',
-      ru: 'Обзор исследований не нашёл надёжного облегчения боли в спине. Диск он не лечит.',
+      ru: 'Обзор исследований не подтвердил, что он надёжно облегчает боль в спине. Диск он не лечит.',
     },
     risks: {
       en: 'Too much raises calcium in the blood and can harm the kidneys.',
@@ -698,7 +697,7 @@ export const treatments: Treatment[] = [
       ru: 'Жёлтое вещество из куркумы. В добавках его гораздо больше, чем в еде.',
     },
     benefit: {
-      en: 'As a spice it is tasty. For disc-related pain, no established benefit.',
+      en: 'As a spice it is tasty. For disc-related pain, no benefit has been established.',
       ru: 'Как приправа куркума хороша. При боли из-за диска польза не установлена.',
     },
     limits: {

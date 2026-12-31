@@ -5,7 +5,7 @@ import { Refs } from '../components/Refs';
 import { Tabs } from '../components/Tabs';
 import { Btn, Dialog, Empty, Head, IconBtn, LinkBtn, Notice, Section } from '../components/ui';
 import { exercises } from '../content/exercises';
-import type { Dose, Exercise, T } from '../content/types';
+import type { Dose, Exercise, T, Video } from '../content/types';
 import videosJson from '../content/videos.json';
 import { useI18n } from '../lib/i18n';
 import { categoryWords, equipmentWords } from '../lib/labels';
@@ -55,7 +55,7 @@ function MySession() {
     <p className="small muted">{tr('Lumbar never raises the difficulty for you. When a movement has felt easy for two or three sessions, change one thing: a few more repetitions, or the harder version.', 'Lumbar не повышает сложность сам. Если две-три тренировки подряд легко, измените что-то одно: добавьте несколько повторов или возьмите вариант сложнее.')}</p></div>;
 }
 function Detail({ e }: { e: Exercise }) {
-  const { lang, t, tr } = useI18n(); const s = useStore((x) => x.settings); const [play, setPlay] = useState(true); const fav = s.favourites.includes(e.id); const vids = useMemo(() => videosJson.filter((v) => v.exercises.includes(e.id)), [e.id]);
+  const { lang, t, tr } = useI18n(); const s = useStore((x) => x.settings); const [play, setPlay] = useState(true); const fav = s.favourites.includes(e.id); const vids = useMemo(() => (videosJson as Video[]).filter((v) => v.exercises.includes(e.id)), [e.id]);
   return <article><p className="small"><a href={href('exercises')}>{tr('All exercises', 'Все упражнения')}</a></p><Head title={t(e.name)} lead={t(e.purpose)} />
     {isLocked(e, s.approved) && <div style={{ marginBottom: 20 }}><Notice kind="warn"><p><strong>{tr('Ask a clinician first.', 'Сначала спросите специалиста.')}</strong> {t(e.caution)}</p></Notice></div>}
     <div className="split"><div className="stack"><div className="plate"><Figure pose={e.pose} playing={play} lang={lang} /></div><div className="row"><Btn kind="quiet" onClick={() => setPlay(!play)}>{play ? tr('Pause the drawing', 'Остановить рисунок') : tr('Play the drawing', 'Запустить рисунок')}</Btn></div>

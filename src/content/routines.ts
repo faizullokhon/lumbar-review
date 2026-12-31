@@ -89,7 +89,7 @@ export const routineTemplates: RoutineTemplate[] = [
   {
     id: 'wake-first-meal',
     period: 'after-waking',
-    title: { en: 'Eat your first meal', ru: 'Поешьте в первый раз' },
+    title: { en: 'Eat your first meal', ru: 'Первый приём пищи' },
     detail: {
       en: 'Have a proper meal with some protein, whole grains or vegetables. This is your breakfast, whatever the clock says.',
       ru: 'Поешьте как следует: белок, цельные крупы, овощи. Это ваш завтрак, что бы ни показывали часы.',
@@ -185,7 +185,7 @@ export const routineTemplates: RoutineTemplate[] = [
   {
     id: 'during-first-break',
     period: 'during',
-    title: { en: 'Stand up for the first break', ru: 'Встаньте на первую паузу' },
+    title: { en: 'Stand up for the first break', ru: 'Первая пауза: встаньте' },
     detail: {
       en: 'Stand, take a few steps, and do five easy back bends if they feel good. Repeat a short break like this about every half hour.',
       ru: 'Встаньте, сделайте несколько шагов и, если это приятно, пять лёгких прогибов назад. Повторяйте такую короткую паузу примерно раз в полчаса.',
@@ -215,7 +215,7 @@ export const routineTemplates: RoutineTemplate[] = [
   {
     id: 'during-hinge',
     period: 'during',
-    title: { en: 'Move your hips', ru: 'Дайте работу бёдрам' },
+    title: { en: 'Move your hips', ru: 'Разомните таз и ноги' },
     detail: {
       en: 'Do eight sit-to-stands from your chair, or eight slow hip hinges beside the desk.',
       ru: 'Восемь раз встаньте со стула и сядьте или сделайте восемь медленных наклонов в тазобедренных суставах рядом со столом.',
@@ -237,7 +237,7 @@ export const routineTemplates: RoutineTemplate[] = [
     },
     why: {
       en: 'Changing between sitting and standing helps more than either one alone. Standing still for more than half an hour can also bring on back discomfort.',
-      ru: 'Чередовать стул и ноги полезнее, чем выбирать что-то одно. Если стоять неподвижно дольше получаса, спина тоже может заныть.',
+      ru: 'Чередовать работу сидя и стоя полезнее, чем выбирать что-то одно. Если стоять неподвижно дольше получаса, спина тоже может заныть.',
     },
     offsetMin: 190, anchor: 'shiftStart', durationMin: 10, kind: 'walk',
     refs: ['standing-2022', 'sitstand-2018'], exerciseIds: [],
@@ -294,14 +294,14 @@ export const routineTemplates: RoutineTemplate[] = [
   {
     id: 'middle-mobility',
     period: 'middle',
-    title: { en: 'Open up your hips and chest', ru: 'Раскройте бёдра и грудную клетку' },
+    title: { en: 'Open up your hips and chest', ru: 'Растяните бёдра и раскройте грудную клетку' },
     detail: {
       en: 'Do one gentle hip flexor stretch on each side, then a chest opener in a doorway. Breathe normally.',
       ru: 'Один раз мягко растяните сгибатели бедра с каждой стороны, затем раскройте грудную клетку в дверном проёме. Дышите свободно.',
     },
     why: {
       en: 'These undo hours in one shape and usually feel good. They are comfort-based, and nobody has shown that they change a disc.',
-      ru: 'После нескольких часов в одной позе это обычно приятно. Цель здесь комфорт, влияние на диск никто не показал.',
+      ru: 'После нескольких часов в одной позе это обычно приятно. Это делается ради комфорта, влияния на диск никто не показал.',
     },
     offsetMin: 330, anchor: 'shiftStart', durationMin: 4, kind: 'mobility',
     refs: ['waongenngarm-2018'], exerciseIds: ['hip-flexor-stretch', 'chest-opener'],

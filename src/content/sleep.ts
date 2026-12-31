@@ -218,7 +218,7 @@ export const sleepGuide: GuideTopic[] = [
       en: 'A lab study of 12 healthy sleepers found that a large dose taken six hours before bed cut measured sleep by about an hour. It was small and did not include night workers or people with back pain.',
       ru: 'В лабораторном исследовании с 12 здоровыми участниками большая доза за шесть часов до сна сократила измеренный сон примерно на час. Участников было мало, работающих ночью и людей с болью в спине среди них не было.',
     },
-    grade: 'mixed',
+    grade: 'moderate',
     refs: ['drake-caffeine-2013'],
   },
   {
@@ -346,7 +346,7 @@ export const sleepGuide: GuideTopic[] = [
       en: 'One double-blind trial of 313 adults with long-lasting back pain, over 90 days. People with pain going down the leg were not included, so it may not fit you exactly.',
       ru: 'Одно двойное слепое исследование: 313 взрослых с длительной болью в спине, 90 дней наблюдения. Людей с болью, отдающей в ногу, в него не включали, поэтому к вам оно может подходить не полностью.',
     },
-    grade: 'mixed',
+    grade: 'insufficient',
     refs: ['kovacs-mattress-2003'],
   },
   {
@@ -394,8 +394,8 @@ export const sleepGuide: GuideTopic[] = [
     },
     points: [
       {
-        en: 'A workable compromise is to go to bed around 2 to 4 AM and get up around noon.',
-        ru: 'Удобный компромисс: ложиться между 2 и 4 часами ночи и вставать около полудня.',
+        en: 'A workable compromise is to go to bed around 3 or 4 AM and get up around noon.',
+        ru: 'Удобный компромисс: ложиться около 3 или 4 часов ночи и вставать около полудня.',
       },
       {
         en: 'If family plans start early, wake for them and take a short nap in the afternoon.',

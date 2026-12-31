@@ -70,7 +70,7 @@ export const glossary: GlossaryTerm[] = [
     term: { en: 'Contrast', ru: 'Контрастирование' },
     plain: {
       en: 'A gadolinium-based liquid given into a vein that makes some tissues stand out. It is used for specific questions, such as infection, a tumour or scar tissue after surgery.',
-      ru: 'Препарат гадолиния, который вводят в вену, чтобы некоторые ткани стали заметнее. Его применяют при конкретных вопросах: инфекция, опухоль, рубец после операции.',
+      ru: 'Введение в вену препарата гадолиния, чтобы некоторые ткани стали заметнее. К нему прибегают при конкретных вопросах: инфекция, опухоль, рубец после операции.',
     },
     also: ['gadolinium', 'enhancement', 'гадолиний', 'контраст', 'накопление контраста'],
   },
@@ -90,7 +90,7 @@ export const glossary: GlossaryTerm[] = [
     term: { en: 'Level or segment', ru: 'Уровень, или сегмент' },
     plain: {
       en: 'Two neighbouring vertebrae and the disc between them. The five lumbar vertebrae are numbered L1 to L5 from top to bottom, and S1 is the top of the sacrum. A disc is named after the bones above and below it.',
-      ru: 'Два соседних позвонка и диск между ними. Пять поясничных позвонков нумеруют сверху вниз от L1 до L5, S1 обозначает верх крестца. Диск называют по позвонкам, между которыми он лежит.',
+      ru: 'Два соседних позвонка и диск между ними. Пять поясничных позвонков нумеруют сверху вниз от L1 до L5, S1 обозначает первый крестцовый позвонок. Диск называют по позвонкам, между которыми он лежит.',
     },
     also: ['L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'ПДС', 'позвоночно-двигательный сегмент', 'motion segment'],
   },
@@ -155,7 +155,7 @@ export const glossary: GlossaryTerm[] = [
     term: { en: 'Annular fissure', ru: 'Трещина фиброзного кольца' },
     plain: {
       en: 'A gap between the fibres of the outer ring. On T2 images it can show as a small bright spot. It is also seen in people without pain and does not prove an injury.',
-      ru: 'Щель между волокнами фиброзного кольца. На T2 она может выглядеть как маленькая яркая точка. Встречается и у людей без боли и травму не доказывает.',
+      ru: 'Щель между волокнами фиброзного кольца. На T2 она может выглядеть как маленькая яркая точка. Её находят и у людей без боли, сама по себе она не доказывает травму.',
     },
     also: ['annular tear', 'HIZ', 'high-intensity zone', 'разрыв фиброзного кольца', 'надрыв фиброзного кольца', 'зона высокой интенсивности'],
   },
