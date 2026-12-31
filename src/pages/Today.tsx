@@ -27,7 +27,7 @@ function attention(s: State, now: number, tr: (e: string, r: string) => string, 
   const lastFlag = [...s.checkins].reverse().find((c) => c.flags.length && diffDays(c.day, today) <= 3);
   if (lastFlag) out.push({ id: 'flag', text: tr('You reported a warning sign in the last few days. If you have not spoken to a professional yet, please do.', 'В последние дни вы отметили тревожный признак. Если ещё не обращались к специалисту, пожалуйста, обратитесь.'), to: 'warning', action: tr('What to do', 'Что делать') });
   const soon = s.appointments.filter((a) => a.status === 'planned' && a.when > now - HOUR && a.when < now + 14 * DAY).sort((a, b) => a.when - b.when)[0];
-  if (soon) out.push({ id: 'visit', text: `${soon.title}: ${formatDate(dateKey(soon.when, set.tz), lang, 'weekday')}, ${clock(soon.when, set.tz)}`, to: 'doctor', action: tr('Prepare', 'Подготовиться') });
+  if (soon) out.push({ id: 'visit', text: `${formatDate(dateKey(soon.when, set.tz), lang, 'weekday')}, ${clock(soon.when, set.tz)}. ${soon.title}`, to: 'doctor', action: tr('Prepare', 'Подготовиться') });
   const past = s.appointments.find((a) => a.status === 'planned' && a.when < now - HOUR);
   if (past) out.push({ id: 'past', text: tr(`“${past.title}” has passed. Write down what you were told while it is fresh.`, `Визит «${past.title}» прошёл. Запишите рекомендации, пока помните.`), to: 'doctor', action: tr('Add notes', 'Записать') });
   const rec = s.record;

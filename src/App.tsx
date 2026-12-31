@@ -1,4 +1,4 @@
-import { Activity, BookOpen, CalendarClock, ChartLine, ClipboardList, Dumbbell, Eye, EyeOff, HeartPulse, House, LampDesk, Library, Menu, MoonStar, NotebookPen, OctagonAlert, PersonStanding, Pill, Play, ScanLine, Search, Settings as Cog, SquareLibrary, Stethoscope, X, type LucideIcon } from 'lucide-react';
+import { Activity, BookOpen, CalendarClock, ChartLine, ClipboardList, Dumbbell, Eye, EyeOff, HeartPulse, House, LampDesk, Library, Menu, MoonStar, NotebookPen, OctagonAlert, PersonStanding, Pill, Play, ScanLine, Search, Settings as Cog, SquareLibrary, Stethoscope, MonitorOff, type LucideIcon } from 'lucide-react';
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { T } from './content/types';
 import { Logo } from './components/Logo';
@@ -111,7 +111,7 @@ export function App() {
   const tools = <>
     <IconBtn label={tr('Search', 'Поиск')} onClick={() => setSearch(true)}><Search size={21} /></IconBtn>
     <IconBtn label={tr('Office privacy: blur my values', 'Приватный режим: размыть мои данные')} pressed={settings.privacy} onClick={() => saveSettings({ privacy: !settings.privacy })}>{settings.privacy ? <EyeOff size={21} /> : <Eye size={21} />}</IconBtn>
-    <IconBtn label={tr('Hide the screen now (Alt+H)', 'Скрыть экран (Alt+H)')} onClick={() => setHide(true)}><X size={21} /></IconBtn>
+    <IconBtn label={tr('Hide the screen now (Alt+H)', 'Скрыть экран (Alt+H)')} onClick={() => setHide(true)}><MonitorOff size={21} /></IconBtn>
   </>;
   const Page = current?.page;
   return <>

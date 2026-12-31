@@ -74,7 +74,11 @@ export const evidence: EvidenceItem[] = [
       en: 'Shrinkage was seen in 13% of bulges, 38% of protrusions, 67% of extrusions and 88% of sequestered fragments, mostly within 6 months. People often feel better without any change on the scan, and no exercise has been shown to cause shrinkage.',
       ru: 'Уменьшение отмечено у 13% выбуханий, 38% протрузий, 67% экструзий и 88% секвестров, чаще всего в первые 6 месяцев. Самочувствие нередко улучшается и без изменений на снимке. Ни для одного упражнения не доказано, что оно вызывает уменьшение.',
     },
-    refs: ['zou-2024'],
+    conflict: {
+      en: 'Some papers quote 60 to 90% for herniations as a whole. That mixes all types, so it does not describe small protrusions.',
+      ru: 'В некоторых работах приводят 60–90% для грыж в целом. Это все типы вместе, к небольшим протрузиям такая цифра не относится.',
+    },
+    refs: ['zou-2024', 'wfns-conservative-2024'],
   },
   {
     id: 'leg-pain-course',
@@ -97,10 +101,10 @@ export const evidence: EvidenceItem[] = [
       ru: 'В одном исследовании через 12 недель улучшение отметили 87%. Среди пациентов семейных врачей через 12 месяцев заметно лучше справлялись с делами 55%. Через 5 лет около 8% так и не выздоровели, а минимум у 23% жалобы то появлялись, то уходили.',
     },
     conflict: {
-      en: 'Public pages speak of a few weeks to a few months. The family practice figure is more sober.',
-      ru: 'На страницах для пациентов пишут о сроке от нескольких недель до нескольких месяцев. Данные семейных врачей сдержаннее.',
+      en: 'Specialist societies are more hopeful: 70 to 80% within 4 to 12 weeks, or 9 in 10 within weeks. The family practice study asked for a clear drop in disability and found fewer.',
+      ru: 'Профессиональные общества настроены оптимистичнее: 70–80% за 4–12 недель или 9 из 10 за несколько недель. В исследовании у семейных врачей требовалось заметное снижение ограничений, и доля оказалась меньше.',
     },
-    refs: ['vroomen-1999', 'atlas-2018', 'lequin-2013', 'nhs-sciatica'],
+    refs: ['vroomen-1999', 'atlas-2018', 'lequin-2013', 'nhs-sciatica', 'aapmr-now-radiculopathy', 'aapmr-radiculopathy-patient', 'aans-herniated-disc'],
   },
   {
     id: 'walking-recurrence',
@@ -115,12 +119,12 @@ export const evidence: EvidenceItem[] = [
       ru: '701 взрослый сразу после эпизода неспецифической боли в спине. Средний возраст 54 года, 81% женщины.',
     },
     basis: {
-      en: 'One large, good trial. It did not include disc-related leg pain, and walking was tested together with education.',
-      ru: 'Одно крупное качественное исследование. Людей с болью в ноге из-за диска в нём не было, а ходьбу проверяли вместе с обучением.',
+      en: 'One large, good trial. It took people without a specific diagnosis and does not report on leg pain. Walking was tested together with education.',
+      ru: 'Одно крупное качественное исследование. Брали людей без установленного диагноза, о боли в ноге данных нет, а ходьбу проверяли вместе с обучением.',
     },
     effect: {
-      en: 'The next limiting episode came after a median of 208 days, against 112 days without the plan. Foot and leg complaints were more common in walkers, so build up slowly.',
-      ru: 'Следующий приступ, мешавший обычным делам, наступал в среднем через 208 дней против 112 без программы (медиана). Жалобы на стопы и ноги у ходивших были чаще, поэтому прибавляйте понемногу.',
+      en: 'The next limiting episode came after a median of 208 days, against 112 days without the plan. The goal was 30 minutes five times a week by month 6. Foot and leg complaints were more common in walkers, so build up slowly.',
+      ru: 'Следующий приступ, мешавший обычным делам, наступал в среднем через 208 дней против 112 без программы (медиана). Целью были 30 минут пять раз в неделю к шестому месяцу. Жалобы на стопы и ноги у ходивших были чаще, поэтому прибавляйте понемногу.',
     },
     refs: ['walkback-lancet', 'walkback-2024'],
   },
@@ -133,8 +137,8 @@ export const evidence: EvidenceItem[] = [
     },
     grade: 'moderate',
     population: {
-      en: 'Mostly people with chronic nonspecific back pain. Five trials covered sciatica.',
-      ru: 'В основном люди с хронической неспецифической болью в спине. Ишиасу посвящены пять исследований.',
+      en: 'Mostly people with chronic nonspecific back pain. In 100 of the 249 trials some also had leg pain. Five separate trials covered sciatica.',
+      ru: 'В основном люди с хронической неспецифической болью в спине. В 100 из 249 исследований у части участников болела и нога. Отдельно ишиасу посвящены пять исследований.',
     },
     basis: {
       en: 'Moderate certainty for chronic back pain. For sciatica the evidence is thinner, and guidelines still suggest exercise for both.',
@@ -207,14 +211,14 @@ export const evidence: EvidenceItem[] = [
       ru: '2431 человек с хронической неспецифической болью в спине, 29 исследований.',
     },
     basis: {
-      en: 'A solid review of trunk control exercise. It did not test the McGill trio (curl-up, side plank, bird dog) as a set, and it did not study leg pain.',
-      ru: 'Основательный обзор упражнений на контроль корпуса. Тройку Макгилла (скручивание, боковая планка, «птица-собака») как комплекс он не проверял, боль в ноге тоже не изучал.',
+      en: 'A solid review of trunk control exercise. It did not test the McGill trio (curl-up, side plank, bird dog) as a set, and it did not study leg pain. The study of that trio measured muscle activity in 8 healthy men.',
+      ru: 'Основательный обзор упражнений на контроль корпуса. Тройку Макгилла (скручивание, боковая планка, «птица-собака») как комплекс он не проверял, боль в ноге тоже не изучал. Сама тройка изучена по работе мышц у 8 здоровых мужчин.',
     },
     effect: {
       en: 'About 13 points less pain out of 100 in the long term than with minimal care.',
       ru: 'В отдалённые сроки боль примерно на 13 пунктов из 100 ниже, чем при минимальной помощи.',
     },
-    refs: ['saragiotto-2016', 'hayden-2021'],
+    refs: ['saragiotto-2016', 'mcgill-karpowicz-2009'],
   },
   {
     id: 'nerve-glides',
@@ -229,12 +233,12 @@ export const evidence: EvidenceItem[] = [
       ru: '877 человек с поясничной радикулопатией, 20 исследований.',
     },
     basis: {
-      en: 'The group fits well. The trials gave very different results, many were small, and studies without an effect may never have been published.',
-      ru: 'Группа подходящая. Но результаты сильно различались, многие исследования были малы, а работы без эффекта могли остаться неопубликованными.',
+      en: 'The group fits well. But 13 of 20 trials had a high risk of bias, results differed widely, and studies without an effect were probably never published.',
+      ru: 'Группа подходящая. Но у 13 из 20 исследований высокий риск ошибок, результаты сильно различались, а работы без эффекта, вероятно, не публиковали.',
     },
     effect: {
-      en: 'The pooled effect looks large, and it is probably overstated. How long it lasts is unclear.',
-      ru: 'Сводный эффект выглядит большим и, вероятно, завышен. Как долго он держится, неизвестно.',
+      en: 'The pooled effect looks large, and it is probably overstated. Treatment lasted 2 to 6 weeks, and how long relief holds is unclear.',
+      ru: 'Сводный эффект выглядит большим и, вероятно, завышен. Лечение длилось 2–6 недель, насколько хватает результата, неизвестно.',
     },
     refs: ['lin-2023', 'shinde-2026'],
   },
@@ -451,18 +455,18 @@ export const evidence: EvidenceItem[] = [
       en: 'Stop caffeine at least 6 hours before you plan to sleep, whatever the clock says.',
       ru: 'Откажитесь от кофеина минимум за 6 часов до сна, в какое бы время суток вы ни ложились.',
     },
-    grade: 'moderate',
+    grade: 'insufficient',
     population: {
-      en: 'Healthy adults sleeping at home on their usual schedule.',
-      ru: 'Здоровые взрослые, которые спали дома в привычном режиме.',
+      en: '12 healthy good sleepers, aged 19 to 48, sleeping at night.',
+      ru: '12 здоровых людей 19–48 лет без проблем со сном, спали ночью.',
     },
     basis: {
-      en: 'A placebo-controlled experiment with a sleep monitor. It was a single study, and day sleepers were not included.',
-      ru: 'Опыт с плацебо и монитором сна. Исследование одно, и спящих днём в нём не было.',
+      en: 'A careful placebo-controlled experiment, but very small and without day sleepers. The advice costs little, so it is worth trying.',
+      ru: 'Аккуратный опыт с плацебо, но очень маленький, и спящих днём в нём не было. Попробовать совет ничего не стоит.',
     },
     effect: {
-      en: 'A large dose (400 mg) still disturbed sleep when taken 6 hours before bed.',
-      ru: 'Большая доза (400 мг) мешала спать, даже если её принимали за 6 часов до сна.',
+      en: 'A large dose (400 mg) 6 hours before bed cost more than an hour of sleep on the monitor. People did not clearly notice it themselves.',
+      ru: 'Большая доза (400 мг) за 6 часов до сна отняла больше часа сна по данным монитора. Сами люди этого почти не замечали.',
     },
     refs: ['drake-caffeine-2013'],
   },
@@ -755,10 +759,10 @@ export const evidence: EvidenceItem[] = [
       ru: 'Американская академия неврологии: краткосрочный успех по боли отметили на 24% больше людей. BMJ: при хронической боли разница с имитацией около половины балла из 10, то есть почти никакой.',
     },
     conflict: {
-      en: 'The BMJ panel strongly advises against epidurals for radicular pain of 3 months or longer. NICE says to consider one for acute, severe sciatica. The American Academy of Pain Medicine has objected to the BMJ methods. This is a question for a specialist.',
-      ru: 'Группа BMJ настоятельно не советует такие инъекции при корешковой боли от 3 месяцев. NICE допускает их при остром тяжёлом ишиасе. Американская академия медицины боли оспорила методы BMJ. Решать это нужно со специалистом.',
+      en: 'The BMJ panel strongly advises against epidurals for radicular pain of 3 months or longer. NICE says to consider one for acute, severe sciatica. The American Academy of Pain Medicine has objected to the BMJ methods, mainly on facet joint and radiofrequency studies. This is a question for a specialist.',
+      ru: 'Группа BMJ настоятельно не советует такие инъекции при корешковой боли от 3 месяцев. NICE допускает их при остром тяжёлом ишиасе. Американская академия медицины боли оспорила методы BMJ, в основном по работам о фасеточных суставах и радиочастотном лечении. Решать это нужно со специалистом.',
     },
-    refs: ['aan-armon-2025', 'bmj-nma-2025', 'bmj-guideline-2025', 'nice-ng59', 'aapm-critique-2025'],
+    refs: ['aan-armon-2025', 'bmj-nma-2025', 'bmj-guideline-2025', 'nice-ng59', 'aapm-critique-2025', 'fda-epidural'],
   },
   {
     id: 'discectomy-timing',
@@ -803,10 +807,10 @@ export const evidence: EvidenceItem[] = [
       ru: 'Глюкозамин и витамин D оказались не лучше плацебо. Данные о витаминах группы B противоречивы.',
     },
     effect: {
-      en: 'Glucosamine: the disability score was the same as with placebo after 6 months. Vitamin D: no clear difference in pain over 8 trials.',
-      ru: 'Глюкозамин: через 6 месяцев оценка ограничений такая же, как с плацебо. Витамин D: явной разницы в боли по 8 исследованиям нет.',
+      en: 'Glucosamine: the disability score was the same as with placebo after 6 months. Vitamin D: no clear difference in pain over 8 trials. Very high doses of vitamin B6 taken for a long time can damage nerves.',
+      ru: 'Глюкозамин: через 6 месяцев оценка ограничений такая же, как с плацебо. Витамин D: явной разницы в боли по 8 исследованиям нет. Очень высокие дозы витамина B6 при долгом приёме сами могут повредить нервы.',
     },
-    refs: ['wilkens-2010', 'vitd-2018', 'hoffmann-2025'],
+    refs: ['wilkens-2010', 'vitd-2018', 'hoffmann-2025', 'ods-b6'],
   },
   {
     id: 'psychological-programmes',
@@ -832,6 +836,6 @@ export const evidence: EvidenceItem[] = [
       en: 'WHO (2023) says cognitive behavioural therapy and team-based care may be offered. NICE removed its advice on psychological therapy and on combined programmes, partly because some of the research behind it had been retracted.',
       ru: 'ВОЗ (2023) допускает когнитивно-поведенческую терапию и помощь команды специалистов. NICE убрал советы о психотерапии и комбинированных программах, отчасти потому, что часть исследований, на которых они держались, отозвана.',
     },
-    refs: ['who-lbp-2023', 'nice-ng59', 'cochrane-overview-2025'],
+    refs: ['who-lbp-2023', 'nice-ng59', 'cochrane-overview-2025', 'cochrane-behavioural-2010'],
   },
 ];
