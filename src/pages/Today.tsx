@@ -8,7 +8,7 @@ import { days, lastDays } from '../lib/analytics';
 import { plural, useI18n } from '../lib/i18n';
 import { useNow } from '../lib/reminders';
 import { href } from '../lib/router';
-import { openShift, phase, plannedShift, trackingDay } from '../lib/shift';
+import { dayPeriod, phase, trackingDay } from '../lib/shift';
 import { put, remove, toast, useStore, type State } from '../lib/store';
 import { uid } from '../lib/model';
 import { clock, dateKey, DAY, diffDays, formatDate, HOUR } from '../lib/time';
@@ -42,12 +42,12 @@ function attention(s: State, now: number, tr: (e: string, r: string) => string, 
 
 export function Today() {
   const { lang, t, tr } = useI18n(); const now = useNow(); const s = useStore((x) => x); const { settings } = s; const [walk, setWalk] = useState(false);
-  const day = trackingDay(now, settings), ph = phase(now, settings, s.shifts), hour = Number(clock(now, settings.tz).slice(0, 2)), open = openShift(s.shifts);
+  const day = trackingDay(now, settings), ph = phase(now, settings, s.shifts), hour = Number(clock(now, settings.tz).slice(0, 2));
   const [from, to] = lastDays(settings, 14, now); const rows = useMemo(() => days(s, settings, from, to, now), [s, settings, from, to, now]); const d = rows.at(-1)!;
   const checks = s.checkins.filter((c) => c.day === day), plan = settings.plan.length, slept = s.sleep.find((x) => x.day === day);
   const hello = ph === 'sleep' ? tr('Rest time', 'Время отдыха') : ph === 'off' ? tr('Day off', 'Выходной') : hour >= 5 && hour < 12 ? tr('Good morning', 'Доброе утро') : hour < 17 && hour >= 12 ? tr('Good afternoon', 'Добрый день') : hour >= 17 && hour < 22 ? tr('Good evening', 'Добрый вечер') : tr('Night shift', 'Ночная смена');
   const alerts = attention(s, now, tr, lang);
-  const period = ph === 'off' ? 'day-off' : ph === 'sleep' ? 'before-sleep' : ph === 'after' ? 'after-work' : open ? (() => { const h = (now - open.plannedStart) / HOUR, len = (open.plannedEnd - open.plannedStart) / HOUR; return h < 1 ? 'start' : h > len - 2 ? 'final' : h > len * 0.4 && h < len * 0.7 ? 'middle' : 'during'; })() : ph === 'before' && (plannedShift(settings, day)?.start ?? 0) - now < 3 * HOUR ? 'before-work' : 'after-waking';
+  const period = dayPeriod(now, settings, s.shifts);
   const ideas = routineTemplates.filter((r) => r.period === period).slice(0, 3);
   const item = (on: boolean, title: string, sub: string, action: React.ReactNode, sensitive?: boolean) => <li><div className="item"><span className={`tick ${on ? 'on' : ''}`} aria-hidden><Check size={17} strokeWidth={3} /></span><span className="grow"><span className="strong">{title}</span><span className={`muted small ${sensitive ? 'private' : ''}`} style={{ display: 'block' }}>{sub}</span></span>{action}</div></li>;
   return <div>

@@ -1,3 +1,4 @@
+import type { RoutinePeriod } from '../content/routines';
 import type { BreakKind, Settings, Shift } from './model';
 import { addDays, at, dateKey, MIN, HOUR, parseHM, weekday, type DateKey } from './time';
 
@@ -59,6 +60,18 @@ export function phase(now: number, s: Settings, shifts: Shift[]): Phase {
   const rec = shifts.find((x) => x.id === today);
   if (rec?.endedAt || now >= p.end) return 'after';
   return 'shift';
+}
+
+/** Which part of the routine fits now. Uses planned hours when a shift is due but was not started. */
+export function dayPeriod(now: number, s: Settings, shifts: Shift[]): RoutinePeriod {
+  const ph = phase(now, s, shifts), open = openShift(shifts), p = plannedShift(s, trackingDay(now, s));
+  if (ph === 'off') return 'day-off';
+  if (ph === 'sleep') return 'before-sleep';
+  if (ph === 'after') return 'after-work';
+  if (ph === 'before') return p && p.start - now < 3 * HOUR ? 'before-work' : 'after-waking';
+  const start = open?.plannedStart ?? p!.start, end = open?.plannedEnd ?? p!.end;
+  const h = (now - start) / HOUR, len = (end - start) / HOUR;
+  return h < 1 ? 'start' : h > len - 2 ? 'final' : h > len * 0.4 && h < len * 0.7 ? 'middle' : 'during';
 }
 
 export function startShift(s: Settings, now: number): Shift {

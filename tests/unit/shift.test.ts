@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultSettings, type Settings, type Shift } from '../../src/lib/model';
-import { buildPlan, dueItem, livePlan, nextItem, openShift, phase, plannedShift, posture, relevantShift, startShift, trackingDay, workedMs } from '../../src/lib/shift';
+import { buildPlan, dayPeriod, dueItem, livePlan, nextItem, openShift, phase, plannedShift, posture, relevantShift, startShift, trackingDay, workedMs } from '../../src/lib/shift';
 import { at, clock, dateKey, HOUR, MIN, weekday } from '../../src/lib/time';
 const tz = 'Asia/Dushanbe'; const s: Settings = { ...defaultSettings, tz }; const T = (d: string, h: string) => at(d, h, tz);
 // 2026-01-05 is a Monday, 2026-01-10 a Saturday, 2026-01-11 a Sunday.
@@ -16,6 +16,14 @@ describe('a shift that crosses midnight', () => {
   it('follows the chosen zone even when the device is elsewhere', () => { expect(new Date(plannedShift(s, '2026-01-05')!.start).toISOString()).toBe('2026-01-05T12:00:00.000Z'); expect(new Date(plannedShift({ ...s, tz: 'America/Chicago' }, '2026-01-05')!.start).toISOString()).toBe('2026-01-05T23:00:00.000Z'); });
   it('survives a clock change in zones that have one', () => { const c = { ...s, tz: 'America/Chicago' }; const p = plannedShift(c, '2026-03-07')!; expect(clock(p.end, c.tz)).toBe('03:00'); expect((p.end - p.start) / HOUR).toBe(9); });
   it('uses sleep hours for the day change when they are set', () => { const z = { ...s, sleepStart: '04:00', sleepEnd: '12:00' }; expect(trackingDay(T('2026-01-06', '07:59'), z)).toBe('2026-01-05'); expect(trackingDay(T('2026-01-06', '08:01'), z)).toBe('2026-01-06'); expect(phase(T('2026-01-06', '05:00'), z, [])).toBe('sleep'); });
+});
+describe('advice for the part of the day', () => {
+  const z = { ...s, sleepStart: '04:30', sleepEnd: '11:45' };
+  it.each([
+    ['2026-01-05', '12:00', 'after-waking'], ['2026-01-05', '14:30', 'before-work'], ['2026-01-05', '17:20', 'start'], ['2026-01-05', '19:24', 'during'],
+    ['2026-01-05', '22:00', 'middle'], ['2026-01-06', '02:00', 'final'], ['2026-01-06', '03:30', 'after-work'], ['2026-01-06', '05:00', 'before-sleep'], ['2026-01-11', '14:00', 'day-off'],
+  ])('%s %s is %s even when the shift was never started', (d, h, want) => { expect(dayPeriod(T(d, h), z, [])).toBe(want); });
+  it('follows the open shift once it is started', () => { const x = begin('2026-01-05'); expect(dayPeriod(T('2026-01-05', '19:24'), z, [x])).toBe('during'); expect(dayPeriod(T('2026-01-06', '04:40'), z, [x])).toBe('final'); });
 });
 describe('reminders', () => {
   const start = T('2026-01-05', '17:00'), end = T('2026-01-06', '03:00');
