@@ -45,6 +45,8 @@ A separate reviewer read the finished code without knowing how it was built, the
 | A check-in after a late finish could land on the next day | It belongs to the shift that just ended |
 | Hiding the screen left an open window visible | The clock now covers everything |
 
+The browser tests on GitHub found one more: a change could be lost if the page was reloaded or closed in the same instant, in about 1 of 20 tries under load. Saves now start and finish at once, and 400 further tries lost nothing.
+
 One suggestion was not followed. Weight loss, a lump and night pain stay under "normal appointment", because the NHS back pain page, reopened during this review, lists them there.
 
 The reviewer did not check the last round of fixes. Those are covered by the automatic tests only.

@@ -3,6 +3,7 @@ export const STORES = ['shifts', 'checkins', 'sessions', 'walks', 'sleep', 'jour
 export type StoreName = (typeof STORES)[number];
 const VERSION = 1;
 let dbp: Promise<IDBPDatabase> | null = null;
+let conn: IDBPDatabase | null = null;
 export const DB_NAME = 'lumbar';
 
 export function db() {
@@ -14,8 +15,9 @@ export function db() {
         d.createObjectStore('kv');
       }
     },
-    blocking() { dbp?.then((d) => d.close()); dbp = null; },
-  });
+    blocking() { dbp?.then((d) => d.close()); dbp = null; conn = null; },
+    terminated() { dbp = null; conn = null; },
+  }).then((d) => { conn = d; return d; });
   return dbp;
 }
 export async function readAll() {
@@ -26,12 +28,16 @@ export async function readAll() {
   out.record = await d.get('kv', 'record');
   return out;
 }
-export async function putItem(store: StoreName, value: unknown) { await (await db()).put(store, value); }
-export async function removeItem(store: StoreName, id: string) { await (await db()).delete(store, id); }
-export async function putKv(key: 'settings' | 'record', value: unknown) {
-  const d = await db();
-  if (value === undefined || value === null) await d.delete('kv', key); else await d.put('kv', value, key);
+/** Starts the write in the same tick and commits it at once, so closing the tab right after a tap does not lose it. */
+async function write(store: StoreName | 'kv', run: (o: { put(v: unknown, k?: string): Promise<unknown>; delete(k: string): Promise<unknown> }) => Promise<unknown>) {
+  const d = conn ?? await db();
+  const tx = d.transaction(store, 'readwrite'), work = run(tx.objectStore(store));
+  tx.commit?.();
+  await Promise.all([work, tx.done]);
 }
+export const putItem = (store: StoreName, value: unknown) => write(store, (o) => o.put(value));
+export const removeItem = (store: StoreName, id: string) => write(store, (o) => o.delete(id));
+export const putKv = (key: 'settings' | 'record', value: unknown) => write('kv', (o) => (value === undefined || value === null ? o.delete(key) : o.put(value, key)));
 export async function replaceAll(data: Record<string, unknown[]>, kv: { settings?: unknown; record?: unknown }) {
   const d = await db();
   const tx = d.transaction([...STORES, 'kv'], 'readwrite');

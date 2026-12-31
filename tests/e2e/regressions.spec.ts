@@ -78,3 +78,7 @@ test('a failed read never looks like an empty device', async ({ page }) => {
   await page.evaluate(() => sessionStorage.setItem('fail', '1')); await page.reload(); await expect(page.getByRole('heading', { name: /Lumbar could not open/ })).toBeVisible(); await expect(page.getByRole('button', { name: /sample data|Set it up/ })).toHaveCount(0);
   await page.getByRole('button', { name: /Reload/ }).click(); await expect(page.getByText('10 of 20 min')).toBeVisible();
 });
+test('a change survives a reload in the same instant', async ({ page }) => {
+  await demo(page); await open(page, 'settings');
+  for (let i = 0; i < 12; i++) { const want = i % 2 ? 'Light' : 'Dark'; await page.getByRole('button', { name: want, exact: true }).waitFor(); await Promise.all([page.waitForEvent('load'), page.evaluate((w) => { [...document.querySelectorAll('button')].find((x) => x.textContent === w)!.click(); location.reload(); }, want)]); await expect(page.getByRole('button', { name: want, exact: true })).toHaveAttribute('aria-pressed', 'true'); }
+});
