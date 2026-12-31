@@ -1,0 +1,28 @@
+/* Lumbar design tokens. Bone, cartilage and ink: the colours of an anatomical plate,
+   with the teal carried over from version 1. Change values here, never in components. */
+:root {
+  --bg: #eef2f1; --surface: #fbfcfb; --raised: #ffffff; --ink: #13232b; --muted: #4c5d65; --line: #d3dcda; --line-strong: #7d8d91;
+  --accent: #0b5d63; --accent-hover: #084a4f; --on-accent: #ffffff; --accent-soft: #d9e9e7;
+  --bone: #e9e1cf; --bone-line: #8c8268; --disc: #5c9dc4; --disc-strong: #2a739c; --disc-soft: #dceaf3; --nerve: #d9a441; --canal: #dce8ea;
+  --back: #0f7f9e; --leg: #c4570f;
+  --danger: #a4261d; --on-danger: #ffffff; --danger-soft: #f9e4e1; --warn: #754e00; --warn-soft: #f7ebcf; --ok: #27633a; --ok-soft: #ddeee1;
+  --fig-body: #3e5f6b; --fig-far: #9db4bc; --fig-bone: #e9e1cf; --fig-disc: #5c9dc4; --fig-prop: #b9c4c2; --fig-line: #16242b;
+  --shadow: 0 1px 2px #13232b14, 0 8px 24px #13232b12;
+  --font: 'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Literata Variable', Literata, Georgia, 'Times New Roman', serif;
+  --t-s: 0.875rem; --t-m: 1rem; --t-l: 1.125rem; --t-xl: 1.375rem; --t-2xl: 1.75rem; --t-3xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.375rem);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --r1: 6px; --r2: 10px; --r3: 18px; --pill: 999px; --tap: 44px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); --fast: 140ms; --slow: 260ms;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0e1619; --surface: #162125; --raised: #1d2a2f; --ink: #e4ecea; --muted: #a3b3b6; --line: #2b3b40; --line-strong: #6f8287;
+  --accent: #7cc7c3; --accent-hover: #98d8d4; --on-accent: #07201f; --accent-soft: #17383a;
+  --bone: #cfc6b1; --bone-line: #8c8268; --disc: #6fb0d6; --disc-strong: #92c9e8; --disc-soft: #17303f; --nerve: #e0b050; --canal: #22343a;
+  --back: #2f9cc4; --leg: #d9742f;
+  --danger: #f4a197; --on-danger: #2c0a07; --danger-soft: #3b1e1b; --warn: #ecc673; --warn-soft: #352a10; --ok: #8fd0a2; --ok-soft: #17301e;
+  --fig-body: #a9c4cc; --fig-far: #56707a; --fig-bone: #efe7d5; --fig-disc: #4f97c2; --fig-prop: #4a5c60; --fig-line: #dfe9e7; --fig-edge: #162125;
+  --shadow: 0 1px 2px #0006, 0 8px 24px #0005;
+  color-scheme: dark;
+}
