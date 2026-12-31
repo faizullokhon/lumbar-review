@@ -1,0 +1,1227 @@
+[
+  {
+    "id": "VEPp4od4RjY",
+    "title": "Lumbar Spine Anatomy and Function - Human Anatomy | Kenhub",
+    "channel": "Kenhub - Learn Human Anatomy",
+    "credential": "Anatomy teaching company. The presenter is not named in the text read",
+    "durationSec": 165,
+    "published": "2015",
+    "category": "anatomy",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A short map of the lower back. After it, words like \"L4\" and \"vertebra\" in a report are easier to follow.",
+      "ru": "Короткое знакомство со строением поясницы. После него слова «L4» и «позвонок» в заключении понятнее."
+    },
+    "takeaways": [
+      {
+        "en": "You will learn what the lumbar spine is, where it sits and what it does.",
+        "ru": "Вы узнаете, что такое поясничный отдел, где он находится и что делает."
+      }
+    ],
+    "limits": {
+      "en": "Made for students learning anatomy, so it does not talk about pain or protrusions. The page also promotes the company's own quizzes.",
+      "ru": "Видео для тех, кто учит анатомию, поэтому о боли и протрузиях речи нет. На странице также рекламируют тесты самой компании."
+    },
+    "caution": {
+      "en": "Anatomy tells you where things are. It cannot tell you where your pain comes from.",
+      "ru": "Анатомия показывает, где что расположено. Источник боли она не определяет."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "Vj8FvWqePNQ",
+    "title": "Normal Lumbar Spine MRI",
+    "channel": "First Look MRI - Power to the Patient",
+    "credential": "Dr. Brian P Gay, fellowship-trained MRI radiologist and owner of First Look MRI (from the video description)",
+    "durationSec": 143,
+    "published": "2018",
+    "category": "mri",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A radiologist shows a normal lumbar MRI to non-doctors. It helps you find your way around your own pictures.",
+      "ru": "Рентгенолог показывает людям без медицинского образования обычную МРТ поясницы. Так легче разобраться в собственных снимках."
+    },
+    "takeaways": [
+      {
+        "en": "The channel makes MRI teaching videos for the general public, presented by a radiologist.",
+        "ru": "На канале выходят учебные видео об МРТ для широкой публики, их ведёт рентгенолог."
+      }
+    ],
+    "limits": {
+      "en": "It shows a scan with no findings. Many people without pain have bulges or protrusions, so looking different from this example does not mean something is wrong. The presenter owns an MRI business.",
+      "ru": "Здесь показан снимок без изменений. У многих людей без боли есть выбухания и протрузии, поэтому отличие от примера ещё не означает проблему. Ведущий владеет компанией, связанной с МРТ."
+    },
+    "caution": {
+      "en": "Do not try to read your own scan from a video. Ask the clinician who examines you to link the images to your symptoms.",
+      "ru": "Не пытайтесь расшифровать свой снимок по видео. Попросите врача на осмотре сопоставить снимки с вашими жалобами."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "8oyrg4r6SdY",
+    "title": "What is a Disc Herniation? Can It Heal? Do You NEED Surgery? (Myths | Education | Rehab | Exercise)",
+    "channel": "E3 Rehab",
+    "credential": "Not verified (the page names no presenter or qualification)",
+    "durationSec": 398,
+    "published": "2022-02-20",
+    "category": "herniation",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Start here if the word \"protrusion\" worries you. It takes five common questions about disc herniations one at a time, in under seven minutes.",
+      "ru": "Начните с этого видео, если вас тревожит слово «протрузия». За семь минут автор по очереди отвечает на пять частых вопросов о грыже диска."
+    },
+    "takeaways": [
+      {
+        "en": "It covers what a herniation is, whether it can heal, what an MRI can and cannot tell you, whether surgery is needed and what you can do yourself.",
+        "ru": "В видео разбирают, что такое грыжа, может ли она уменьшиться, о чём говорит и о чём не говорит МРТ, нужна ли операция и что можно делать самому."
+      },
+      {
+        "en": "The channel says the video is not medical advice and asks people in pain to see a health professional.",
+        "ru": "Канал указывает, что видео не заменяет консультацию, и советует при боли обратиться к специалисту."
+      }
+    ],
+    "limits": {
+      "en": "The answers were not checked, only the description and chapter list. The page sells a paid programme and carries affiliate links. Large herniations shrink more often than small protrusions, so do not read \"can it heal\" as a promise about your scan.",
+      "ru": "Проверены описание и список глав, сами ответы не проверялись. На странице рекламируют платную программу и партнёрские товары. Крупные грыжи уменьшаются чаще, чем небольшие протрузии, поэтому вопрос «может ли она пройти» не обещает изменений на вашем снимке."
+    },
+    "caution": {
+      "en": "General education. Whether surgery makes sense for you is a question for a clinician who has examined you.",
+      "ru": "Это общая информация. Вопрос об операции решают с врачом, который вас осмотрел."
+    },
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Intro"
+      },
+      {
+        "t": 15,
+        "label": "What is a disc herniation?"
+      },
+      {
+        "t": 78,
+        "label": "Can a disc herniation heal?"
+      },
+      {
+        "t": 101,
+        "label": "Do MRIs tell the whole story?"
+      },
+      {
+        "t": 198,
+        "label": "Do you NEED surgery?"
+      },
+      {
+        "t": 276,
+        "label": "What can you do for yourself?"
+      },
+      {
+        "t": 366,
+        "label": "Summary"
+      }
+    ],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "vLs5MJEXXmI",
+    "title": "What is a Herniated Disk?",
+    "channel": "UW Medicine",
+    "credential": "Institution: UW Medicine channel. The presenter is not named in the text read",
+    "durationSec": 59,
+    "published": "2024",
+    "category": "herniation",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A one-minute primer. Good to send to someone at home who asks what a herniated disc is.",
+      "ru": "Объяснение за одну минуту. Удобно показать близким, которые спрашивают, что такое грыжа диска."
+    },
+    "takeaways": [
+      {
+        "en": "A herniated disc may be part of what causes low back pain.",
+        "ru": "Грыжа диска может быть одной из причин боли в пояснице."
+      }
+    ],
+    "limits": {
+      "en": "Very short, and only the opening line of the description was read. It says nothing about small protrusions in particular.",
+      "ru": "Видео очень короткое, прочитана только первая строка описания. О небольших протрузиях отдельно не говорится."
+    },
+    "caution": {
+      "en": "General education, not an explanation of your own scan.",
+      "ru": "Это общая информация, а не разбор вашего снимка."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "d0HNORwk_2M",
+    "title": "Disc Herniation: Symptoms, Treatment, Risk Factors & Causes | Mass General Brigham",
+    "channel": "Mass General Brigham",
+    "credential": "Melvin Makhni, MD, spine surgeon, Brigham and Women's Hospital (from the video description)",
+    "durationSec": 253,
+    "published": "2022",
+    "category": "herniation",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A hospital spine surgeon goes through where herniations happen, why, and what they can feel like.",
+      "ru": "Спинальный хирург из крупной больницы рассказывает, где чаще возникают грыжи, почему и какие бывают симптомы."
+    },
+    "takeaways": [
+      {
+        "en": "The video sets out the areas where disc herniations are most common, their causes, risk factors and symptoms.",
+        "ru": "В видео перечислены отделы, где грыжи встречаются чаще всего, а также причины, факторы риска и симптомы."
+      }
+    ],
+    "limits": {
+      "en": "A surgeon's view, so treatment may get more space than everyday movement. Only the first lines of the description were read.",
+      "ru": "Это взгляд хирурга, поэтому лечению может уделяться больше внимания, чем повседневному движению. Прочитаны только первые строки описания."
+    },
+    "caution": {
+      "en": "A symptom list cannot tell you which level is involved. An examination can link symptoms to a nerve root.",
+      "ru": "По списку симптомов нельзя определить уровень. Связать жалобы с конкретным корешком помогает осмотр."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "UVQLIxueBlc",
+    "title": "Lumbar Radiculopathy",
+    "channel": "UHN Patient Education",
+    "credential": "Institution: University Health Network, Toronto. Made by the Schroeder Arthritis Institute, Division of Orthopedics (from the description)",
+    "durationSec": 271,
+    "published": "2024",
+    "category": "levels",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A hospital explains to patients what happens when a nerve root in the lower back is irritated and pain travels into the leg.",
+      "ru": "Больница объясняет пациентам, что происходит, когда раздражён корешок в пояснице и боль уходит в ногу."
+    },
+    "takeaways": [
+      {
+        "en": "It was made for patients, as part of the hospital's work on patient education and experience.",
+        "ru": "Видео создано для пациентов в рамках просветительской программы больницы."
+      }
+    ],
+    "limits": {
+      "en": "Only the opening of the description was read, so it is not confirmed whether the video compares individual levels. It comes from an orthopaedic department and may include surgery.",
+      "ru": "Прочитано только начало описания, поэтому не подтверждено, сравниваются ли в видео отдельные уровни. Его подготовило ортопедическое отделение, речь может идти и об операции."
+    },
+    "caution": {
+      "en": "Leg pain alone does not prove a pinched root. A clinician checks strength, reflexes and sensation to find out.",
+      "ru": "Боль в ноге сама по себе не доказывает, что сдавлен корешок. Врач проверит силу, рефлексы и чувствительность."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "cXL5fZ7-Tg8",
+    "title": "Sciatica pain relief, exercises and treatment | NHS",
+    "channel": "NHS",
+    "credential": "Institution: official NHS channel. The presenter was not confirmed",
+    "durationSec": null,
+    "published": null,
+    "category": "sciatica",
+    "review": "listing",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "The first video to watch about leg pain, because it comes from a national health service and covers self-care and treatment together.",
+      "ru": "С этого видео стоит начать, если боль отдаёт в ногу: его выпустила национальная служба здравоохранения, и в нём есть и самопомощь, и лечение."
+    },
+    "takeaways": [],
+    "limits": {
+      "en": "YouTube showed a bot check, so only the title and channel were confirmed. The length, date and content are unknown.",
+      "ru": "YouTube показал проверку на робота, поэтому подтверждены только название и канал. Длительность, дата и содержание неизвестны."
+    },
+    "caution": {
+      "en": "Stop an exercise if pain spreads further down the leg. New numbness or weakness needs an assessment.",
+      "ru": "Прекратите упражнение, если боль опускается ниже по ноге. При новом онемении или слабости нужен осмотр."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "Z9C38koJNTc",
+    "title": "Exercises for Sciatica Pain Relief (Follow Along Daily Routine) | Doctor and Physio led",
+    "channel": "Doctor O'Donovan",
+    "credential": "Dr James O'Donovan, medical doctor, and Ella Boys, physiotherapist (as described on the page, registration not checked)",
+    "durationSec": 1505,
+    "published": "2026",
+    "category": "sciatica",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A follow-along session led by a doctor and a physiotherapist. It suits a day off, once your clinician is happy with home exercise for the leg pain.",
+      "ru": "Занятие, которое можно повторять за врачом и физиотерапевтом. Подойдёт для выходного, если специалист одобрил домашние упражнения при боли в ноге."
+    },
+    "takeaways": [
+      {
+        "en": "The session is a gentle routine meant to be done every day at home.",
+        "ru": "Это мягкая программа, рассчитанная на ежедневные занятия дома."
+      }
+    ],
+    "limits": {
+      "en": "The page says you can do it safely at home, but nobody can promise that without examining you. The list of exercises was not read, so it may include nerve glides or press-ups.",
+      "ru": "На странице сказано, что это безопасно делать дома, но без осмотра такого обещать нельзя. Список упражнений не прочитан, среди них могут быть скольжение нерва или разгибания лёжа."
+    },
+    "caution": {
+      "en": "Get an assessment first. Stop if pain travels further down the leg, or if you notice numbness or weakness.",
+      "ru": "Сначала пройдите осмотр. Остановитесь, если боль опускается ниже по ноге, появились онемение или слабость."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": true
+  },
+  {
+    "id": "RZi6di5IjW8",
+    "title": "Pelvic Tilts - Spine School",
+    "channel": "Nottingham University Hospitals NHS Trust",
+    "credential": "Institution: NHS hospital trust channel. The presenter is not named in the text read",
+    "durationSec": 34,
+    "published": "2024",
+    "category": "mobility",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Half a minute that shows the pelvic tilt. Watch it once before your first gentle session.",
+      "ru": "За полминуты показывают наклон таза лёжа. Посмотрите один раз перед первым мягким занятием."
+    },
+    "takeaways": [
+      {
+        "en": "The exercise belongs to the hospital's Spine School care plan.",
+        "ru": "Упражнение входит в программу больницы под названием Spine School («Школа спины»)."
+      }
+    ],
+    "limits": {
+      "en": "A demonstration only. The part of the description that was read gives no number of repetitions. It was made for people waiting for spinal surgery, which is a different group from yours.",
+      "ru": "Только показ движения: в прочитанной части описания число повторений не указано. Видео сделано для пациентов, ожидающих операцию на позвоночнике, а это другая группа."
+    },
+    "caution": {
+      "en": "Keep the movement small and easy. Ease off if leg symptoms increase.",
+      "ru": "Двигайтесь мягко и с небольшой амплитудой. Уменьшите нагрузку, если симптомы в ноге усиливаются."
+    },
+    "chapters": [],
+    "exercises": [
+      "pelvic-tilt"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "JkT6BBfLYTM",
+    "title": "Lumbar Rotation - Spine School",
+    "channel": "Nottingham University Hospitals NHS Trust",
+    "credential": "Institution: NHS hospital trust channel. The presenter is not named in the text read",
+    "durationSec": 35,
+    "published": "2024",
+    "category": "mobility",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A quick look at lying knee rocks, the same movement you will find in the gentle plan.",
+      "ru": "Короткий показ поворотов согнутых коленей лёжа. Это же движение есть в мягкой части плана."
+    },
+    "takeaways": [
+      {
+        "en": "The clip shows the lumbar rotation exercise from the hospital's Spine School care plan.",
+        "ru": "В ролике показаны повороты поясницы из больничной программы Spine School."
+      }
+    ],
+    "limits": {
+      "en": "A demonstration only, made for people waiting for spinal surgery. The text that was read gives no dose.",
+      "ru": "Только показ движения для пациентов, ожидающих операцию на позвоночнике. В прочитанном тексте дозировки нет."
+    },
+    "caution": {
+      "en": "Stay in the range that feels comfortable. Rotation does not need to reach the floor.",
+      "ru": "Оставайтесь в удобной амплитуде. Колени не обязаны касаться пола."
+    },
+    "chapters": [],
+    "exercises": [
+      "knee-rocks"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "SlNTXO1fD9c",
+    "title": "NUHS Physiotherapy - Bird Dog",
+    "channel": "National University Hospital (NUH) Singapore",
+    "credential": "Institution: National University Hospital Singapore, physiotherapy series. The presenter is not named in the text read",
+    "durationSec": 137,
+    "published": "2026",
+    "category": "core",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A hospital physiotherapy team shows the bird dog, one of the core exercises in your plan.",
+      "ru": "Физиотерапевты больницы показывают упражнение «птица-собака» из вашей программы для мышц кора."
+    },
+    "takeaways": [
+      {
+        "en": "The exercise works the back, core and hip muscles together and helps you keep the spine steady.",
+        "ru": "Упражнение одновременно включает мышцы спины, кора и бёдер и помогает удерживать позвоночник стабильным."
+      }
+    ],
+    "limits": {
+      "en": "One exercise, filmed for the general public. The part of the description that was read gives no dose.",
+      "ru": "Одно упражнение для широкой аудитории. В прочитанной части описания дозировки нет."
+    },
+    "caution": {
+      "en": "Keep the reach short and the pelvis steady. Stop if the movement brings on leg pain.",
+      "ru": "Вытягивайте руку и ногу невысоко, держите таз ровно. Остановитесь, если появляется боль в ноге."
+    },
+    "chapters": [],
+    "exercises": [
+      "bird-dog"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "Woz8RYQnbhU",
+    "title": "I Was Doing the McGill Big 3 Wrong Until I Saw This",
+    "channel": "Squat University",
+    "credential": "Not verified (the text read names no presenter or qualification)",
+    "durationSec": 1072,
+    "published": "2026",
+    "category": "mcgill",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Detailed form cues for the curl-up, side plank and bird dog. Useful once the easier versions feel steady.",
+      "ru": "Подробные подсказки по технике подъёма корпуса, боковой планки и «птицы-собаки». Пригодится, когда лёгкие варианты уже даются уверенно."
+    },
+    "takeaways": [
+      {
+        "en": "The presenter works through three core exercises and points out details that people often miss.",
+        "ru": "Ведущий разбирает три упражнения для кора и обращает внимание на детали, которые часто упускают."
+      }
+    ],
+    "limits": {
+      "en": "The page speaks of \"fixing\" low back pain, and that is too strong. These three exercises help about as much as other well-done exercise. They have not been shown to change a disc on MRI.",
+      "ru": "На странице обещают «исправить» боль в пояснице, это преувеличение. Эти упражнения помогают примерно так же, как другие хорошо подобранные. Не доказано, что они меняют диск на МРТ."
+    },
+    "caution": {
+      "en": "Start with short holds and the knees-down side plank. End the set when you can no longer hold steadily.",
+      "ru": "Начните с коротких удержаний и боковой планки с колен. Заканчивайте подход, когда уже не можете держать положение ровно."
+    },
+    "chapters": [],
+    "exercises": [
+      "curl-up",
+      "side-plank-knees",
+      "bird-dog"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "WWwXKJ5TzCQ",
+    "title": "McKenzie Method: Extension in Lying",
+    "channel": "Joel Laing",
+    "credential": "Not verified (the channel address says \"SpineHealthPhysio\", no qualification was read)",
+    "durationSec": 110,
+    "published": "2013",
+    "category": "mckenzie",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A clear look at the prone press-up. Save it for after an examination, if your clinician chooses this direction for you.",
+      "ru": "Наглядный показ разгибания в положении лёжа. Отложите его до осмотра и смотрите, если специалист выберет для вас это направление."
+    },
+    "takeaways": [
+      {
+        "en": "After the exercise, symptoms should stay better or sit closer to the middle of the back. The author uses this to judge whether it fits.",
+        "ru": "После упражнения симптомы должны оставаться слабее или сместиться ближе к центру спины. По этому признаку автор судит, подходит ли оно."
+      }
+    ],
+    "limits": {
+      "en": "The page calls it the most commonly needed McKenzie exercise. That does not mean it suits you: some people feel better bending forwards.",
+      "ru": "На странице сказано, что это самое востребованное упражнение по методу Маккензи. Это не значит, что оно подходит вам: некоторым легче при сгибании."
+    },
+    "caution": {
+      "en": "Needs assessment first. Stop if pain moves further down the leg, or if numbness or weakness appears.",
+      "ru": "Сначала нужен осмотр. Остановитесь, если боль опускается ниже по ноге, появляется онемение или слабость."
+    },
+    "chapters": [],
+    "exercises": [
+      "prone-lying",
+      "press-up"
+    ],
+    "needsAssessment": true
+  },
+  {
+    "id": "DVkMy_AjhZM",
+    "title": "WalkBack trial for low back pain",
+    "channel": "Australian Physiotherapy Association",
+    "credential": "Institution: Australian Physiotherapy Association, professional body. Funded by its Physiotherapy Research Foundation (from the description)",
+    "durationSec": 102,
+    "published": "2025",
+    "category": "walking",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "The reason walking sits at the centre of your plan, explained in under two minutes.",
+      "ru": "Меньше чем за две минуты объясняют, почему ходьба стоит в центре вашего плана."
+    },
+    "takeaways": [
+      {
+        "en": "About 70 percent of people who have low back pain will have it again, which is why preventing the next episode matters.",
+        "ru": "Примерно у 70 % людей боль в пояснице возвращается, поэтому важно думать о профилактике следующего эпизода."
+      }
+    ],
+    "limits": {
+      "en": "The trial followed people who had just recovered from ordinary low back pain. It did not test people with leg pain from a disc. Only the opening lines of the description were read.",
+      "ru": "В исследовании участвовали люди, недавно оправившиеся от обычной боли в пояснице. Боль в ноге из-за диска там не изучали. Прочитаны только первые строки описания."
+    },
+    "caution": {
+      "en": "Walk at a length you tolerate and build up gradually. Shorten the walk if leg pain spreads.",
+      "ru": "Ходите столько, сколько переносите, и прибавляйте постепенно. Сократите прогулку, если боль распространяется по ноге."
+    },
+    "chapters": [],
+    "exercises": [
+      "graded-walk"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "Q0W8PzVj9cA",
+    "title": "Mayo Clinic Minute: Ergonomic recommendations for working from home",
+    "channel": "Mayo Clinic",
+    "credential": "Institution: Mayo Clinic channel. The presenter is not named in the text read",
+    "durationSec": 126,
+    "published": "2020",
+    "category": "desk",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Two minutes to check your chair, desk and screen before a shift starts.",
+      "ru": "Две минуты, чтобы проверить стул, стол и монитор перед началом смены."
+    },
+    "takeaways": [
+      {
+        "en": "Chair height, space around your equipment and desk posture can all help your joints stay comfortable at work.",
+        "ru": "Высота стула, расположение техники и поза за столом влияют на то, насколько комфортно суставам во время работы."
+      }
+    ],
+    "limits": {
+      "en": "Desk setup is comfort advice. We found no trial showing that it treats a disc problem. Made for home offices in 2020, and only the start of the description was read.",
+      "ru": "Настройка рабочего места помогает комфорту. Исследований, где она лечила бы проблему с диском, мы не нашли. Видео снято в 2020 году для домашних офисов, прочитано только начало описания."
+    },
+    "caution": {
+      "en": "A good setup does not replace getting up and moving during the shift.",
+      "ru": "Даже удобное место не заменяет перерывов на движение во время смены."
+    },
+    "chapters": [],
+    "exercises": [
+      "desk-reset"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "HAOMz30ncgo",
+    "title": "BeSMART.ie Display Screen Equipment",
+    "channel": "Health and Safety Authority",
+    "credential": "Frank Power, Health and Safety Authority inspector who specialises in ergonomics (from the video description)",
+    "durationSec": 304,
+    "published": "2013",
+    "category": "desk",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A workplace regulator walks through screen work and its hazards. Useful if you can change little at your office desk and want to pick what matters.",
+      "ru": "Инспектор по охране труда разбирает работу за монитором и её риски. Пригодится, если в офисе можно изменить немногое и нужно выбрать главное."
+    },
+    "takeaways": [
+      {
+        "en": "An inspector with an ergonomics background gives tips for lowering the risks of screen work.",
+        "ru": "Инспектор, который занимается эргономикой, даёт советы, как уменьшить риски при работе за экраном."
+      }
+    ],
+    "limits": {
+      "en": "From 2013, so the equipment may look dated. It is workplace safety advice, not treatment for back pain.",
+      "ru": "Видео 2013 года, техника может выглядеть устаревшей. Это советы по охране труда, а не лечение боли в спине."
+    },
+    "caution": {
+      "en": "Change one thing at a time and keep what feels better after a few shifts.",
+      "ru": "Меняйте что-то одно и оставляйте то, от чего через несколько смен становится легче."
+    },
+    "chapters": [],
+    "exercises": [
+      "desk-reset"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "5M-b1c2spPE",
+    "title": "Deskercise - Lower Back and Torso Stretches",
+    "channel": "Mayo Clinic",
+    "credential": "Christine Eley, Mayo Clinic Employee Health Promotion Coordinator (from the video description)",
+    "durationSec": 129,
+    "published": "2013",
+    "category": "sitting",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Two minutes of stretches for people who sit all shift. You can do them beside your chair.",
+      "ru": "Две минуты растяжки для тех, кто сидит всю смену. Упражнения можно делать прямо у стула."
+    },
+    "takeaways": [
+      {
+        "en": "Long sitting can leave the lower body sore, and short stretches may help with stiffness.",
+        "ru": "От долгого сидения нижняя часть тела может ныть, а короткая растяжка порой уменьшает скованность."
+      }
+    ],
+    "limits": {
+      "en": "From 2013 and led by a health promotion coordinator whose clinical training is not stated. The page promises to prevent or reduce pain, which these stretches have not been shown to do on their own.",
+      "ru": "Видео 2013 года, его ведёт координатор программ здоровья. Есть ли у ведущего клиническая подготовка, не указано. Обещание предотвратить или уменьшить боль за счёт одной растяжки не доказано."
+    },
+    "caution": {
+      "en": "Move gently, and skip any stretch that sends pain, tingling or numbness into your leg.",
+      "ru": "Двигайтесь мягко и пропустите упражнение, если боль, покалывание или онемение уходят в ногу."
+    },
+    "chapters": [],
+    "exercises": [
+      "desk-reset",
+      "seated-tilt"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "VtauWcADpbk",
+    "title": "Home office ergonomics for sitting or standing desks",
+    "channel": "ChoosePT",
+    "credential": "Kristen Grater, PT, DPT, physical therapist (from the video description)",
+    "durationSec": 350,
+    "published": "2020",
+    "category": "standing-desk",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A physical therapist sets up both kinds of desk, seated and standing. Watch it if you can raise your desk or stand for part of the shift.",
+      "ru": "Физиотерапевт настраивает оба варианта стола, сидячий и стоячий. Посмотрите, если стол поднимается или вы можете часть смены работать стоя."
+    },
+    "takeaways": [
+      {
+        "en": "You can fit the workspace to your body and also change your own position. The video shows both.",
+        "ru": "Можно подстроить рабочее место под себя и менять своё положение. В видео показано и то и другое."
+      }
+    ],
+    "limits": {
+      "en": "The page talks about preventing strain and headaches. That is stronger than the evidence, because desk setup is mainly about comfort.",
+      "ru": "На странице говорится о профилактике перенапряжения и головной боли. Доказательства слабее: настройка стола влияет прежде всего на комфорт."
+    },
+    "caution": {
+      "en": "Standing still for a long time can also bring on back pain. Alternate sitting and standing about every 30 minutes and move in between.",
+      "ru": "Долгое неподвижное стояние тоже может вызвать боль в спине. Чередуйте сидение и стояние примерно каждые 30 минут и двигайтесь между ними."
+    },
+    "chapters": [],
+    "exercises": [
+      "desk-reset",
+      "calf-raise"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "y5rcORVH1E4",
+    "title": "Mayo Clinic Minute: Benefits of an active workstation",
+    "channel": "Mayo Clinic",
+    "credential": "Institution: Mayo Clinic channel. The presenter is not named in the text read",
+    "durationSec": 60,
+    "published": "2024",
+    "category": "standing-desk",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "One minute on why people who sit for long hours may want to stand up or move while they work.",
+      "ru": "Одна минута о том, почему тем, кто подолгу сидит, полезно вставать или двигаться во время работы."
+    },
+    "takeaways": [
+      {
+        "en": "The clip is aimed at people whose days are spent at a desk and encourages them to get on their feet.",
+        "ru": "Ролик обращён к тем, кто целыми днями сидит за столом, и предлагает им чаще вставать."
+      }
+    ],
+    "limits": {
+      "en": "A short news-style clip. The part that was read does not mention back pain, and trials of sit-stand desks show little average change in it.",
+      "ru": "Короткий новостной ролик. В прочитанной части о боли в спине не говорится, а в исследованиях столов с регулировкой высоты она в среднем почти не менялась."
+    },
+    "caution": {
+      "en": "You do not need special equipment. Getting up for two or three minutes works too.",
+      "ru": "Специальное оборудование не нужно. Можно просто вставать на две-три минуты."
+    },
+    "chapters": [],
+    "exercises": [
+      "desk-reset",
+      "graded-walk"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "-yt4EsinRjc",
+    "title": "Best Sleeping Position for Back Pain, Sciatica, & Leg Pain (Great Tips)",
+    "channel": "Bob & Brad",
+    "credential": "Bob Schrupp and Brad Heineck, physical therapists (as described on the page, licences not checked)",
+    "durationSec": 641,
+    "published": "2016",
+    "category": "sleep-position",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Two physical therapists show ways to lie more comfortably with back or leg pain. Try the ideas in your main sleep after a shift.",
+      "ru": "Два физиотерапевта показывают, как удобнее лечь при боли в спине или ноге. Попробуйте эти варианты во время основного сна после смены."
+    },
+    "takeaways": [
+      {
+        "en": "The presenters demonstrate lying positions meant to ease back pain, sciatica and leg pain.",
+        "ru": "Ведущие показывают положения лёжа, которые должны облегчить боль в спине, ишиас и боль в ноге."
+      }
+    ],
+    "limits": {
+      "en": "The word \"best\" goes too far. Few studies compare sleep positions, so treat this as comfort advice. The channel may also promote products.",
+      "ru": "Слово «лучшая» преувеличено. Позы для сна сравнивали мало, поэтому относитесь к видео как к советам для удобства. Канал может рекламировать товары."
+    },
+    "caution": {
+      "en": "Any position you sleep well in is acceptable. Changing position at night is normal.",
+      "ru": "Подходит любая поза, в которой вы хорошо спите. Менять положение ночью нормально."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "1xioiSDHaWM",
+    "title": "How to Get Out of Bed Without Back Stress - Ask Doctor Jo",
+    "channel": "AskDoctorJo",
+    "credential": "Not verified (the text read gives no qualification)",
+    "durationSec": 143,
+    "published": "2013",
+    "category": "sleep-position",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Shows the log roll, a gentle way to get up when your back is stiff after sleep.",
+      "ru": "Показывает, как вставать через бок. Это мягкий способ подняться, если после сна спина скована."
+    },
+    "takeaways": [
+      {
+        "en": "The log roll is offered to people with back pain or a back injury as an easier way out of bed.",
+        "ru": "Вставать через бок предлагают при боли в спине или после травмы: так подниматься легче."
+      }
+    ],
+    "limits": {
+      "en": "A comfort technique with no trial behind it that we know of. The page sells a worksheet.",
+      "ru": "Это приём для удобства, исследований о нём мы не нашли. На странице продают памятку с упражнением."
+    },
+    "caution": {
+      "en": "Use it during a flare. On easier days you can get up the way you like.",
+      "ru": "Пользуйтесь им при обострении. В спокойные дни вставайте так, как вам привычно."
+    },
+    "chapters": [],
+    "exercises": [
+      "log-roll"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "8xmu6Lqwcvk",
+    "title": "Healthy Sleep Practices for Shift Workers: Consensus sleep hygiene guidelines",
+    "channel": "Sleep Health Foundation",
+    "credential": "Alexandra Shriane, CQ University, winner of the foundation's 2023 sleep science communication award (from the description)",
+    "durationSec": 288,
+    "published": "2023",
+    "category": "night-shift",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "One of the few videos made for people who sleep by day. It presents sleep guidance written for shift workers.",
+      "ru": "Одно из немногих видео для тех, кто спит днём. В нём представлены рекомендации по сну, составленные для сменных работников."
+    },
+    "takeaways": [
+      {
+        "en": "The Sleep Health Foundation gave this video its 2023 award for communicating sleep science.",
+        "ru": "Это видео получило премию Sleep Health Foundation 2023 года за популяризацию науки о сне."
+      }
+    ],
+    "limits": {
+      "en": "It is about sleep, not back pain. The guidance is an expert consensus. Only the opening of the description was read, so the advice itself is not summarised here.",
+      "ru": "Видео о сне, а не о спине. Рекомендации основаны на согласованном мнении экспертов. Прочитано только начало описания, поэтому сами советы здесь не пересказаны."
+    },
+    "caution": {
+      "en": "If you keep sleeping badly or get dangerously sleepy on the way home, talk to a clinician.",
+      "ru": "Если сон остаётся плохим или вас клонит в сон по дороге домой, обсудите это с врачом."
+    },
+    "chapters": [],
+    "exercises": [
+      "belly-breathing",
+      "relaxation"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "-ejmzdOf5dw",
+    "title": "Ep 207 Sleep Strategies for Shift Work",
+    "channel": "EM Cases",
+    "credential": "Dr. Michael Mak, described on the page as a sleep expert. Produced by Emergency Medicine Cases, a medical education podcast",
+    "durationSec": 4864,
+    "published": "2025",
+    "category": "night-shift",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A long conversation about sleeping well around shifts. Listen to it like a podcast, for example on a walk before work.",
+      "ru": "Подробный разговор о том, как высыпаться при сменной работе. Можно слушать как подкаст, например на прогулке перед сменой."
+    },
+    "takeaways": [
+      {
+        "en": "A sleep expert offers shift workers research-based ideas for performance, recovery and health.",
+        "ru": "Эксперт по сну делится со сменными работниками научно обоснованными идеями о работоспособности, восстановлении и здоровье."
+      }
+    ],
+    "limits": {
+      "en": "Over 80 minutes and made for emergency doctors, whose shifts rotate. Your fixed evening-to-night pattern may need simpler steps. The advice itself was not read.",
+      "ru": "Больше 80 минут, запись для врачей неотложной помощи, у которых смены чередуются. При постоянном графике с вечера до ночи шаги могут быть проще. Сами советы не прочитаны."
+    },
+    "caution": {
+      "en": "Ask a clinician or pharmacist before trying any sleep medicine or supplement that is mentioned.",
+      "ru": "Прежде чем пробовать упомянутые снотворные или добавки, посоветуйтесь с врачом или фармацевтом."
+    },
+    "chapters": [],
+    "exercises": [
+      "graded-walk"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "ctMrDzw8LYQ",
+    "title": "How To Perform A Dowel Hip Hinge",
+    "channel": "Champion Physical Therapy and Performance",
+    "credential": "A physical therapy and training centre. \"Coach Kiefer\" presents, his qualification is not stated",
+    "durationSec": 17,
+    "published": "2018",
+    "category": "lifting",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Seventeen seconds that show the hip hinge with a stick along your back. It is the base for lifting, bending and later gym work.",
+      "ru": "За семнадцать секунд показан наклон в тазобедренных суставах с палкой вдоль спины. Это основа для подъёма предметов, наклонов и будущих занятий в зале."
+    },
+    "takeaways": [
+      {
+        "en": "A coach uses a dowel to teach the hinge as a step towards better deadlift technique.",
+        "ru": "Тренер с помощью палки учит наклону, чтобы улучшить технику становой тяги."
+      }
+    ],
+    "limits": {
+      "en": "A drill for deadlift technique, with no advice on pain. Hinging is one comfortable option for bending. We found no proof that it prevents injury.",
+      "ru": "Это упражнение для техники становой тяги, о боли в нём не говорится. Такой наклон удобен, но доказательств, что он предотвращает травмы, мы не нашли."
+    },
+    "caution": {
+      "en": "Practise with the stick only. Leave weights until a clinician has examined you and cleared loading.",
+      "ru": "Тренируйтесь только с палкой. К весам переходите после осмотра, когда специалист разрешит нагрузку."
+    },
+    "chapters": [],
+    "exercises": [
+      "hip-hinge"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "uTlldYO_1Ls",
+    "title": "Proper Body Mechanics When Lifting",
+    "channel": "Desert Orthopedic Center",
+    "credential": "Physical Therapy Department, Eisenhower Desert Orthopedic Center (from the video description)",
+    "durationSec": 49,
+    "published": "2025",
+    "category": "lifting",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Under a minute from a physical therapy team on lifting something heavy. Handy before moving house or carrying shopping.",
+      "ru": "Меньше минуты от команды физиотерапевтов о том, как поднимать тяжёлое. Пригодится перед переездом или походом за покупками."
+    },
+    "takeaways": [
+      {
+        "en": "The clinic's physical therapists go over body position for lifting heavy objects.",
+        "ru": "Физиотерапевты клиники разбирают положение тела при подъёме тяжёлых предметов."
+      }
+    ],
+    "limits": {
+      "en": "It speaks of one safe way to lift. We found no proof that a single technique prevents back pain, so use it as a comfortable option.",
+      "ru": "В видео говорится об одном безопасном способе подъёма. Доказательств, что какая-то одна техника предотвращает боль в спине, мы не нашли. Считайте её удобным вариантом."
+    },
+    "caution": {
+      "en": "Test the weight first, split heavy loads and ask for help during a flare. You do not have to avoid bending.",
+      "ru": "Сначала оцените вес, разделите тяжёлое на части, при обострении попросите помочь. Отказываться от наклонов не нужно."
+    },
+    "chapters": [],
+    "exercises": [
+      "hip-hinge"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "iZ611vwxI4I",
+    "title": "Bridge - Spine School",
+    "channel": "Nottingham University Hospitals NHS Trust",
+    "credential": "Institution: NHS hospital trust channel. The presenter is not named in the text read",
+    "durationSec": 39,
+    "published": "2024",
+    "category": "hips",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Shows the bridge, the first strength step for your hips and buttocks. It takes less than a minute to watch.",
+      "ru": "Показан ягодичный мостик, первый шаг в укреплении бёдер и ягодиц. Просмотр занимает меньше минуты."
+    },
+    "takeaways": [
+      {
+        "en": "The bridge is one of the exercises in the hospital's Spine School care plan.",
+        "ru": "Мостик входит в набор упражнений больничной программы Spine School."
+      }
+    ],
+    "limits": {
+      "en": "A demonstration only, made for people waiting for spinal surgery. The text that was read gives no sets or repetitions.",
+      "ru": "Только показ движения для пациентов, ожидающих операцию на позвоночнике. Подходы и повторения в прочитанном тексте не указаны."
+    },
+    "caution": {
+      "en": "Lift only as high as feels easy. Lower down if you feel it mainly in your back or leg.",
+      "ru": "Поднимайте таз до удобной высоты. Опуститесь, если нагрузка чувствуется в основном в спине или ноге."
+    },
+    "chapters": [],
+    "exercises": [
+      "glute-bridge"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "i2r_o6JRdyU",
+    "title": "How to Perform Hip Abduction in Side-lying",
+    "channel": "Physical Therapy Nation",
+    "credential": "The page credits Dr. Matthew Rome and Equilibrium Physical Therapy. Qualifications not checked",
+    "durationSec": 104,
+    "published": "2020",
+    "category": "hips",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Shows the side-lying leg raise and how to feel it in the side of the hip. A good next step after the bridge.",
+      "ru": "Показан подъём ноги лёжа на боку и то, как почувствовать работу сбоку бедра. Хороший следующий шаг после мостика."
+    },
+    "takeaways": [
+      {
+        "en": "The movement targets the gluteus medius, a muscle at the side of the hip.",
+        "ru": "Движение нагружает среднюю ягодичную мышцу, она расположена сбоку бедра."
+      }
+    ],
+    "limits": {
+      "en": "A technique clip for one muscle. The text that was read says nothing about back or leg pain and gives no dose.",
+      "ru": "Ролик о технике для одной мышцы. В прочитанном тексте нет ни слова о боли в спине или ноге, нет и дозировки."
+    },
+    "caution": {
+      "en": "Lift the leg only a little and keep the waist still. Choose another exercise if lying on that side hurts.",
+      "ru": "Поднимайте ногу невысоко, талию держите неподвижно. Если лежать на этом боку больно, выберите другое упражнение."
+    },
+    "chapters": [],
+    "exercises": [
+      "side-leg-raise"
+    ],
+    "needsAssessment": false
+  },
+  {
+    "id": "ETWLtEbi7dE",
+    "title": "Pain with Deadlifts? (How To Help)",
+    "channel": "E3 Rehab",
+    "credential": "Not verified (the text read names no presenter or qualification)",
+    "durationSec": 725,
+    "published": "2021",
+    "category": "gym",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "For later, when you return to the gym. It shows ways to change the deadlift when your hip or lower back complains, so you do not have to give it up.",
+      "ru": "На будущее, когда вы вернётесь в зал. Показано, как изменить становую тягу, если беспокоят бедро или поясница, и не отказываться от неё совсем."
+    },
+    "takeaways": [
+      {
+        "en": "There are several ways to adapt a deadlift when it hurts, so stopping is not the only choice.",
+        "ru": "Если тяга вызывает боль, её можно изменить несколькими способами. Бросать упражнение необязательно."
+      }
+    ],
+    "limits": {
+      "en": "About deadlifts with hip or low back pain in general. The text that was read does not mention leg pain from a disc. The page sells programmes.",
+      "ru": "Речь о становой тяге при боли в бедре или пояснице в целом. Боль в ноге из-за диска в прочитанном тексте не упоминается. На странице продают программы."
+    },
+    "caution": {
+      "en": "Loaded lifting needs an assessment first. Start light and from a raised height when you are cleared.",
+      "ru": "Перед работой с весом нужен осмотр. Когда нагрузку разрешат, начинайте с малого веса и с возвышения."
+    },
+    "chapters": [],
+    "exercises": [
+      "raised-deadlift",
+      "hip-hinge"
+    ],
+    "needsAssessment": true
+  },
+  {
+    "id": "ePT7VXUEPeI",
+    "title": "Low Back Pain",
+    "channel": "UHN Patient Education",
+    "credential": "Institution: University Health Network patient education channel (Toronto). Speakers are not named in the text read",
+    "durationSec": 3636,
+    "published": "2022",
+    "category": "pain-science",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A full hospital class on pain: the types of pain, how pain can become persistent, and what helps. Split it over a few breaks.",
+      "ru": "Полноценное занятие от больницы: какие бывают виды боли, как боль становится хронической и что помогает. Удобно смотреть частями в перерывах."
+    },
+    "takeaways": [
+      {
+        "en": "It explains three types of pain: nociceptive, neuropathic and nociplastic.",
+        "ru": "Объясняются три вида боли: ноцицептивная, нейропатическая и ноципластическая."
+      },
+      {
+        "en": "Acute and chronic low back pain get separate chapters, followed by treatments and tips from people who live with it.",
+        "ru": "Острой и хронической боли посвящены отдельные главы, затем идут методы лечения и советы людей, живущих с болью."
+      }
+    ],
+    "limits": {
+      "en": "An hour long and recorded as a live session. The 13 chapter titles were read. Times are given only for the first chapters, because the rest were cut off.",
+      "ru": "Видео длится час, это запись прямого эфира. Прочитаны тринадцать названий глав. Время указано только для первых глав, остальное было обрезано."
+    },
+    "caution": {
+      "en": "The class covers low back pain in general. It does not replace an examination if you have leg symptoms.",
+      "ru": "Занятие посвящено боли в пояснице в целом. При симптомах в ноге оно не заменяет осмотр."
+    },
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Introduction"
+      },
+      {
+        "t": 430,
+        "label": "What is pain"
+      },
+      {
+        "t": 790,
+        "label": "Types of pain - nociceptive pain (acute pain)"
+      }
+    ],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "ikUzvSph7Z4",
+    "title": "Tame The Beast — It's time to rethink persistent pain",
+    "channel": "Tame the Beast – It's time to rethink persistent pain",
+    "credential": "Not verified (the text read does not name the authors)",
+    "durationSec": 300,
+    "published": "2017",
+    "category": "pain-science",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A five-minute film about why pain can last longer than expected. It may help on days when pain feels like proof of damage.",
+      "ru": "Пятиминутный фильм о том, почему боль может держаться дольше ожидаемого. Он поддержит в дни, когда кажется, что боль равна повреждению."
+    },
+    "takeaways": [
+      {
+        "en": "Pain researchers now see long-lasting pain differently, and your view of it can affect how strongly it is felt.",
+        "ru": "Учёные стали иначе смотреть на длительную боль: то, как вы её понимаете, может влиять на её силу."
+      }
+    ],
+    "limits": {
+      "en": "It is about persistent pain in general, not discs or nerve roots. Changing how you think about pain helps some people, but it is not a complete treatment.",
+      "ru": "Фильм о хронической боли в целом, а не о дисках и корешках. Новый взгляд на боль помогает не всем и не заменяет лечение."
+    },
+    "caution": {
+      "en": "Pain is real, whatever its source. New numbness, weakness or bladder changes need a clinician, not a video.",
+      "ru": "Боль реальна при любой причине. При новом онемении, слабости или нарушениях мочеиспускания нужен врач, а не видео."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "VVlgMeVaHOU",
+    "title": "7 common back pain myths - Mayo Clinic Health System",
+    "channel": "Mayo Clinic Health System",
+    "credential": "Institution: Mayo Clinic Health System channel. No presenter is named in the description",
+    "durationSec": 99,
+    "published": "2024-01-19",
+    "category": "myths",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Clears up seven beliefs in under two minutes, including the ones about bed rest and exercise.",
+      "ru": "Меньше чем за две минуты разбирает семь убеждений, в том числе о постельном режиме и упражнениях."
+    },
+    "takeaways": [
+      {
+        "en": "Resting in bed helps some people, but it can also make pain last longer.",
+        "ru": "Кому-то постельный режим помогает, но он может и затянуть боль."
+      },
+      {
+        "en": "Being active usually helps you manage back pain and lowers the chance of more.",
+        "ru": "Активность обычно помогает справляться с болью в спине и снижает риск новых эпизодов."
+      },
+      {
+        "en": "Many people feel better without an operation, through therapy and changes in daily habits.",
+        "ru": "Многим становится легче без операции: помогают лечебные занятия и изменение привычек."
+      },
+      {
+        "en": "No single mattress firmness suits everyone, so try a few and trust your comfort.",
+        "ru": "Одной правильной жёсткости матраса нет. Попробуйте разные и ориентируйтесь на свой комфорт."
+      }
+    ],
+    "limits": {
+      "en": "It blames slouching at screens more firmly than we can support. We found no trial showing that one posture causes back pain. The page also invites viewers to book an appointment.",
+      "ru": "Сутулость за экраном здесь названа причиной боли слишком уверенно. Мы не нашли исследований, где боль вызывала бы какая-то одна поза. На странице также приглашают записаться на приём."
+    },
+    "caution": {
+      "en": "Serious causes are uncommon, but they exist. Learn the warning signs as well.",
+      "ru": "Серьёзные причины встречаются редко, но они есть. Ознакомьтесь и с тревожными признаками."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "8rRq5QqoK3o",
+    "title": "Cauda equina syndrome - a surgical emergency",
+    "channel": "The Chartered Society of Physiotherapy",
+    "credential": "Made by consultant physiotherapists who specialise in cauda equina syndrome, for the UK professional body (from the video description)",
+    "durationSec": 502,
+    "published": "2017",
+    "category": "warning-signs",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "Shows how physiotherapists are taught to spot the rare back emergency. Watch it once, calmly, so you know which signs mean \"go now\".",
+      "ru": "Показывает, как физиотерапевтов учат распознавать редкое неотложное состояние. Посмотрите один раз и спокойно, чтобы знать, при каких признаках ехать сразу."
+    },
+    "takeaways": [
+      {
+        "en": "The chapters move from what the syndrome is to its warning signs, patient experiences, tests and safety advice.",
+        "ru": "Главы идут от определения синдрома к тревожным признакам, историям пациентов, обследованию и правилам безопасности."
+      }
+    ],
+    "limits": {
+      "en": "Made for clinicians, so the language is technical. Only the opening of the description and the nine chapter titles were read, without times.",
+      "ru": "Видео снято для специалистов, язык профессиональный. Прочитаны начало описания и девять названий глав, без времени."
+    },
+    "caution": {
+      "en": "Go to emergency care now for numbness around the genitals or anus, new trouble with peeing or bowel control, or weakness or numbness in both legs that is severe or getting worse. Do not watch a video first.",
+      "ru": "Немедленно обратитесь за экстренной помощью при онемении в области половых органов или ануса, при новых нарушениях мочеиспускания или контроля стула, при сильной или нарастающей слабости или онемении в обеих ногах. Не тратьте время на видео."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "cBNgyyLlqcU",
+    "title": "When to Worry About Back Pain",
+    "channel": "OrthoVirginia",
+    "credential": "Dr. Steven Hughes, OrthoVirginia (from the description). A hashtag suggests a spine surgeon, not confirmed",
+    "durationSec": 1703,
+    "published": "2023",
+    "category": "warning-signs",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A calm talk that separates ordinary back pain from pain that needs a check.",
+      "ru": "Спокойный рассказ о том, чем обычная боль в спине отличается от боли, которую нужно проверить."
+    },
+    "takeaways": [
+      {
+        "en": "A doctor explains which back pain is part of normal life and which is a reason for concern.",
+        "ru": "Врач объясняет, какая боль в спине бывает у многих, а какая служит поводом для беспокойства."
+      }
+    ],
+    "limits": {
+      "en": "Almost half an hour long and made by an orthopaedic practice that treats patients. Only the opening of the description was read, so check the exact signs in the app's own warning list.",
+      "ru": "Видео длится почти полчаса, его выпустила частная ортопедическая клиника. Прочитано только начало описания, поэтому сами признаки сверяйте со списком в приложении."
+    },
+    "caution": {
+      "en": "If you have a warning sign now, get care first and watch later.",
+      "ru": "Если тревожный признак есть сейчас, сначала обратитесь за помощью, а видео посмотрите потом."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  },
+  {
+    "id": "x71Y5ijW4DU",
+    "title": "Lower Back Pain Rehab (Exercises | Education | Myths | Prevention)",
+    "channel": "E3 Rehab",
+    "credential": "Not verified (the text read names no presenter or qualification)",
+    "durationSec": 1245,
+    "published": "2025",
+    "category": "long-term",
+    "review": "page",
+    "embeddable": true,
+    "checkedOn": "2026-12-31",
+    "why": {
+      "en": "A twenty-minute overview for the long run: education, exercises, common myths and prevention in one place.",
+      "ru": "Двадцатиминутный обзор на перспективу: объяснения, упражнения, мифы и профилактика в одном видео."
+    },
+    "takeaways": [
+      {
+        "en": "It is meant for people whose low back pain is new, will not go away or keeps coming back.",
+        "ru": "Видео рассчитано на тех, у кого боль в пояснице появилась недавно, не проходит или возвращается."
+      }
+    ],
+    "limits": {
+      "en": "Only the title and the opening of the description were read. The page leads with a paid back programme, and \"prevention\" is best read as lowering the chance of another episode.",
+      "ru": "Прочитаны только название и начало описания. На странице первой стоит ссылка на платную программу, а «профилактику» лучше понимать как снижение вероятности нового эпизода."
+    },
+    "caution": {
+      "en": "Pick exercises that match your current level in the app. Get checked before adding weight.",
+      "ru": "Выбирайте упражнения по своему текущему уровню в приложении. Перед добавлением веса пройдите осмотр."
+    },
+    "chapters": [],
+    "exercises": [],
+    "needsAssessment": false
+  }
+]

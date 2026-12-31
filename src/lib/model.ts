@@ -38,7 +38,9 @@ export interface Settings {
   plan: string[];                  // ordered exercise ids for today's session
   savedVideos: string[];
   privacy: boolean;                // blur sensitive values
-  seenDemo: boolean;
+  demo: boolean;                   // sample data is loaded
+  emergency: string;               // local emergency number chosen by the person
+  setup: Record<string, boolean>;  // workstation checklist
 }
 
 export interface Shift {
@@ -87,6 +89,7 @@ export interface Doc { id: string; name: string; type: string; size: number; dat
 export interface VideoState { id: string; watched: boolean; at: number }
 export interface Questionnaire { id: string; at: number; day: DateKey; tool: 'rmdq' | 'psfs'; answers: number[]; labels?: string[]; score: number }
 
+export const SETUP_KEYS = ['name', 'tz', 'workDays', 'shiftStart', 'shiftEnd', 'goals', 'emergency', 'lang'] as const;
 /** The private medical record. It never ships with the app: it is imported by the person. */
 export interface HealthRecord {
   format: 'lumbar-record'; version: 1; demo: boolean;
@@ -109,11 +112,13 @@ export interface HealthRecord {
   roots: { finding: T; root: string; match: T; confidence: T }[];
   questions: T[];
   archive?: { title: string; preparedOn: DateKey; markdown: string };
+  /** Optional schedule and preferences that travel with the private file. */
+  setup?: Partial<Pick<Settings, 'name' | 'tz' | 'workDays' | 'shiftStart' | 'shiftEnd' | 'goals' | 'emergency' | 'lang'>>;
 }
 
 export const defaultSettings: Settings = {
   onboarded: false, name: '', lang: 'en', theme: 'system', motion: 'system',
-  tz: 'Asia/Dushanbe', workDays: [1, 2, 3, 4, 5, 6], shiftStart: '17:00', shiftEnd: '03:00', overrides: {},
+  tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', workDays: [1, 2, 3, 4, 5, 6], shiftStart: '17:00', shiftEnd: '03:00', overrides: {},
   sleepStart: null, sleepEnd: null,
   breakEvery: 30, walkEvery: 4, mealAfterMin: 240,
   routine: [
@@ -122,6 +127,6 @@ export const defaultSettings: Settings = {
     { id: 'checkin', title: '', kind: 'checkin', offsetMin: -15, durationMin: 1, enabled: true },
   ],
   notifications: false, sound: true, walkGoalMin: 20, goals: [], activityLevel: '', experience: '', equipment: [],
-  minutesPerDay: 15, restrictions: '', approved: [], favourites: [], plan: [], savedVideos: [], privacy: false, seenDemo: false,
+  minutesPerDay: 15, restrictions: '', approved: [], favourites: [], plan: [], savedVideos: [], privacy: false, demo: false, emergency: '', setup: {},
 };
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);

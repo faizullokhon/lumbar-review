@@ -1,0 +1,79 @@
+/* Spine drawings. Every colour comes from the design tokens, with a fallback for standalone use. */
+.sp-fig { margin: 0; width: 100%; --sp-bone: var(--bone, #e9e1cf); --sp-line: var(--bone-line, #8c8268); --sp-disc: var(--disc, #5c9dc4); --sp-strong: var(--disc-strong, #2f7fae);
+  --sp-nerve: var(--nerve, #d9a441); --sp-canal: var(--canal, #dce8ea); --sp-ink: var(--ink, #16242b); --sp-muted: var(--muted, #51626a); --sp-surface: var(--surface, #fbfcfa); --sp-accent: var(--accent, #0b5d63); --sp-on-bone: #342d1f; }
+.sp-svg { display: block; width: 100%; height: auto; margin: 0 auto; max-width: 440px; overflow: visible; }
+.sp-svg.is-wide { max-width: 760px; }
+.sp-svg text { font: 500 12.5px/1 var(--font, system-ui, sans-serif); fill: var(--sp-ink); user-select: none; -webkit-user-select: none; }
+.sp-cap { max-width: 60ch; margin: 8px auto 0; font-size: 0.875rem; line-height: 1.45; color: var(--sp-muted); }
+.sp-key { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border: 2.5px solid var(--leg, #c4570f); border-radius: 50%; vertical-align: -1px; }
+
+.sp-bone { fill: var(--sp-bone); stroke: var(--sp-line); stroke-width: 1.1; stroke-linejoin: round; }
+.sp-grain { fill: none; stroke: var(--sp-line); stroke-width: 0.6; opacity: 0.4; }
+.sp-ghost { fill: color-mix(in srgb, var(--sp-bone) 52%, transparent); stroke: var(--sp-line); stroke-width: 1; stroke-linejoin: round; }
+.sp-canal { fill: var(--sp-canal); }
+.sp-sac { fill: color-mix(in srgb, var(--sp-canal) 45%, var(--sp-surface)); stroke: color-mix(in srgb, var(--sp-canal) 45%, var(--sp-muted)); stroke-width: 0.9; }
+.sp-cord { fill: color-mix(in srgb, var(--sp-nerve) 58%, var(--sp-surface)); stroke: var(--sp-nerve); stroke-width: 0.8; }
+.sp-strand { fill: none; stroke: var(--sp-nerve); stroke-width: 0.95; stroke-linecap: round; opacity: 0.85; }
+.sp-root { fill: none; stroke: var(--sp-nerve); stroke-width: 3.6; stroke-linecap: round; }
+.sp-rootline { fill: none; stroke: color-mix(in srgb, var(--sp-nerve) 55%, var(--sp-on-bone)); stroke-width: 5; stroke-linecap: round; }
+.sp-node { fill: var(--sp-nerve); stroke: color-mix(in srgb, var(--sp-nerve) 55%, var(--sp-on-bone)); stroke-width: 0.8; }
+.sp-disc { fill: color-mix(in srgb, var(--sp-disc) 78%, var(--sp-surface)); stroke: color-mix(in srgb, var(--sp-disc) 70%, var(--sp-on-bone)); stroke-width: 1; }
+.sp-nucleus { fill: color-mix(in srgb, var(--sp-disc) 42%, #fff); }
+.sp-lamella { fill: none; stroke: color-mix(in srgb, var(--sp-disc) 70%, var(--sp-on-bone)); stroke-width: 0.7; opacity: 0.55; }
+.sp-lig { fill: none; stroke: color-mix(in srgb, var(--sp-line) 78%, var(--sp-surface)); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sp-joint { fill: none; stroke: var(--sp-disc); stroke-width: 1.8; stroke-linecap: round; }
+.sp-zone { fill: none; stroke: none; }
+.sp-edge { fill: none; stroke: var(--sp-ink); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.75; }
+.sp-svg text.sp-onbone { fill: var(--sp-on-bone); font-size: 11.5px; font-weight: 600; text-anchor: middle; }
+.sp-pick { cursor: pointer; }
+
+.sp-tag rect { fill: var(--sp-surface); stroke: var(--sp-nerve); stroke-width: 1.4; }
+.sp-svg .sp-tag text { font-size: 11px; font-weight: 650; text-anchor: middle; }
+.sp-ring { fill: none; stroke: var(--leg, #c4570f); stroke-width: 2.4; }
+
+.sp-btn { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.sp-btn:focus-visible { outline: none; }
+.sp-hit { fill: transparent; }
+.sp-focus { fill: none; stroke: var(--sp-strong); stroke-width: 2.5; opacity: 0; }
+.sp-btn:focus-visible .sp-focus { opacity: 1; }
+.sp-halo { fill: none; stroke: var(--sp-surface); stroke-width: 3.2; opacity: 0.75; }
+.sp-lead { fill: none; stroke: var(--sp-ink); stroke-width: 0.9; }
+.sp-dot { fill: var(--sp-ink); stroke: var(--sp-surface); stroke-width: 1; }
+.sp-label.is-on .sp-lead, .sp-label.is-on .sp-dot { stroke: var(--sp-accent); } .sp-label.is-on .sp-lead { stroke-width: 1.8; } .sp-label.is-on .sp-dot { fill: var(--sp-accent); }
+.sp-svg .sp-btn.is-on text { fill: var(--sp-accent); font-weight: 700; }
+@media (hover: hover) { .sp-svg .sp-btn:hover text { fill: var(--sp-accent); } .sp-level:hover .sp-disc { fill: var(--sp-disc); } }
+
+/* Selected parts. */
+.sp-level.is-on .sp-disc { fill: var(--sp-strong); stroke: var(--sp-ink); stroke-width: 1.3; }
+.sp-hot { stroke: var(--sp-accent) !important; stroke-width: 2.2 !important; opacity: 1 !important; }
+.sp-hot.sp-lig { stroke-width: 3.6 !important; } .sp-hot.sp-strand { stroke-width: 1.5 !important; } .sp-hot.sp-joint { stroke-width: 3 !important; }
+.sp-hot.sp-zone, .sp-hot.sp-canal { fill: color-mix(in srgb, var(--sp-accent) 24%, transparent); }
+
+.sp-shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; max-width: 560px; margin: 0 auto 12px; }
+.sp-shapes button, .sp3-tools button { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-strong, #7d8d91); border-radius: 8px; background: var(--sp-surface); color: var(--sp-ink); font: 500 0.9375rem/1.2 var(--font, system-ui, sans-serif); cursor: pointer; }
+.sp-shapes button[aria-pressed='true'], .sp3-tools button[aria-pressed='true'] { background: var(--sp-accent); border-color: var(--sp-accent); color: var(--on-accent, #fff); }
+
+.sp3-stage { position: relative; height: 460px; border-radius: 10px; overflow: hidden; }
+.sp3-view { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; border-radius: 10px; }
+.sp3-view:active { cursor: grabbing; }
+.sp3-view:focus-visible { outline: 3px solid var(--sp-strong); outline-offset: -3px; }
+.sp3-view canvas { display: block; width: 100%; height: 100%; }
+.sp3-leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sp3-leads line { stroke: var(--sp-muted); stroke-width: 1; } .sp3-leads line.is-on { stroke: var(--sp-accent); stroke-width: 2; }
+.sp3-tag { position: absolute; left: 0; top: 0; min-width: 58px; height: 44px; padding: 0 4px 0 8px; border: 0; background: none; color: var(--sp-ink); font: 600 0.875rem/1 var(--font, system-ui, sans-serif); text-align: left; cursor: pointer; text-shadow: 0 0 3px var(--sp-surface), 0 0 3px var(--sp-surface), 0 0 5px var(--sp-surface); }
+.sp3-tag[aria-pressed='true'] { color: var(--sp-accent); font-weight: 750; }
+.sp3-tag:focus-visible { outline: 3px solid var(--sp-strong); outline-offset: -3px; border-radius: 6px; }
+.sp3-bone { position: absolute; left: 0; top: 0; font: 500 0.8125rem/1 var(--font, system-ui, sans-serif); color: var(--sp-muted); pointer-events: none; }
+.sp3-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+
+.sp3-tools > div { display: flex; gap: 6px; }
+.sp3-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; }
+.sp3-off { display: grid; align-content: center; gap: 12px; min-height: 220px; padding: 16px; border: 1px solid var(--line, #d3dcda); border-radius: 10px; color: var(--sp-ink); }
+@media (min-width: 700px) { .sp3-stage { height: 580px; } }
+@media (forced-colors: active) { .sp-focus { stroke: Highlight; } .sp-btn.is-on text { fill: Highlight; } }
+
+/* Shapes are drawn in millimetres and scaled, so their lines keep screen widths. */
+.sp-thin :is(path, circle) { vector-effect: non-scaling-stroke; }
+.sp-thin ellipse { vector-effect: non-scaling-stroke; }
+.sp-rootline.sp-thick { stroke-width: 9.5; } .sp-root.sp-thick { stroke-width: 7.6; }
+.sp-svg .sp-way text { fill: var(--sp-muted); font-size: 11.5px; font-weight: 450; }
