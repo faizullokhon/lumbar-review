@@ -76,5 +76,6 @@ export function formatDate(key: DateKey, lang: 'en' | 'ru', style: 'short' | 'lo
   const o: Intl.DateTimeFormatOptions = style === 'short' ? { day: 'numeric', month: 'short' }
     : style === 'weekday' ? { weekday: 'long', day: 'numeric', month: 'long' }
     : { day: 'numeric', month: 'long', year: 'numeric' };
-  return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { ...o, timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d));
+  const s = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { ...o, timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d));
+  return style === 'weekday' ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }

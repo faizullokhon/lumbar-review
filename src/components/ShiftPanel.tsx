@@ -4,7 +4,7 @@ import { useI18n } from '../lib/i18n';
 import { kindHint, kindName } from '../lib/labels';
 import type { Shift } from '../lib/model';
 import { shiftActions as act } from '../lib/reminders';
-import { dueItem, isPaused, isQuiet, looksForgotten, nextItem, openShift, plannedShift, posture, relevantShift, startShift, trackingDay, workedMs } from '../lib/shift';
+import { dueItem, isPaused, isQuiet, lastReset, looksForgotten, nextItem, openShift, plannedShift, posture, relevantShift, startShift, trackingDay, workedMs } from '../lib/shift';
 import { put, remove, toast, useStore } from '../lib/store';
 import { addDays, at, clock, duration, formatDate, MIN } from '../lib/time';
 import { go } from '../lib/router';
@@ -45,7 +45,7 @@ export function ShiftPanel({ now }: { now: number }) {
     </section>;
   }
   const paused = isPaused(open), quiet = isQuiet(open, now), due = dueItem(settings, open, now), next = nextItem(settings, open, now), pos = open.positions.at(-1)?.pos ?? 'sit';
-  const left = open.plannedEnd - now, since = now - Math.max(open.startedAt, ...open.breaks.map((b) => b.at), ...open.pauses.map((p) => p.to ?? 0)), p = posture(open, now);
+  const left = open.plannedEnd - now, since = now - lastReset(open), p = posture(open, now);
   return <section className="panel stack" aria-label={tr('Shift', 'Смена')}>
     <div className="row between"><div><h2>{paused ? tr('Shift paused', 'Смена на паузе') : left > 0 ? tr(`${duration(left, lang)} left`, `Осталось ${duration(left, lang)}`) : tr(`Overtime ${duration(-left, lang)}`, `Переработка ${duration(-left, lang)}`)}</h2>
       <p className="muted">{clock(open.startedAt, tz)} – {clock(open.plannedEnd, tz)}</p></div>

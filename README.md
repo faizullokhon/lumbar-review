@@ -1,38 +1,41 @@
-# Lumbar Review — Clinical Evidence Workspace
+# Lumbar
 
-An interactive evidence-review dashboard built from the supplied lumbar-spine review. It includes MRI comparison, clinical interpretation, 18 study cards, treatment tables, four rehabilitation phases, medication and surgery evidence, patient anecdotes, evidence limitations, and all 57 references.
+A private back health companion for people who work nights. It plans movement breaks around a shift that crosses midnight, keeps a short symptom diary, explains lumbar MRI reports in plain words, and prepares a summary for a doctor. English and Russian.
 
-## Use the website
+**Your records never leave your device.** There is no account, no server database and no analytics. This repository and every deployment contain only the app and invented sample data.
 
-Open the repository’s GitHub Pages address. Search, filters, sorting, expandable details, keyboard navigation, and light/dark mode work in the browser. No ChatGPT account or backend is required.
+Not a medical device. It does not diagnose or prescribe. The content has not been reviewed by a clinician.
 
-## Publish with GitHub Pages
+## Use it
 
-1. Upload this folder’s contents to a GitHub repository.
-2. Open **Settings → Pages**.
-3. Choose **Deploy from a branch**, then **main** and **/ (root)**.
-4. Save. GitHub displays the website address when deployment finishes.
+Open the site, choose **Set it up**, or **Look around with sample data**. See [the user guide](docs/USER-GUIDE.md).
 
-Updates pushed to the publishing branch update the website automatically. GitHub Pages is public; the owner has chosen to publish this complete review, including its personal medical context.
+## Work on it
 
-## Preview locally
-
-Run `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
-
-## Update the source
-
-The site is already built. To regenerate it after editing `source.md`, install Node.js, then run:
+Node 22 or newer.
 
 ```sh
 npm ci
-npm run build
-npm run check
+npm run dev          # local development
+npm run check        # types, unit tests, build, privacy check
+npx playwright install && npm run test:e2e
 ```
 
-Commit `source.md`, `data.js`, and `review.md` together. The build preserves the original review text and extracts the reference library. `app.js` contains the interactions, and `style.css` contains the responsive styling.
+There are no environment variables and no secrets.
 
-## Evidence boundaries
+| Folder | What is in it |
+|---|---|
+| `src/lib` | Shift engine, storage, backup, analytics. No interface code |
+| `src/content` | All medical and learning text, bilingual, each claim tied to `references.json` |
+| `src/components`, `src/pages` | Interface |
+| `tests` | Unit tests, browser tests, regression tests for version 1 bugs |
+| `docs` | [Architecture and privacy](docs/ARCHITECTURE.md), [changes and rollback](docs/CHANGES.md), [recommendations](docs/RECOMMENDATIONS.md), [research](docs/research) |
 
-Reported MRI findings, interpretation, research evidence, patient anecdotes, and uncertainty are distinguished throughout. The website reproduces the supplied review; it does not add new medical findings or replace clinical assessment. Reference pages remain controlled by their publishers and may require access.
+## Rules for contributors
 
-This repository contains no ChatGPT hosting configuration or credentials. Google Fonts is used for typography; the dashboard also has system-font fallbacks.
+1. Never commit a real medical record, backup, scan or personal detail. `npm run privacy` and CI refuse the common cases, and people have to catch the rest.
+2. Every medical statement needs a source in `src/content/references.json` and an honest grade.
+3. Changing `src/content/warnings.ts` needs the sources re-read and the tests updated.
+4. New text goes in both languages. Russian needs a native reader.
+
+Fonts: Golos Text and Literata (SIL Open Font License). Icons: Lucide (ISC). Drawings and the 3D model are original.

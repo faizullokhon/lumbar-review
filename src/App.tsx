@@ -96,7 +96,7 @@ export function App() {
   const title = current ? t(current.name) : tr('Page not found', 'Страница не найдена');
 
   useEffect(() => { document.title = settings.privacy ? tr('Notes', 'Заметки') : `${title} · Lumbar`; }, [title, settings.privacy, tr]);
-  useEffect(() => { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); main.current?.focus({ preventScroll: true }); }, [route.path, route.id]);
+  useEffect(() => { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); main.current?.focus({ preventScroll: true }); }, [route.path, route.id, needsSetup]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(true); }

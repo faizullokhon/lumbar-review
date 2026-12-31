@@ -75,8 +75,10 @@ export function startShift(s: Settings, now: number): Shift {
   };
 }
 
-const lastReset = (x: Shift) => Math.max(
-  x.startedAt, ...x.breaks.map((b) => b.at), ...x.pauses.map((p) => p.to ?? 0),
+const MOVING: BreakKind[] = ['move', 'walk', 'meal', 'mobility', 'exercise'];
+/** Last time the person left the chair. Setting up the desk or checking in does not count. */
+export const lastReset = (x: Shift) => Math.max(
+  x.startedAt, ...x.breaks.filter((b) => MOVING.includes(b.kind)).map((b) => b.at), ...x.pauses.map((p) => p.to ?? 0),
 );
 
 /** Projected plan. Movement breaks are counted from the last time the person actually moved,

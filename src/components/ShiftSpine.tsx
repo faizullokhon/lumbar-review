@@ -25,7 +25,7 @@ export function ShiftSpine({ plan, shift, now, tz }: { plan: Planned; shift: Shi
   const slope = (x: number) => { const u = (x - pad) / (W - pad * 2); return (Math.atan((56 * (1 - 2 * u)) / (W - pad * 2)) * 180) / Math.PI; };
   const done = (h: number) => shift?.breaks.filter((b) => b.status === 'done' && b.at >= plan.start + h * HOUR && b.at < plan.start + (h + 1) * HOUR).length ?? 0;
   const total = shift?.breaks.filter((b) => b.status === 'done').length ?? 0;
-  const every = n > 11 || W < 480 ? 2 : 1;
+  const every = W < 480 ? 3 : n > 12 ? 2 : 1;
   const label = shift
     ? tr(`Shift ${clock(plan.start, tz)} to ${clock(plan.end, tz)}, ${total} breaks done`, `Смена с ${clock(plan.start, tz)} до ${clock(plan.end, tz)}, перерывов сделано: ${total}`)
     : tr(`Planned shift ${clock(plan.start, tz)} to ${clock(plan.end, tz)}`, `Запланированная смена с ${clock(plan.start, tz)} до ${clock(plan.end, tz)}`);
