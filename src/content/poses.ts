@@ -61,7 +61,7 @@ export interface Keyframe extends Record<LimbName, Limb> {
 
 export type AnchorName =
   | 'handNear' | 'handFar' | 'wristNear' | 'wristFar' | 'soleNear' | 'soleFar' | 'ankleNear' | 'ankleFar'
-  | 'kneeNear' | 'kneeFar' | 'shinNear' | 'shinFar' | 'sacrum' | 'skull' | 'waist';
+  | 'kneeNear' | 'kneeFar' | 'thighNear' | 'thighFar' | 'shinNear' | 'shinFar' | 'sacrum' | 'skull' | 'waist';
 export type Anchor = AnchorName | readonly number[];
 
 export type Prop =
@@ -104,7 +104,7 @@ export interface PoseSet {
 
 /* ------------------------------------------------------------------ skeleton */
 
-export const BONES = { thigh: 33, shank: 32, upperArm: 24.5, forearm: 21.5, hand: 8, lumbar: 4.4, chest: 19.5, neck: 6.5 } as const;
+export const BONES = { thigh: 33, shank: 32, upperArm: 24.5, forearm: 21.5, hand: 8, lumbar: 4.4, chest: 19.5, neck: 5.6 } as const;
 const HIP_HALF = 7.5;
 const SHOULDER_HALF = 13.5;
 /** Built-in lordosis: how far the two ends of the lumbar curve lean away from pelvis and ribcage. */
@@ -284,11 +284,11 @@ export const poses: Record<string, PoseSet> = {
       en: 'Lying on the back with knees bent, the pelvis rolls so the lower back arches slightly, then settles towards the mat.',
       ru: 'Лёжа на спине с согнутыми коленями: таз перекатывается, поясница слегка прогибается, затем приближается к коврику.',
     },
-    loopSeconds: 10, pin: 't12', view: { zoom: 1.5, cx: 114, lift: 26 },
+    loopSeconds: 10, pin: 't12', view: { zoom: 1.5, cx: 114, lift: 36 },
     props: [{ k: 'mat', x: [44, 182] }],
     keyframes: [
-      { ...SUPINE, at: [96, 14], pelvis: -72, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: BY_SIDE, armFar: BY_SIDE },
-      { ...SUPINE, at: [96, 11.5], pelvis: -114, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: BY_SIDE, armFar: BY_SIDE },
+      { ...SUPINE, at: [96, 13.6], pelvis: -77, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: BY_SIDE, armFar: BY_SIDE },
+      { ...SUPINE, at: [96, 11.2], pelvis: -107, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: BY_SIDE, armFar: BY_SIDE },
     ],
   },
   'cat-camel': {
@@ -308,15 +308,15 @@ export const poses: Record<string, PoseSet> = {
       en: 'Seen from above: lying on the back with arms out, both bent knees drift slowly to one side and then the other.',
       ru: 'Вид сверху: лёжа на спине, руки в стороны, согнутые колени медленно опускаются то в одну, то в другую сторону.',
     },
-    loopSeconds: 8, noFloor: true, view: { pitch: 58, zoom: 1.12, cx: 112, lift: 68 },
+    loopSeconds: 8, noFloor: true, view: { pitch: 76, zoom: 1.16, cx: 114, lift: 70 },
     order: ['armFar', 'torso', 'head', 'armNear', 'spine', 'legFar', 'legNear'],
-    props: [{ k: 'mat', x: [40, 186], z: [-46, 46] }],
+    props: [{ k: 'mat', x: [40, 186], z: [-58, 58] }],
     keyframes: ([-1, 0, 1] as const).map((s) => ({
       at: [128, 14.5, 0], neck: 8, head: 0,
       pelvis: { up: [-1, 0, 0], front: [0, 1, s * 0.32] } as Frame, chest: { up: [-1, 0, 0], front: [0, 1, 0] } as Frame,
       legNear: { to: [160, 8.3, 6], pole: [0, 1 - Math.abs(s) * 0.55, s] as const, dir: [1, 0, 0] as const, sole: [0, -1, -s * 0.5] as const },
       legFar: { to: [160, 8.3, -6], pole: [0, 1 - Math.abs(s) * 0.55, s] as const, dir: [1, 0, 0] as const, sole: [0, -1, -s * 0.5] as const },
-      armNear: { to: [90, 6, 58], pole: [1, 0, 0] as const }, armFar: { to: [90, 6, -58], pole: [1, 0, 0] as const },
+      armNear: { to: [92, 6, 55], pole: [1, 0, 0] as const }, armFar: { to: [92, 6, -55], pole: [1, 0, 0] as const },
     })),
   },
   'knee-to-chest': {
@@ -324,11 +324,11 @@ export const poses: Record<string, PoseSet> = {
       en: 'Lying on the back, one knee is drawn towards the chest with both hands while the other foot stays on the mat.',
       ru: 'Лёжа на спине, одно колено подтягивается руками к груди, другая стопа остаётся на коврике.',
     },
-    loopSeconds: 10, pin: 't12', view: { zoom: 1.5, cx: 114, lift: 20 },
+    loopSeconds: 10, pin: 't12', view: { zoom: 1.5, cx: 114, lift: 26 },
     props: [{ k: 'mat', x: [44, 182] }],
     keyframes: [
-      { ...SUPINE, legNear: { a: [140, 18], end: 0 }, legFar: FLAT_FAR, armNear: { to: [116, 32] }, armFar: { to: [118, 32] } },
-      { ...SUPINE, pelvis: -98, legNear: { a: [216, 84], end: -78 }, legFar: FLAT_FAR, armNear: { to: [114, 45], end: 100 }, armFar: { to: [116, 46], end: 100 } },
+      { ...SUPINE, legNear: { a: [140, 18], end: 0 }, legFar: FLAT_FAR, armNear: { to: [110, 29], end: 95, pole: [0, -0.4, 1] }, armFar: { to: [112, 29], end: 95, pole: [0, -0.4, -1] } },
+      { ...SUPINE, pelvis: -98, legNear: { a: [216, 84], end: -78 }, legFar: FLAT_FAR, armNear: { to: [114, 45], end: 100, pole: [0.8, -0.6, 0.4] }, armFar: { to: [116, 46], end: 100, pole: [0.8, -0.6, -0.4] } },
     ],
   },
   'prone-lying': {
@@ -336,11 +336,11 @@ export const poses: Record<string, PoseSet> = {
       en: 'Lying on the front, the chest rises to rest on the forearms with elbows under the shoulders, hips heavy on the mat.',
       ru: 'Лёжа на животе, грудь приподнимается с опорой на предплечья, локти под плечами, таз расслабленно лежит на коврике.',
     },
-    loopSeconds: 12, view: { zoom: 1.35, cx: 100, lift: 26 },
+    loopSeconds: 12, view: { zoom: 1.35, cx: 100, lift: 32 },
     props: [{ k: 'mat', x: [20, 184] }],
     keyframes: [
-      { at: [104, 13], pelvis: 90, chest: 80, neck: 6, head: 10, legNear: { to: [40, 6], end: 176 }, legFar: { to: [42, 6], end: 176 }, armNear: { to: [168, 5.8], end: 90 }, armFar: { to: [172, 5.8], end: 90 } },
-      { at: [104, 13], pelvis: 88, chest: 48, neck: 20, head: 16, legNear: { to: [40, 6], end: 176 }, legFar: { to: [42, 6], end: 176 }, armNear: { to: [167, 5.8], end: 90 }, armFar: { to: [171, 5.8], end: 90 } },
+      { at: [104, 13], pelvis: 90, chest: 80, neck: 6, head: 10, legNear: { to: [39, 6.4], end: 176 }, legFar: { to: [39.6, 6.4], end: 176 }, armNear: { to: [170, 6], end: 90, pole: [0, 0, 1] }, armFar: { to: [174, 6], end: 90, pole: [0, 0, -1] } },
+      { at: [104, 13], pelvis: 88, chest: 48, neck: 20, head: 16, legNear: { to: [39, 6.4], end: 176 }, legFar: { to: [39.6, 6.4], end: 176 }, armNear: { to: [170, 6], end: 90, pole: [-1, -1, 0] }, armFar: { to: [174, 6], end: 90, pole: [-1, -1, 0] } },
     ],
   },
   'press-up': {
@@ -351,8 +351,8 @@ export const poses: Record<string, PoseSet> = {
     loopSeconds: 8, view: { zoom: 1.35, cx: 98, lift: 18 },
     props: [{ k: 'mat', x: [20, 184] }],
     keyframes: [
-      { at: [104, 13], pelvis: 90, chest: 82, neck: 4, head: 6, legNear: { to: [40, 6], end: 176 }, legFar: { to: [42, 6], end: 176 }, armNear: { to: [148, 5.6], end: 90 }, armFar: { to: [151, 5.6], end: 90 } },
-      { at: [104, 13.5], pelvis: 80, chest: 18, neck: 16, head: 2, legNear: { to: [40, 6], end: 176 }, legFar: { to: [42, 6], end: 176 }, armNear: { to: [148, 5.6], end: 90 }, armFar: { to: [151, 5.6], end: 90 } },
+      { at: [104, 13], pelvis: 90, chest: 82, neck: 4, head: 6, legNear: { to: [39, 6.4], end: 176 }, legFar: { to: [39.6, 6.4], end: 176 }, armNear: { to: [148, 5.6], end: 90, pole: [-1, 0.5, 1] }, armFar: { to: [149, 5.8], end: 90, pole: [-1, 0.9, -1] } },
+      { at: [104, 13.5], pelvis: 80, chest: 18, neck: 16, head: 2, legNear: { to: [39, 6.4], end: 176 }, legFar: { to: [39.6, 6.4], end: 176 }, armNear: { to: [148, 5.6], end: 90, pole: [-1, 0, 0] }, armFar: { to: [149, 5.8], end: 90, pole: [-1, 0, 0] } },
     ],
   },
   'standing-extension': {
@@ -363,7 +363,7 @@ export const poses: Record<string, PoseSet> = {
     loopSeconds: 6, view: { cx: 112 },
     keyframes: [
       { ...STAND, legNear: FOOT_NEAR, legFar: FOOT_FAR, armNear: { on: 'pelvis', to: [-9, 9], end: 12 }, armFar: { on: 'pelvis', to: [-7, 10], end: 12 } },
-      { at: [119, 68.6], pelvis: -10, chest: -42, neck: 26, head: 14, legNear: FOOT_NEAR, legFar: FOOT_FAR, armNear: { on: 'pelvis', to: [-9, 9], end: 12 }, armFar: { on: 'pelvis', to: [-7, 10], end: 12 } },
+      { at: [118, 68.8], pelvis: -9, chest: -36, neck: 26, head: 14, legNear: FOOT_NEAR, legFar: FOOT_FAR, armNear: { on: 'pelvis', to: [-9, 9], end: 12 }, armFar: { on: 'pelvis', to: [-7, 10], end: 12 } },
     ],
   },
   'hip-flexor-stretch': {
@@ -398,8 +398,8 @@ export const poses: Record<string, PoseSet> = {
     loopSeconds: 5, pin: 't12', view: { zoom: 1.35, cx: 114, lift: 12 },
     props: [{ k: 'mat', x: [44, 182] }],
     keyframes: [
-      { ...SUPINE, legNear: { a: [182, 74], end: -92 }, legFar: FLAT_FAR, armNear: { to: [122, 32], end: 120 }, armFar: { to: [124, 33], end: 120 } },
-      { ...SUPINE, legNear: { a: [178, 146], end: -96 }, legFar: FLAT_FAR, armNear: { to: [122, 32], end: 120 }, armFar: { to: [124, 33], end: 120 } },
+      { ...SUPINE, legNear: { a: [182, 74], end: -92 }, legFar: FLAT_FAR, armNear: { to: [121, 34], end: 104 }, armFar: { to: [122, 35], end: 104 } },
+      { ...SUPINE, legNear: { a: [178, 146], end: -96 }, legFar: FLAT_FAR, armNear: { to: [121, 34], end: 104 }, armFar: { to: [122, 35], end: 104 } },
     ],
   },
   'belly-breathing': {
@@ -407,11 +407,11 @@ export const poses: Record<string, PoseSet> = {
       en: 'Lying on the back with one hand on the belly and one on the chest, the belly rises with the in-breath and falls with the out-breath.',
       ru: 'Лёжа на спине, одна рука на животе, другая на груди: на вдохе живот поднимается, на выдохе опускается.',
     },
-    loopSeconds: 9, pin: 't12', view: { zoom: 1.5, cx: 114, lift: 26 },
+    loopSeconds: 9, pin: 't12', view: { zoom: 1.5, cx: 114, lift: 36 },
     props: [{ k: 'mat', x: [44, 182] }],
     keyframes: [
-      { ...SUPINE, belly: -1.5, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: { to: [104, 26.5], end: 92 }, armFar: { to: [86, 31], end: 110 } },
-      { ...SUPINE, belly: 6, ribs: 0.8, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: { to: [104, 32.5], end: 92 }, armFar: { to: [86, 32], end: 110 } },
+      { ...SUPINE, belly: -1.5, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: { to: [105, 25], end: 90, pole: [0, -0.35, 1] }, armFar: { to: [90, 27.5], end: 92, pole: [0, -0.35, -1] } },
+      { ...SUPINE, belly: 6, ribs: 0.8, legNear: FLAT_NEAR, legFar: FLAT_FAR, armNear: { to: [105, 32], end: 90, pole: [0, -0.35, 1] }, armFar: { to: [90, 28.5], end: 92, pole: [0, -0.35, -1] } },
     ],
   },
   relaxation: {
@@ -419,8 +419,8 @@ export const poses: Record<string, PoseSet> = {
       en: 'Resting on the back with the lower legs supported on a chair seat, breathing softly.',
       ru: 'Отдых лёжа на спине, голени лежат на сиденье стула, дыхание мягкое и спокойное.',
     },
-    loopSeconds: 9, pin: 't12', view: { zoom: 1.4, cx: 116, lift: 14 },
-    props: [{ k: 'mat', x: [44, 144] }, { k: 'chair', x: 178, h: 36, face: -1 }],
+    loopSeconds: 9, pin: 't12', view: { zoom: 1.4, cx: 120, lift: 14 },
+    props: [{ k: 'mat', x: [44, 144] }, { k: 'chair', x: 186, h: 36, face: -1 }],
     keyframes: [
       { ...SUPINE, legNear: { to: [165, 41], end: -78 }, legFar: { to: [168, 41], end: -74 }, armNear: BY_SIDE, armFar: BY_SIDE },
       { ...SUPINE, belly: 4, ribs: 1.2, legNear: { to: [165, 41], end: -74 }, legFar: { to: [168, 41], end: -70 }, armNear: BY_SIDE, armFar: BY_SIDE },
@@ -433,11 +433,11 @@ export const poses: Record<string, PoseSet> = {
       en: 'Lying on the back, hands under the lower back, one knee bent: the head and shoulders lift a little as one unit.',
       ru: 'Лёжа на спине, ладони под поясницей, одно колено согнуто: голова и плечи чуть приподнимаются единым целым.',
     },
-    loopSeconds: 8, pin: 't12', view: { zoom: 1.3, cx: 126, lift: 26 },
+    loopSeconds: 8, pin: 't12', view: { zoom: 1.3, cx: 126, lift: 34 },
     props: [{ k: 'mat', x: [44, 212] }],
     keyframes: [
-      { ...SUPINE, legNear: { to: [190, 8.5], end: -84 }, legFar: { to: [160, 8.3] }, armNear: { to: [109, 5], end: 90 }, armFar: { to: [111, 5], end: 90 } },
-      { ...SUPINE, chest: -68, neck: 10, head: 4, legNear: { to: [190, 8.5], end: -84 }, legFar: { to: [160, 8.3] }, armNear: { to: [109, 5], end: 90 }, armFar: { to: [111, 5], end: 90 } },
+      { ...SUPINE, legNear: { to: [190, 8.5], end: -84 }, legFar: { to: [160, 8.3] }, armNear: { to: [109, 6], end: 90, pole: [0, 0.1, 1] }, armFar: { to: [111, 6], end: 90, pole: [0, 0.1, -1] } },
+      { ...SUPINE, chest: -68, neck: 10, head: 4, legNear: { to: [190, 8.5], end: -84 }, legFar: { to: [160, 8.3] }, armNear: { to: [109, 6], end: 90, pole: [0, 0.1, 1] }, armFar: { to: [111, 6], end: 90, pole: [0, 0.1, -1] } },
     ],
   },
   'side-plank-knees': {
@@ -452,12 +452,12 @@ export const poses: Record<string, PoseSet> = {
       {
         at: [118, 17.5, 0], pelvis: { up: [0.98, 0.1, 0], front: [0, 0, 1] }, chest: { up: [0.8, 0.6, 0], front: [0, 0, 1] }, neck: 8, head: 0,
         legNear: { to: [83, 17, -31], pole: [-1, 0, 1], dir: [-1, 0, 0], sole: [0, 0, -1] }, legFar: { to: [83, 7, -31], pole: [-1, 0, 1], dir: [-1, 0, 0], sole: [0, 0, -1] },
-        armNear: { on: 'pelvis', to: [3, 8, 16], pole: [0, 1, 0.2] }, armFar: { to: [162, 6, 21], pole: [0, -1, -0.6], dir: [0, 0, 1] },
+        armNear: { on: 'pelvis', to: [3, 8, 16], pole: [0, 1, 0.2] }, armFar: { to: [174, 6, 14], pole: [-0.6, -1, -0.4], dir: [0.8, 0, 0.6] },
       },
       {
         at: [116, 26.5, 0], pelvis: { up: [0.93, 0.37, 0], front: [0, 0, 1] }, chest: { up: [0.93, 0.37, 0], front: [0, 0, 1] }, neck: 8, head: 0,
         legNear: { to: [83, 17, -31], pole: [-1, 0, 1], dir: [-1, 0, 0], sole: [0, 0, -1] }, legFar: { to: [83, 7, -31], pole: [-1, 0, 1], dir: [-1, 0, 0], sole: [0, 0, -1] },
-        armNear: { on: 'pelvis', to: [3, 8, 16], pole: [0, 1, 0.2] }, armFar: { to: [162, 6, 21], pole: [0, -1, -0.6], dir: [0, 0, 1] },
+        armNear: { on: 'pelvis', to: [3, 8, 16], pole: [0, 1, 0.2] }, armFar: { to: [174, 6, 14], pole: [-0.6, -1, -0.4], dir: [0.8, 0, 0.6] },
       },
     ],
   },
@@ -470,7 +470,7 @@ export const poses: Record<string, PoseSet> = {
     props: [{ k: 'mat', x: [36, 176] }],
     keyframes: [
       { ...FOURS, legNear: KNEEL, legFar: KNEEL, armNear: PALM, armFar: PALM },
-      { ...FOURS, legNear: { to: [24.5, 46], end: 96 }, legFar: KNEEL, armNear: PALM, armFar: { to: [178, 56], end: 92 } },
+      { ...FOURS, legNear: { to: [24.5, 46], end: 96 }, legFar: KNEEL, armNear: PALM, armFar: { to: [177, 60], end: 95 } },
     ],
   },
   'dead-bug': {
@@ -493,8 +493,8 @@ export const poses: Record<string, PoseSet> = {
     loopSeconds: 7, view: { cx: 112 },
     props: [{ k: 'brace' }],
     keyframes: [
-      { ...STAND, belly: 2.2, mark: 0, legNear: FOOT_NEAR, legFar: FOOT_FAR, armNear: { on: 'pelvis', to: [6, 20], end: 78 }, armFar: { on: 'pelvis', to: [9, 21], end: 78 } },
-      { ...STAND, belly: -1, mark: 1, legNear: FOOT_NEAR, legFar: FOOT_FAR, armNear: { on: 'pelvis', to: [4, 20], end: 78 }, armFar: { on: 'pelvis', to: [7, 21], end: 78 } },
+      { ...STAND, belly: 2.2, mark: 0, legNear: FOOT_NEAR, legFar: FOOT_FAR, armNear: { on: 'pelvis', to: [6, 20], end: 78 }, armFar: { on: 'pelvis', to: [5, 21], end: 78 } },
+      { ...STAND, belly: -1, mark: 1, legNear: FOOT_NEAR, legFar: FOOT_FAR, armNear: { on: 'pelvis', to: [4, 20], end: 78 }, armFar: { on: 'pelvis', to: [3, 21], end: 78 } },
     ],
   },
   'rock-back': {
@@ -506,7 +506,7 @@ export const poses: Record<string, PoseSet> = {
     props: [{ k: 'mat', x: [36, 176] }],
     keyframes: [
       { ...FOURS, legNear: KNEEL, legFar: KNEEL, armNear: PALM, armFar: PALM },
-      { at: [69, 35.5], pelvis: 80, chest: 82, neck: 20, head: 14, legNear: KNEEL, legFar: KNEEL, armNear: PALM, armFar: PALM },
+      { at: [73, 37.5], pelvis: 80, chest: 80, neck: 20, head: 14, legNear: KNEEL, legFar: KNEEL, armNear: PALM, armFar: PALM },
     ],
   },
   'pallof-press': {
@@ -514,8 +514,8 @@ export const poses: Record<string, PoseSet> = {
       en: 'Standing side-on to a band anchored at chest height, both hands press the band straight out and return without the trunk turning.',
       ru: 'Стоя боком к ленте, закреплённой на уровне груди, руки выжимают ленту вперёд и возвращают, корпус не поворачивается.',
     },
-    loopSeconds: 7, view: { yaw: -38, pitch: 8, cx: 128, lift: 2, zoom: 0.98 },
-    props: [{ k: 'post', at: [112, 0, -88], h: 128 }, { k: 'band', via: [[112, 106, -88], 'handFar'] }],
+    loopSeconds: 7, view: { yaw: -50, pitch: 8, cx: 104, lift: 2, zoom: 0.98 },
+    props: [{ k: 'post', at: [98, 0, -104], h: 128 }, { k: 'band', via: [[98, 106, -104], 'handFar'] }],
     keyframes: [
       { at: [110, 68], pelvis: 2, chest: 4, legNear: { to: [109, 5.3, 12] }, legFar: { to: [109, 5.3, -12] }, armNear: { to: [128, 106, 3], pole: [0, -1, 0.8] }, armFar: { to: [128, 106, -3], pole: [0, -1, -0.8] } },
       { at: [110, 68], pelvis: 2, chest: 4, legNear: { to: [109, 5.3, 12] }, legFar: { to: [109, 5.3, -12] }, armNear: { to: [156, 106, 3], pole: [0, -1, 0.8] }, armFar: { to: [156, 106, -3], pole: [0, -1, -0.8] } },
@@ -527,7 +527,7 @@ export const poses: Record<string, PoseSet> = {
       ru: 'Ходьба с грузом в одной руке: корпус остаётся ровным и не наклоняется в сторону.',
     },
     loopSeconds: 3.2, mode: 'cycle', travel: 82, view: { cx: 112 },
-    props: [{ k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.35 }],
+    props: [{ k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.7 }],
     keyframes: WALK_LEGS.map((legs, i) => ({ at: [110, i % 2 ? 69.6 : 67.6], pelvis: 1, chest: 1, ...legs, armNear: { a: [[-3, 1], [0, 4], [4, 8], [0, 4]][i] as [number, number] }, armFar: { a: [[18, 34], [2, 16], [-18, -6], [2, 16]][i] as [number, number] } })),
   },
 
@@ -537,11 +537,11 @@ export const poses: Record<string, PoseSet> = {
       en: 'Lying on the back with knees bent, the hips lift until shoulders, hips and knees form a line, then lower.',
       ru: 'Лёжа на спине с согнутыми коленями, таз поднимается до линии плечи — таз — колени и опускается.',
     },
-    loopSeconds: 7, pin: 'shoulder', view: { zoom: 1.5, cx: 114, lift: 20 },
+    loopSeconds: 7, pin: 'shoulder', view: { zoom: 1.5, cx: 114, lift: 26 },
     props: [{ k: 'mat', x: [44, 182] }],
     keyframes: [
       { at: [80.5, 16], pelvis: -90, chest: -90, neck: 8, head: 0, legNear: { to: [155, 8.3] }, legFar: { to: [159, 8.3] }, armNear: BY_SIDE, armFar: BY_SIDE },
-      { at: [81.5, 17], pelvis: -126, chest: -122, neck: 30, head: 28, legNear: { to: [155, 8.3] }, legFar: { to: [159, 8.3] }, armNear: BY_SIDE, armFar: BY_SIDE },
+      { at: [81, 16.5], pelvis: -116, chest: -114, neck: 26, head: 22, legNear: { to: [155, 8.3] }, legFar: { to: [159, 8.3] }, armNear: BY_SIDE, armFar: BY_SIDE },
     ],
   },
   clamshell: {
@@ -555,7 +555,7 @@ export const poses: Record<string, PoseSet> = {
     keyframes: ([0, 1] as const).map((s) => ({
       at: [112, 17.5, 0], pelvis: SIDE_ON, chest: SIDE_ON, neck: 10, head: 4,
       legNear: { to: [65, 14, 4], pole: [0, s * 1.5, 1 - s * 0.45] as const, ...TOES_FRONT }, legFar: { to: [64, 6, 2], pole: [0, 0, 1] as const, ...TOES_FRONT },
-      armNear: { to: [140, 6, 26], pole: [0.4, 1, 0] as const }, armFar: { to: [166, 5.5, 22], pole: [-0.2, 0, 1] as const },
+      armNear: { on: 'pelvis' as const, to: [4, 9, 15], pole: [0.2, 1, 0.3] as const }, armFar: { to: [166, 5.5, 22], pole: [-0.2, 0, 1] as const },
     })),
   },
   'side-leg-raise': {
@@ -590,7 +590,7 @@ export const poses: Record<string, PoseSet> = {
       ru: 'Со стула: корпус наклоняется вперёд, вес переходит на стопы, затем ноги выпрямляются до положения стоя.',
     },
     loopSeconds: 8, view: { cx: 110 },
-    props: [{ k: 'chair', x: 72, h: 34, face: 1 }],
+    props: [{ k: 'chair', x: 66, h: 34, face: 1 }],
     keyframes: [
       { ...SEATED, at: [90, 42.5], legNear: { to: [114, 5.3] }, legFar: { to: [118, 5.3] }, armNear: { on: 'chest', to: [38, 4], end: 88 }, armFar: { on: 'chest', to: [40, 5], end: 88 } },
       { at: [96, 45], pelvis: 40, chest: 44, neck: 12, head: -14, legNear: { to: [114, 5.3] }, legFar: { to: [118, 5.3] }, armNear: { on: 'chest', to: [30, 26], end: 88 }, armFar: { on: 'chest', to: [32, 27], end: 88 } },
@@ -599,13 +599,14 @@ export const poses: Record<string, PoseSet> = {
   },
   'split-squat': {
     alt: {
-      en: 'In a long stance with the back heel raised, both knees bend to lower the body straight down, then push up.',
-      ru: 'Стойка с одной ногой впереди, задняя пятка приподнята: оба колена сгибаются, тело опускается вертикально и поднимается.',
+      en: 'In a long stance with one hand on a chair and the back heel raised, both knees bend to lower the body straight down, then push up.',
+      ru: 'Стойка с одной ногой впереди, рука на спинке стула, задняя пятка приподнята: оба колена сгибаются, тело опускается вертикально и поднимается.',
     },
-    loopSeconds: 6, view: { cx: 110 },
+    loopSeconds: 6, view: { cx: 116 },
+    props: [{ k: 'chair', x: 130, h: 34, face: 1 }],
     keyframes: [
-      { at: [106, 59], pelvis: 4, chest: 3, legNear: { to: [134, 5.3] }, legFar: { to: [74, 13], end: 46, toe: 46 }, armNear: HAND_ON_HIP, armFar: HAND_ON_HIP },
-      { at: [104, 40], pelvis: 6, chest: 6, legNear: { to: [134, 5.3] }, legFar: { to: [74, 14], end: 54, toe: 54 }, armNear: HAND_ON_HIP, armFar: HAND_ON_HIP },
+      { at: [106, 59], pelvis: 4, chest: 3, legNear: { to: [134, 5.3] }, legFar: { to: [74, 13], end: 46, toe: 46 }, armNear: HAND_ON_HIP, armFar: { to: [124, 80], end: 70 } },
+      { at: [104, 40], pelvis: 6, chest: 6, legNear: { to: [134, 5.3] }, legFar: { to: [74, 14], end: 54, toe: 54 }, armNear: HAND_ON_HIP, armFar: { to: [124, 80], end: 70 } },
     ],
   },
   'step-up': {
@@ -613,22 +614,23 @@ export const poses: Record<string, PoseSet> = {
       en: 'One foot on a step, the body leans slightly forward and rises until both feet stand on the step.',
       ru: 'Одна стопа на ступени: корпус слегка наклоняется вперёд и поднимается, пока обе стопы не окажутся наверху.',
     },
-    loopSeconds: 7, view: { cx: 118, zoom: 0.92, lift: -6 },
-    props: [{ k: 'block', x: [120, 168], y: [0, 20] }],
+    loopSeconds: 7, view: { cx: 118, zoom: 0.96, lift: -4 },
+    props: [{ k: 'block', x: [120, 168], y: [0, 13] }],
     keyframes: [
-      { at: [104, 69], pelvis: 2, chest: 3, legNear: { to: [135, 25.3] }, legFar: { to: [101, 5.3] }, armNear: { a: [-4, 8] }, armFar: { a: [10, 30] } },
-      { at: [122, 74], pelvis: 14, chest: 18, neck: 12, legNear: { to: [135, 25.3] }, legFar: { to: [104, 13], end: 44 }, armNear: { a: [-20, 6] }, armFar: { a: [34, 60] } },
-      { at: [135, 89.6], pelvis: 0, chest: 0, legNear: { to: [135, 25.3] }, legFar: { to: [139, 25.3] }, armNear: { a: [0, 10] }, armFar: { a: [8, 20] } },
+      { at: [104, 69.4], pelvis: 2, chest: 3, neck: 20, legNear: { to: [135, 18.3] }, legFar: { to: [101, 5.3], end: 0 }, armNear: { a: [-4, 8] }, armFar: { a: [10, 30] } },
+      { at: [122, 71], pelvis: 14, chest: 18, neck: 12, legNear: { to: [135, 18.3] }, legFar: { to: [103, 13], end: 44 }, armNear: { a: [-20, 6] }, armFar: { a: [34, 60] } },
+      { at: [131, 79], pelvis: 8, chest: 10, neck: 16, legNear: { to: [135, 18.3] }, legFar: { to: [118, 30], end: 34 }, armNear: { a: [-10, 8] }, armFar: { a: [22, 42] } },
+      { at: [135, 82.6], pelvis: 0, chest: 0, neck: 20, legNear: { to: [135, 18.3] }, legFar: { to: [139, 18.3], end: 0 }, armNear: { a: [0, 10] }, armFar: { a: [8, 20] } },
     ],
   },
   'band-walk': {
     alt: {
-      en: 'Seen from the front: in a small squat with a band around the shins, the feet step apart to the side and then follow.',
-      ru: 'Вид спереди: в неглубоком приседе с лентой вокруг голеней, приставной шаг в сторону с удержанием натяжения.',
+      en: 'Seen from the front: in a small squat with a band just above the knees, one foot steps to the side and the other slowly follows.',
+      ru: 'Вид спереди: неглубокий присед, лента чуть выше коленей, одна стопа шагает в сторону, другая медленно подставляется.',
     },
     loopSeconds: 7, view: { pitch: 7, cx: 120, lift: 3 },
     order: ['torso', 'head', 'spine', 'legFar', 'legNear', 'armFar', 'armNear'],
-    props: [{ k: 'loop', around: ['shinNear', 'shinFar'], r: 5 }],
+    props: [{ k: 'loop', around: ['thighNear', 'thighFar'], r: 5.6 }],
     keyframes: ([[96, 86, 108], [108, 86, 132], [120, 110, 132]] as const).map(([x, a, b]) => ({
       at: [x + 1, 62, -6], pelvis: { up: [0, 1, 0.16], front: [0, 0, 1] } as Frame, chest: { up: [0, 1, 0.2], front: [0, 0, 1] } as Frame, neck: 12, head: -10,
       legNear: { to: [a, 5.3, 0], pole: [-0.35, 0, 1] as const, dir: [-0.25, 0, 1] as const, sole: [0, -1, 0] as const },
@@ -664,7 +666,7 @@ export const poses: Record<string, PoseSet> = {
       ru: 'Ходьба с одинаковым грузом в каждой руке: плечи на одном уровне, шаги короткие.',
     },
     loopSeconds: 3.2, mode: 'cycle', travel: 82, view: { cx: 112 },
-    props: [{ k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.35 }, { k: 'dumbbell', at: 'handFar', axis: [1, 0, 0], size: 1.35 }],
+    props: [{ k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.7 }, { k: 'dumbbell', at: 'handFar', axis: [1, 0, 0], size: 1.7 }],
     keyframes: WALK_LEGS.map((legs, i) => ({ at: [110, i % 2 ? 69.6 : 67.6], pelvis: 1, chest: 1, ...legs, armNear: { a: [[-4, 0], [0, 4], [4, 8], [0, 4]][i] as [number, number] }, armFar: { a: [[16, 20], [14, 18], [10, 14], [14, 18]][i] as [number, number] } })),
   },
   'water-walk': {
@@ -693,14 +695,16 @@ export const poses: Record<string, PoseSet> = {
   /* ---------------------------------------------------------------- at the desk */
   'desk-reset': {
     alt: {
-      en: 'Sitting at a desk, a slumped back slowly grows tall: the pelvis rolls forward, the chest lifts and the chin levels.',
-      ru: 'Сидя за столом, согнутая спина постепенно выпрямляется: таз перекатывается вперёд, грудь поднимается, взгляд прямо.',
+      en: 'Standing beside a desk with the chair pushed back, both arms reach overhead and lower, then one knee lifts as in marching on the spot.',
+      ru: 'Стоя у стола, стул отодвинут: обе руки тянутся вверх и опускаются, затем поднимается колено, как при ходьбе на месте.',
     },
-    loopSeconds: 7, view: { cx: 114, zoom: 1.15, lift: 0 },
-    props: [{ k: 'chair', x: 66, h: 34, face: 1 }, { k: 'desk', x: [122, 186], h: 56 }, { k: 'laptop', at: [148, 56] }],
+    loopSeconds: 10, view: { cx: 112, zoom: 0.84, lift: -8 },
+    props: [{ k: 'chair', x: 28, h: 34, face: 1 }, { k: 'desk', x: [152, 218], h: 56 }, { k: 'laptop', at: [182, 56] }],
     keyframes: [
-      { at: [86, 42.5], pelvis: -26, chest: 26, round: 5, neck: 40, head: 8, legNear: SEAT_NEAR, legFar: SEAT_FAR, armNear: { to: [134, 60], end: 90 }, armFar: { to: [137, 60], end: 90 } },
-      { at: [84, 42.5], pelvis: 6, chest: 0, neck: 16, legNear: SEAT_NEAR, legFar: SEAT_FAR, armNear: { to: [130, 60], end: 90 }, armFar: { to: [133, 60], end: 90 } },
+      { ...STAND, legNear: { to: [108, 5.3], end: 0 }, legFar: { to: [113, 5.3], end: 0 }, armNear: { a: [2, 12] }, armFar: { a: [6, 18] } },
+      { ...STAND, chest: -5, neck: 14, legNear: { to: [108, 5.3], end: 0 }, legFar: { to: [113, 5.3], end: 0 }, armNear: { a: [172, 178] }, armFar: { a: [166, 174] } },
+      { ...STAND, legNear: { to: [108, 5.3], end: 0 }, legFar: { to: [113, 5.3], end: 0 }, armNear: { a: [-6, 16] }, armFar: { a: [12, 34] } },
+      { ...STAND, pelvis: -4, legNear: { to: [130, 40], end: 14 }, legFar: { to: [113, 5.3], end: 0 }, armNear: { a: [-26, 18] }, armFar: { a: [30, 78] } },
     ],
   },
   'seated-tilt': {
@@ -720,10 +724,10 @@ export const poses: Record<string, PoseSet> = {
       en: 'Standing in a doorway with forearms on the frame, the body moves a little forward until the chest opens.',
       ru: 'Стоя в дверном проёме, предплечья на косяках: тело немного смещается вперёд, грудная клетка раскрывается.',
     },
-    loopSeconds: 8, view: { yaw: -40, pitch: 6, cx: 118, zoom: 0.92, lift: -4 },
+    loopSeconds: 8, view: { yaw: -40, pitch: 6, cx: 118, zoom: 0.92, lift: 1 },
     props: [{ k: 'doorway', x: 124, z: [-36, 36], h: 158 }],
     keyframes: [
-      { at: [108, 69], pelvis: 0, chest: 0, legNear: { to: [106, 5.3, 8] }, legFar: { to: [112, 5.3, -8] }, armNear: { to: [119, 138, 37], pole: [0.1, -1, 0.6] }, armFar: { to: [119, 138, -37], pole: [0.1, -1, -0.6] } },
+      { at: [108, 69], pelvis: 0, chest: 0, legNear: { to: [106, 5.3, 8], end: 0 }, legFar: { to: [112, 5.3, -8] }, armNear: { to: [119, 138, 37], pole: [0.1, -1, 0.6] }, armFar: { to: [119, 138, -37], pole: [0.1, -1, -0.6] } },
       { at: [123, 66], pelvis: 4, chest: 4, legNear: { to: [106, 7.5, 8], end: 16 }, legFar: { to: [134, 5.3, -8] }, armNear: { to: [119, 138, 37], pole: [0.1, -1, 0.6] }, armFar: { to: [119, 138, -37], pole: [0.1, -1, -0.6] } },
     ],
   },
@@ -731,14 +735,14 @@ export const poses: Record<string, PoseSet> = {
   /* ---------------------------------------------------------------- everyday strength */
   'goblet-squat': {
     alt: {
-      en: 'Holding a weight at the chest, the hips and knees bend together into a comfortable squat, then stand up.',
-      ru: 'С грузом у груди таз и колени сгибаются одновременно до удобной глубины приседа, затем подъём.',
+      en: 'Holding a weight upright at the chest, the hips reach back and down until they lightly touch a box, then the legs push to standing.',
+      ru: 'С грузом у груди таз уходит назад и вниз до лёгкого касания ящика позади, затем ноги выпрямляются.',
     },
-    loopSeconds: 7, view: { cx: 114 },
-    props: [{ k: 'dumbbell', at: 'handNear', axis: [0, 1, 0], size: 1.35, over: true }],
+    loopSeconds: 7, view: { cx: 108 },
+    props: [{ k: 'block', x: [46, 84], y: [0, 36] }, { k: 'dumbbell', at: 'handNear', axis: [0, 1, 0], size: 1.5, over: true }],
     keyframes: [
       { ...STAND, legNear: { to: [110, 5.3] }, legFar: { to: [115, 5.3] }, armNear: { on: 'chest', to: [20, 9], end: 150 }, armFar: { on: 'chest', to: [21, 9], end: 150 } },
-      { at: [87, 38], pelvis: 30, chest: 24, neck: 14, head: -12, legNear: { to: [110, 5.3] }, legFar: { to: [115, 5.3] }, armNear: { on: 'chest', to: [20, 9], end: 150 }, armFar: { on: 'chest', to: [21, 9], end: 150 } },
+      { at: [86, 45], pelvis: 34, chest: 28, neck: 14, head: -12, legNear: { to: [110, 5.3] }, legFar: { to: [115, 5.3] }, armNear: { on: 'chest', to: [20, 9], end: 150 }, armFar: { on: 'chest', to: [21, 9], end: 150 } },
     ],
   },
   'raised-deadlift': {
@@ -747,10 +751,10 @@ export const poses: Record<string, PoseSet> = {
       ru: 'С грузом в руках таз уходит назад, груз опускается на возвышение, затем таз выводится вперёд и тело выпрямляется.',
     },
     loopSeconds: 7, view: { cx: 114 },
-    props: [{ k: 'block', x: [128, 164], y: [0, 24] }, { k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.5, over: true }],
+    props: [{ k: 'block', x: [124, 160], y: [0, 22] }, { k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.5, over: true }],
     keyframes: [
-      { at: [86, 57], pelvis: 58, chest: 60, neck: 12, head: -10, legNear: { to: [106, 5.3] }, legFar: { to: [110, 5.3] }, armNear: { to: [138, 43], end: 0 }, armFar: { to: [141, 43], end: 0 } },
-      { ...STAND, at: [107, 69.4], legNear: { to: [106, 5.3] }, legFar: { to: [110, 5.3] }, armNear: { to: [120, 74], end: 0 }, armFar: { to: [123, 74], end: 0 } },
+      { ...STAND, at: [107, 69.4], legNear: { to: [106, 5.3] }, legFar: { to: [110, 5.3] }, armNear: { to: [120, 74], end: 0 }, armFar: { to: [122, 74], end: 0 } },
+      { at: [85, 54], pelvis: 64, chest: 66, neck: 12, head: -10, legNear: { to: [106, 5.3] }, legFar: { to: [110, 5.3] }, armNear: { to: [136, 34], end: 0 }, armFar: { to: [137, 34], end: 0 } },
     ],
   },
   'supported-row': {
@@ -758,24 +762,25 @@ export const poses: Record<string, PoseSet> = {
       en: 'Hinged forward with one hand on a bench, the other arm pulls a weight towards the hip and lowers it.',
       ru: 'В наклоне с опорой рукой на скамью другая рука подтягивает груз к тазу и опускает его.',
     },
-    loopSeconds: 5, view: { cx: 118, zoom: 1.15, lift: 0 },
-    props: [{ k: 'block', x: [128, 182], y: [30, 37] }, { k: 'block', x: [133, 138], y: [0, 30] }, { k: 'block', x: [172, 177], y: [0, 30] }, { k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.2 }],
+    loopSeconds: 5, view: { cx: 120, zoom: 1.15, lift: 0 },
+    props: [{ k: 'block', x: [134, 188], y: [30, 37] }, { k: 'block', x: [139, 144], y: [0, 30] }, { k: 'block', x: [178, 183], y: [0, 30] }, { k: 'dumbbell', at: 'handNear', axis: [1, 0, 0], size: 1.2 }],
     keyframes: [
-      { at: [84, 61], pelvis: 66, chest: 68, neck: 14, head: -4, legNear: { to: [90, 5.3] }, legFar: { to: [112, 5.3] }, armNear: { to: [123, 36] }, armFar: { to: [142, 40], end: 90 } },
-      { at: [84, 61], pelvis: 66, chest: 68, neck: 14, head: -4, legNear: { to: [90, 5.3] }, legFar: { to: [112, 5.3] }, armNear: { to: [104, 60] }, armFar: { to: [142, 40], end: 90 } },
+      { at: [84, 61], pelvis: 66, chest: 68, neck: 14, head: -4, legNear: { to: [90, 5.3] }, legFar: { to: [112, 5.3] }, armNear: { to: [119, 37] }, armFar: { to: [146, 40], end: 90 } },
+      { at: [84, 61], pelvis: 66, chest: 68, neck: 14, head: -4, legNear: { to: [90, 5.3] }, legFar: { to: [112, 5.3] }, armNear: { to: [104, 60] }, armFar: { to: [146, 40], end: 90 } },
     ],
   },
   'floor-transfer': {
     alt: {
-      en: 'From standing, one knee goes down to the floor, then both hands and knees; the same steps lead back up.',
-      ru: 'Из положения стоя одно колено опускается на пол, затем переход на четвереньки; подъём в обратном порядке.',
+      en: 'Facing a chair, the hands rest on the seat, one foot goes back and that knee lowers to the mat, then hands and knees; the same steps lead back up.',
+      ru: 'Лицом к стулу: руки на сиденье, одна стопа отводится назад, колено опускается на коврик, затем переход на четвереньки; подъём в обратном порядке.',
     },
-    loopSeconds: 12, view: { cx: 108 },
-    props: [{ k: 'mat', x: [36, 182] }],
+    loopSeconds: 12, view: { cx: 118 },
+    props: [{ k: 'chair', x: 184, h: 34, face: -1 }, { k: 'mat', x: [40, 146] }],
     keyframes: [
-      { at: [100, 72.4], pelvis: 0, chest: 0, neck: 20, head: 0, legNear: { to: [98, 8.3], end: 0 }, legFar: { to: [103, 8.3], end: 0 }, armNear: { to: [108, 75], end: 14 }, armFar: { to: [111, 76], end: 14 } },
-      { at: [88, 41], pelvis: 16, chest: 26, neck: 14, head: -6, legNear: { to: [56, 6], end: 180 }, legFar: { to: [122, 8.3], end: 0 }, armNear: { to: [116, 47], end: 60 }, armFar: { to: [120, 48], end: 60 } },
-      { ...FOURS, legNear: KNEEL, legFar: { to: [56, 6], end: 0 }, armNear: PALM, armFar: PALM },
+      { at: [118, 72.4], pelvis: 0, chest: 0, neck: 20, head: 0, legNear: { to: [116, 8.3], end: 0, toe: 0 }, legFar: { to: [121, 8.3], end: 0, toe: 0 }, armNear: { to: [124, 76], end: 14 }, armFar: { to: [128, 77], end: 14 } },
+      { at: [102, 53], pelvis: 46, chest: 56, neck: 14, head: -10, legNear: { to: [68, 17], end: 52, toe: 52 }, legFar: { to: [121, 8.3], end: 0, toe: 0 }, armNear: { to: [152, 38.5], end: 90 }, armFar: { to: [155, 38.5], end: 90 } },
+      { at: [92, 41], pelvis: 34, chest: 46, neck: 14, head: -10, legNear: { to: [61, 15], end: 76, toe: 70 }, legFar: { to: [121, 8.3], end: 0, toe: 0 }, armNear: { to: [152, 38.5], end: 90 }, armFar: { to: [155, 38.5], end: 90 } },
+      { ...FOURS, at: [80, 41.5], legNear: { to: [49, 15], end: 76, toe: 70 }, legFar: { to: [51, 15], end: 76, toe: 70 }, armNear: { to: [138, 5.6], end: 90 }, armFar: { to: [138, 5.6], end: 90 } },
     ],
   },
   'log-roll': {
@@ -783,7 +788,7 @@ export const poses: Record<string, PoseSet> = {
       en: 'Getting out of bed: from the back with knees bent, the body rolls to the side in one piece, then the arms push up as the legs lower.',
       ru: 'Подъём с кровати: из положения на спине с согнутыми коленями тело поворачивается на бок целиком, руки отталкиваются, ноги опускаются.',
     },
-    loopSeconds: 12, noFloor: true, view: { pitch: 26, zoom: 1.05, cx: 118, lift: 4 },
+    loopSeconds: 12, noFloor: true, view: { yaw: 32, pitch: 26, zoom: 1.08, cx: 92, lift: -4 },
     order: ['armFar', 'torso', 'head', 'spine', 'legFar', 'legNear', 'armNear'],
     props: [{ k: 'block', x: [36, 200], y: [6, 26], z: [-44, 8], soft: true }, { k: 'block', x: [160, 192], y: [26, 32], z: [-34, 0], soft: true }],
     keyframes: [
@@ -795,13 +800,38 @@ export const poses: Record<string, PoseSet> = {
       {
         at: [104, 40.5, -14], pelvis: SIDE_ON, chest: SIDE_ON, neck: 10, head: 4,
         legNear: { to: [60, 38, -8], pole: [0, 0, 1], dir: [-0.66, 0, 0.75], sole: [-0.75, 0, -0.66] }, legFar: { to: [60, 29, -10], pole: [0, 0, 1], dir: [-0.66, 0, 0.75], sole: [-0.75, 0, -0.66] },
-        armNear: { to: [136, 29, 4], pole: [0.4, 1, 0] }, armFar: { to: [150, 29, 4], pole: [0, -1, 1] },
+        armNear: { to: [136, 29, 4], pole: [0.4, 1, 0] }, armFar: { to: [164, 30, 6], pole: [-0.4, 0, 1] },
+      },
+      {
+        at: [107, 39, -10], pelvis: { up: [0.8, 0.6, 0], front: [0, 0, 1] }, chest: { up: [0.64, 0.77, 0], front: [0, 0, 1] }, neck: 12, head: 2,
+        legNear: { to: [86, 24, 18], pole: [0, 0, 1], dir: [-0.3, 0, 1], sole: [-0.3, -1, -0.3] }, legFar: { to: [98, 17, 18], pole: [0, 0, 1], dir: [-0.3, 0, 1], sole: [-0.3, -1, -0.3] },
+        armNear: { to: [138, 34, 6], pole: [0.2, 0.2, 1] }, armFar: { to: [158, 31, 0], pole: [1, -0.4, 0] },
       },
       {
         at: [110, 37, -8], pelvis: { up: [0, 1, 0], front: [0, 0, 1] }, chest: { up: [0, 1, 0], front: [0, 0, 1] }, neck: 14, head: 0,
         legNear: { to: [100, 5.3, 24], pole: [0, 0, 1], dir: [0, 0, 1], sole: [0, -1, 0] }, legFar: { to: [120, 5.3, 24], pole: [0, 0, 1], dir: [0, 0, 1], sole: [0, -1, 0] },
-        armNear: { to: [88, 40, 8], pole: [-1, 0, -0.5] }, armFar: { to: [138, 30, -6], pole: [1, 0, -0.5] },
+        armNear: { to: [98, 45, 12], pole: [-1, 0, -0.5] }, armFar: { to: [122, 45, 12], pole: [1, 0, -0.5] },
       },
     ],
   },
 };
+
+/* ------------------------------------------------------------------ motion */
+
+const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+
+/** The moment of a movement at a turn between 0 and 1. There-and-back movements rest at both ends. */
+export function poseAt(set: PoseSet, turn: number): Keyframe {
+  const k = set.keyframes, n = k.length, u = ((turn % 1) + 1) % 1;
+  if (set.mode === 'cycle') {
+    const x = u * n, i = Math.floor(x) % n, t = x - Math.floor(x), at = (j: number) => k[(j + n) % n];
+    // Catmull-Rom round the loop, written as blends of blends so any keyframe shape works.
+    const a = mix(at(i - 1), at(i), t + 1), b = mix(at(i), at(i + 1), t), c = mix(at(i + 1), at(i + 2), t - 1);
+    return mix(mix(a, b, (t + 1) / 2), mix(b, c, t / 2), t);
+  }
+  if (n < 2) return k[0];
+  const hold = 0.16, path = u < 0.5 ? u * 2 : (1 - u) * 2;
+  const x = ease(Math.min(1, Math.max(0, (path - hold / 2) / (1 - hold)))) * (n - 1), i = Math.min(n - 2, Math.floor(x)), t = x - i;
+  // With positions in between, slow down through each one without stopping there.
+  return mix(k[i], k[i + 1], n === 2 ? t : 0.45 * t + 0.55 * t * t * (3 - 2 * t));
+}

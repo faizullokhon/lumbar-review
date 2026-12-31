@@ -88,19 +88,19 @@ export function SpineAxial({ structure = null, onStructure, lang, shape, onShape
   const [ref, wide] = useWide(600);
   const [own, setOwn] = useState<DiscShape>('normal');
   const now = shape ?? own, change = onShape ?? (shape === undefined ? setOwn : undefined);
-  const k = wide ? 3.75 : 3, ox = wide ? 320 : 160, oy = wide ? 98 : 106, W = wide ? 640 : 320, H = wide ? 366 : 356;
+  const k = wide ? 3.55 : 3, ox = wide ? 298 : 160, oy = wide ? 98 : 106, W = wide ? 640 : 320, H = wide ? 366 : 356;
   const px = (p: P): P => [ox + p[0] * k, oy + p[1] * k];
   const hot = (...ids: StructureId[]) => (structure && ids.includes(structure) ? ' sp-hot' : '');
   const edge = outline(now), rim = smooth(edge, true);
   const pll = smooth(edge.filter((p) => p[1] > 11 && Math.abs(p[0]) < 11).map(([x, y]) => [x, y + 0.9]), false);
   const rootDots: P[] = [passing[now], [10.6, now === 'bulge' ? 21.4 : 20.6]];
   const spots = ([
-    ['annulus', [6, 24], [146, 46], [-15, -13.2]], ['nucleus', [314, 24], [494, 46], [6, -1]],
-    ['root', [4, 154], [146, 116], [-25, 13.6]], ['foramen', [316, 243], [494, 132], [18.6, 18.6]],
-    ['facet', [4, 222], [146, 200], [-17.4, 29.4]], ['recess', [316, 288], [494, 196], [10.6, 21.4]],
-    ['canal', [4, 270], [146, 262], [-6.2, 30.4]], ['cauda', [316, 333], [494, 262], [2.6, 27.6]],
-    ['spinous', [4, 318], [146, 322], [-1.4, 57]],
-  ] as [StructureId, P, P, P][]).map(([id, s, w, to]): LabelSpot => ({ id, x: (wide ? w : s)[0], y: (wide ? w : s)[1], to: px(to), end: wide ? w[0] < 320 : s[0] > 160, w: wide ? 142 : id === 'root' ? 58 : 104 }));
+    ['annulus', [4, 24], [146, 46], [-15, -13.2]], ['nucleus', [316, 24], [444, 46], [6, -1]],
+    ['root', [4, 154], [146, 116], [-25, 13.6]], ['foramen', [316, 243], [444, 132], [18.6, 18.6]],
+    ['facet', [4, 218], [146, 190], [-17.4, 29.4]], ['canal', [316, 291], [444, 204], [6.2, 30.4]],
+    ['recess', [4, 265], [146, 254], [-10.6, 21.4]], ['spinous', [316, 337], [444, 296], [1.2, 57]],
+    ['cauda', [4, 313], [146, 318], [-1.6, 28]],
+  ] as [StructureId, P, P, P][]).map(([id, s, w, to]): LabelSpot => ({ id, x: (wide ? w : s)[0], y: (wide ? w : s)[1], to: px(to), end: wide ? w[0] < 300 : s[0] > 160, w: wide ? (w[0] < 300 ? 142 : 188) : id === 'root' ? 58 : 104 }));
 
   return (
     <figure className="sp-fig" ref={ref}>

@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
-  add, mix, pitch, poses, side, solve,
+  add, pitch, poseAt, poses, side, solve,
   type Anchor, type Chain, type Frame, type Keyframe, type Layer, type LimbName, type PoseSet, type Prop, type Skeleton, type V3,
 } from '../content/poses';
 
@@ -130,9 +130,9 @@ function headPath(cam: Camera, s: Skeleton): string {
   const f = s.headFrame, z = side(f), o = s.skull;
   const put = (front: number, up: number) => add(add(o, f.front, front), f.up, up);
   const egg = (c: V3, a: number, u: number, w: number) => cam.ell(c, scale(f.front, a), scale(f.up, u), scale(z, w));
-  const skull = egg(put(-0.6, 1.2), 8.6, 8, 7), face = egg(put(2.4, -4), 5.4, 5.6, 5.2);
+  const skull = egg(put(-0.6, 1.2), 9, 8.5, 7.5), face = egg(put(2.6, -4.2), 5.6, 5.8, 5.4);
   return loft([cam.ball(add(s.c7, s.chest.front, 1.5), 5), cam.ball(add(s.neckTop, f.front, 0.6), 4.4), cam.ball(put(-1, -3), 4.6)])
-    + skin(skull, face) + skin(egg(put(6.4, 1.6), 1.2, 1.4, 1.5), egg(put(8, -2), 1.3, 1.1, 1.2)) + skin(egg(put(3.8, -5.2), 4.2, 4.2, 4), egg(put(6, -7), 1.9, 1.9, 2.2));
+    + skin(skull, face) + skin(egg(put(6.8, 1.8), 1.2, 1.4, 1.5), egg(put(8.5, -1.8), 1.3, 1.1, 1.2)) + skin(egg(put(4, -5.6), 4.2, 4.2, 4), egg(put(6.2, -7.6), 1.9, 1.9, 2.2));
 }
 
 /** Five vertebrae with their discs, the last one resting on the sacrum. */
@@ -186,6 +186,7 @@ function anchor(s: Skeleton, a: Anchor): V3 {
     case 'sole': return add(add(leg.end, leg.dir, 8), leg.sole, 5.2);
     case 'ankle': return leg.end;
     case 'knee': return leg.mid;
+    case 'thigh': return add(leg.root, add(leg.mid, leg.root, -1), 0.76);
     default: return add(leg.mid, add(leg.end, leg.mid, -1), 0.62);
   }
 }
@@ -199,8 +200,11 @@ function propShapes(cam: Camera, s: Skeleton, p: Prop, i: number): { back: Shape
   switch (p.k) {
     case 'mat': solid(0, cam.box(p.x, [0, 3], p.z ?? [0, 0])); break;
     case 'block':
-      if (p.soft) back.push({ id: id(0), d: cam.box([p.x[0] + 2, p.x[1] - 2], [p.y[0] + 2, p.y[1] - 2], p.z ?? [0, 0]), fill: C.prop, stroke: C.prop, w: 4 * cam.k });
-      else solid(0, cam.box(p.x, p.y, p.z ?? [0, 0]));
+      if (p.soft) {
+        const d = cam.box([p.x[0] + 2, p.x[1] - 2], [p.y[0] + 2, p.y[1] - 2], p.z ?? [0, 0]);
+        back.push({ id: id('e'), d, stroke: C.line, w: 4 * cam.k + 1.4 }, { id: id(0), d, fill: C.prop, stroke: C.prop, w: 4 * cam.k });
+        if (p.z) back.push({ id: id('top'), d: cam.box([p.x[0] + 1, p.x[1] - 1], [p.y[1], p.y[1]], p.z), stroke: C.line, w: 0.6, o: 0.45 });
+      } else solid(0, cam.box(p.x, p.y, p.z ?? [0, 0]));
       break;
     case 'chair': {
       const x = (v: number): number => p.x + v * p.face, span = (a: number, b: number): [number, number] => (p.face === 1 ? [x(a), x(b)] : [x(b), x(a)]);
@@ -273,12 +277,12 @@ function propShapes(cam: Camera, s: Skeleton, p: Prop, i: number): { back: Shape
       break;
     }
     case 'brace': {
-      const f = s.lumbarFrames[2], o = s.lumbar[2], out = 4.5 * (1 - s.mark);
-      const chevron = (sg: number, reach: number, up: number) => {
-        const tip = add(add(o, f.front, sg * (reach + out)), f.up, up), arm = (u: number) => cam.at(add(add(tip, f.front, sg * 4), f.up, u));
-        return poly([arm(4), cam.at(tip), arm(-4)], false);
+      const f = s.lumbarFrames[2], o = s.lumbar[2], out = 6 * (1 - s.mark);
+      const arrow = (sg: number, reach: number) => {
+        const p2 = (away: number, up: number) => cam.at(add(add(o, f.front, sg * (reach + out + away)), f.up, up));
+        return poly([p2(11, 0), p2(0, 0)], false) + poly([p2(4.5, 4), p2(0, 0), p2(4.5, -4)], false);
       };
-      front.push({ id: id(0), d: chevron(1, 15.5, 5) + chevron(1, 15.5, -5) + chevron(-1, 10.5, 5) + chevron(-1, 10.5, -5), stroke: C.disc, w: 2.4, o: 0.25 + 0.75 * s.mark });
+      front.push({ id: id(0), d: arrow(1, 17) + arrow(-1, 13), stroke: C.disc, w: 2.6, o: 0.3 + 0.7 * s.mark });
       break;
     }
   }
@@ -323,22 +327,6 @@ function paint(set: PoseSet, key: Keyframe, turn = 0): Shape[] {
 
 /* ------------------------------------------------------------------- motion */
 
-const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
-
-/** The moment of a movement at a turn between 0 and 1. */
-function moment(set: PoseSet, turn: number): Keyframe {
-  const k = set.keyframes, n = k.length, u = ((turn % 1) + 1) % 1;
-  if (set.mode === 'cycle') {
-    const x = u * n, i = Math.floor(x) % n, t = x - Math.floor(x), at = (j: number) => k[(j + n) % n];
-    // Catmull-Rom round the loop, written as blends of blends so any keyframe shape works.
-    const a = mix(at(i - 1), at(i), t + 1), b = mix(at(i), at(i + 1), t), c = mix(at(i + 1), at(i + 2), t - 1);
-    return mix(mix(a, b, (t + 1) / 2), mix(b, c, t / 2), t);
-  }
-  const legs = n - 1, hold = 0.16, path = u < 0.5 ? u * 2 : (1 - u) * 2;
-  const x = Math.min(1, Math.max(0, (path - hold / 2) / (1 - hold))) * legs, i = Math.min(legs - 1, Math.floor(x));
-  return legs ? mix(k[i], k[i + 1], ease(x - i)) : k[0];
-}
-
 const draw = (s: Shape) => (
   <path key={s.id} data-id={s.id} d={s.d} fill={s.fill ?? 'none'} fillOpacity={s.fo} stroke={s.stroke} strokeWidth={s.w} opacity={s.o}
     strokeLinejoin="round" strokeLinecap="round" paintOrder={s.body ? 'stroke' : undefined} />
@@ -378,7 +366,7 @@ function useReducedMotion(): boolean {
 /** Plays the movement. React draws the first moment; after that only path data changes, outside React. */
 function Playing({ set }: { set: PoseSet }) {
   const group = useRef<SVGGElement>(null);
-  const first = useMemo(() => paint(set, moment(set, 0)), [set]);
+  const first = useMemo(() => paint(set, poseAt(set, 0)), [set]);
   useEffect(() => {
     const g = group.current;
     if (!g) return;
@@ -388,7 +376,7 @@ function Playing({ set }: { set: PoseSet }) {
       // A long gap means the tab slept or the figure was off screen: carry on from the same moment.
       turn += last ? Math.min(now - last, 100) / 1000 / set.loopSeconds : 0;
       last = now;
-      for (const s of paint(set, moment(set, turn), turn)) {
+      for (const s of paint(set, poseAt(set, turn), turn)) {
         const n = nodes.get(s.id);
         n?.setAttribute('d', s.d);
         if (s.o !== undefined) n?.setAttribute('opacity', String(s.o));

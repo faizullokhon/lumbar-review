@@ -1,0 +1,19 @@
+import { Phone } from 'lucide-react';
+import { flags, watch } from '../content/warnings';
+import { Head, Notice, Section } from '../components/ui';
+import { useI18n } from '../lib/i18n';
+import { href } from '../lib/router';
+import { useStore } from '../lib/store';
+export function Warning() {
+  const { t, tr } = useI18n(); const num = useStore((s) => s.settings.emergency); const list = (k: string) => <ul>{flags.filter((f) => f.tier === k).map((f) => <li key={f.id}>{t(f.text)}</li>)}</ul>;
+  return <div><Head title={tr('Warning signs', 'Тревожные признаки')} lead={tr('Most back pain is not dangerous. These signs are rare, and they are the ones not to wait on.', 'Чаще всего боль в спине не опасна. Эти признаки встречаются редко, но с ними ждать нельзя.')} />
+    <section className="notice danger" style={{ display: 'block', padding: 'clamp(16px,3vw,28px)' }} aria-labelledby="w1"><h2 id="w1" style={{ marginBottom: 12 }}>{tr('Go to an emergency department now if you have:', 'Срочно в приёмное отделение, если есть:')}</h2>{list('emergency')}
+      <p style={{ margin: '16px 0' }}><strong>{tr('One is enough.', 'Достаточно одного признака.')}</strong> {tr('Leave work. Do not drive yourself. Take a list of your medicines. The bladder and bowel signs count when they are not normal for you.', 'Прервите работу. Не ведите машину сами. Возьмите список лекарств. Изменения мочеиспускания и стула важны, если раньше такого не было.')}</p>
+      {num ? <a className="btn danger primary big" href={`tel:${num.replace(/[^\d+]/g, '')}`}><Phone size={20} />{tr(`Call ${num}`, `Позвонить ${num}`)}</a> : <p>{tr('Call your local emergency number.', 'Звоните по местному номеру скорой помощи.')} <a href={href('settings')}>{tr('Save it here for one tap', 'Сохранить номер для звонка в одно касание')}</a></p>}</section>
+    <Section title={tr('Contact a doctor today', 'Свяжитесь с врачом сегодня')}>{list('urgent')}<p style={{ marginTop: 12 }} className="muted">{tr('Pause exercises until you have been examined. If you cannot reach a doctor the same day, use urgent care.', 'До осмотра приостановите упражнения. Если в тот же день связаться с врачом не удаётся, обратитесь в неотложную помощь.')}</p></Section>
+    <Section title={tr('Book a normal appointment', 'Запишитесь на обычный приём')}>{list('routine')}<p style={{ marginTop: 12 }}><a href={href('doctor')}>{tr('Plan a visit', 'Запланировать визит')}</a></p></Section>
+    <Section title={tr('Usually fine to watch', 'Обычно можно наблюдать')}><ul>{watch.map((w, i) => <li key={i}>{t(w)}</li>)}</ul><p style={{ marginTop: 12 }}>{tr('Keep moving within comfort, keep checking in, and book a visit if the trend is upward.', 'Двигайтесь в пределах комфорта, продолжайте отмечаться и запишитесь к врачу, если становится хуже.')}</p></Section>
+    <Section title={tr('Where this comes from', 'Источники')}><p>{tr('The lists follow three NHS pages, read on 31 December 2026, in our own words. New weakness or spreading numbness in one leg, and past cancer, are placed by us out of caution. A clinician has not yet reviewed this page.', 'Списки составлены по трём страницам NHS, прочитанным 31 декабря 2026 года, и изложены своими словами. Новую слабость или растущее онемение в одной ноге и перенесённый рак мы добавили из осторожности. Врач эту страницу пока не проверял.')}</p>
+      <p className="small"><a href="https://www.nhs.uk/conditions/sciatica/" target="_blank" rel="noopener noreferrer">{tr('NHS: sciatica', 'NHS: ишиас')}</a>, <a href="https://www.nhs.uk/conditions/back-pain/" target="_blank" rel="noopener noreferrer">{tr('back pain', 'боль в спине')}</a>, <a href="https://www.nhs.uk/conditions/slipped-disc/" target="_blank" rel="noopener noreferrer">{tr('slipped disc', 'межпозвонковая грыжа')}</a></p>
+      <Notice><p>{tr('This page works offline.', 'Эта страница работает без интернета.')}</p></Notice></Section></div>;
+}

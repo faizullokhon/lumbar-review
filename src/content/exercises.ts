@@ -50,7 +50,7 @@ export const exercises: Exercise[] = [
     dose: { kind: 'reps', sets: 2, reps: 10, restSec: 30 },
     doseNote: {
       en: 'NHS hospital leaflets suggest about 5 to 12 slow repetitions, up to a few times a day. This is a general teaching range, not a personal prescription.',
-      ru: 'В памятках больниц британской NHS обычно указывают 5–12 медленных повторений, до нескольких раз в день. Это общий ориентир из практики физиотерапевтов, а не личное назначение.'
+      ru: 'В памятках британских больниц (NHS) обычно указывают 5–12 медленных повторений, до нескольких раз в день. Это общий ориентир из практики физиотерапевтов, а не личное назначение.'
     },
     evidenceNote: {
       en: 'We found no trial of pelvic tilts alone. The support is for exercise as a whole, mostly in long-lasting back pain without a specific cause.',
@@ -97,7 +97,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop if leg pain moves lower, if tingling or numbness appears that was not there before, or if the leg feels weaker. Call a clinician the same day about new weakness.',
-      ru: 'Прекратите, если боль опускается ниже по ноге, если возникают покалывание или онемение, которых раньше не было, или если нога стала слабее. О новой слабости сообщите врачу в тот же день.'
+      ru: 'Прекратите упражнение, если боль опускается ниже по ноге, если возникают покалывание или онемение, которых раньше не было, или если нога стала слабее. О новой слабости сообщите врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 1, reps: 8, restSec: 0 },
@@ -146,7 +146,7 @@ export const exercises: Exercise[] = [
     harder: { en: 'Pause for three slow breaths on each side, or lift your feet slightly off the floor.', ru: 'Задерживайтесь с каждой стороны на три спокойных вдоха и выдоха или слегка оторвите стопы от пола.' },
     caution: {
       en: 'Rotation can feel sharp during a flare. If one side is sore, work mostly on the easy side for a few days.',
-      ru: 'При обострении поворот может ощущаться резко. Если с одной стороны больно, несколько дней работайте в основном в лёгкую сторону.'
+      ru: 'При обострении поворот может вызывать резкие ощущения. Если в одну сторону больно, несколько дней двигайтесь в основном в ту, где легко.'
     },
     stop: {
       en: 'Take a break if the rocking pushes pain further down the leg or brings on fresh numbness or pins and needles. If a leg or foot turns weaker, speak to a clinician the same day.',
@@ -156,7 +156,7 @@ export const exercises: Exercise[] = [
     dose: { kind: 'reps', sets: 1, reps: 10, restSec: 0, perSide: true },
     doseNote: {
       en: 'One NHS hospital leaflet suggests rocking for 45 to 60 seconds; about 10 each way is similar. General guidance, not a personal prescription.',
-      ru: 'В одной из памяток больницы NHS рекомендуют покачиваться 45–60 секунд, что близко к 10 повторениям в каждую сторону. Это общий ориентир, а не личное назначение.'
+      ru: 'В памятке одной из британских больниц (NHS) рекомендуют покачиваться 45–60 секунд, что близко к 10 повторениям в каждую сторону. Это общий ориентир, а не личное назначение.'
     },
     evidenceNote: {
       en: 'A comfort and mobility exercise. We found no trial of knee rocks alone; exercise as a category is what has been studied.',
@@ -195,7 +195,7 @@ export const exercises: Exercise[] = [
       { en: 'Pressing on a sore kneecap. Hold behind the thigh.', ru: 'Давить на больную коленную чашечку. Держите ногу под бедром.' },
       { en: 'Lifting the head and tensing the neck.', ru: 'Поднимать голову и напрягать шею.' }
     ],
-    easier: { en: 'Loop a towel behind your thigh, or bring the knee only halfway up.', ru: 'Накиньте полотенце под бедро и тяните за него или подтягивайте колено лишь наполовину.' },
+    easier: { en: 'Loop a towel behind your thigh, or bring the knee only halfway up.', ru: 'Заведите полотенце под бедро и тяните за него или подтягивайте колено лишь наполовину.' },
     harder: { en: 'Straighten the resting leg along the floor, or draw both knees in together.', ru: 'Выпрямите вторую ногу на полу или подтяните к груди оба колена сразу.' },
     caution: {
       en: 'This bends the lower back, and disc-related leg pain sometimes dislikes that early on. If your leg gets worse with sitting or bending, try a smaller range or choose lying on your front.',
@@ -203,7 +203,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Let go if the pain spreads lower into the leg, or if tingling or numbness starts. A leg that has become weaker should be checked by a clinician the same day.',
-      ru: 'Отпустите колено, если боль распространяется ниже по ноге или начинаются покалывание и онемение. Если нога стала слабее, её нужно показать врачу в тот же день.'
+      ru: 'Отпустите колено, если боль распространяется ниже по ноге или начинаются покалывание и онемение. Если нога стала слабее, покажитесь врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'hold', sets: 1, reps: 3, holdSec: 15, restSec: 0, perSide: true },
@@ -346,8 +346,8 @@ export const exercises: Exercise[] = [
       ru: 'Встаньте, стопы на ширине таза, ладони положите сзади на таз пальцами вниз. Если нужна опора, встаньте рядом со столом или стеной.'
     },
     steps: [
-      { en: 'Unlock your knees and grow tall.', ru: 'Слегка смягчите колени и вытянитесь вверх.' },
-      { en: 'Lean back slowly over your hands, letting your hips move forward a little.', ru: 'Медленно отклонитесь назад через опору ладоней, таз при этом немного подаётся вперёд.' },
+      { en: 'Unlock your knees and grow tall.', ru: 'Слегка согните колени и вытянитесь вверх.' },
+      { en: 'Lean back slowly over your hands, letting your hips move forward a little.', ru: 'Медленно отклонитесь назад с опорой на ладони, таз при этом немного подаётся вперёд.' },
       { en: 'Pause for a second or two and keep your eyes level.', ru: 'Задержитесь на одну-две секунды, взгляд держите прямо.' },
       { en: 'Return to upright. Each repetition can go slightly further if it feels fine.', ru: 'Вернитесь в вертикальное положение. Если всё хорошо, каждое следующее повторение может быть чуть глубже.' }
     ],
@@ -365,7 +365,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop if leaning back sends pain further down the leg or sets off new tingling or numbness. If your foot or leg feels newly weak, get same-day medical advice.',
-      ru: 'Прекратите, если при отклонении боль отдаёт ниже в ногу либо появляются новые покалывание или онемение. Если стопа или нога внезапно ослабла, получите консультацию врача в тот же день.'
+      ru: 'Прекратите упражнение, если при отклонении боль отдаёт ниже в ногу либо появляются новые покалывание или онемение. Если стопа или нога внезапно ослабла, получите консультацию врача в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 1, reps: 8, restSec: 0 },
@@ -383,11 +383,11 @@ export const exercises: Exercise[] = [
   },
   {
     id: 'hip-flexor-stretch',
-    name: { en: 'Half-kneeling hip flexor stretch', ru: 'Растяжка сгибателей бедра в полуприседе на колене' },
+    name: { en: 'Half-kneeling hip flexor stretch', ru: 'Растяжка сгибателей бедра стоя на одном колене' },
     category: 'mobility',
     purpose: {
       en: 'Open the front of the hip, which stays folded for hours when you sit.',
-      ru: 'Раскрыть переднюю поверхность тазобедренного сустава, который при сидении часами остаётся согнутым.'
+      ru: 'Растянуть мышцы спереди от тазобедренного сустава, который при сидении часами остаётся согнутым.'
     },
     muscles: { en: 'Hip flexors (iliopsoas) and the front of the thigh', ru: 'Сгибатели бедра (подвздошно-поясничная мышца) и передняя поверхность бедра' },
     level: 1,
@@ -429,7 +429,7 @@ export const exercises: Exercise[] = [
     },
     evidenceNote: {
       en: 'Stretching is one of the exercise types in the Cochrane review of long-lasting back pain. This particular stretch has no trial we could find.',
-      ru: 'Растяжка входит в число видов упражнений, вошедших в Кокрейновский обзор по хронической боли в спине. Исследований именно этой растяжки мы не нашли.'
+      ru: 'Растяжка есть среди видов упражнений, которые оценивали в Кокрейновском обзоре по хронической боли в спине. Исследований именно этой растяжки мы не нашли.'
     },
     refs: ['hayden-2021', 'jospt-2021'],
     quiet: false,
@@ -441,7 +441,7 @@ export const exercises: Exercise[] = [
     category: 'mobility',
     purpose: {
       en: 'Loosen the back of the thigh while the floor supports your spine.',
-      ru: 'Размягчить мышцы задней поверхности бедра, пока спина лежит на опоре.'
+      ru: 'Снять напряжение с мышц задней поверхности бедра, пока спина лежит на опоре.'
     },
     muscles: { en: 'Hamstrings, and the calf if you pull the toes back', ru: 'Мышцы задней поверхности бедра, а если тянуть носок на себя, то и икроножная' },
     level: 1,
@@ -462,7 +462,7 @@ export const exercises: Exercise[] = [
     breathing: { en: 'Long, easy breaths out. If you are holding your breath, the stretch is too strong.', ru: 'Дышите с длинным спокойным выдохом. Если дыхание задерживается, натяжение слишком сильное.' },
     mistakes: [
       { en: 'Forcing the knee straight. A small bend is fine.', ru: 'Выпрямлять колено через силу. Небольшой сгиб допустим.' },
-      { en: 'Yanking the toes back, which pulls on the nerve as well as the muscle.', ru: 'Резко тянуть носок на себя: так натягивается не только мышца, но и нерв.' },
+      { en: 'Yanking the toes back, which pulls on the nerve as well as the muscle.', ru: 'Резко тянуть носок на себя: вместе с мышцей натягивается и нерв.' },
       { en: 'Reading a sharp or electric line down the leg as a normal stretch.', ru: 'Принимать за обычную растяжку резкое ощущение, похожее на удар током вдоль ноги.' }
     ],
     easier: { en: 'Keep the knee more bent, or rest the raised heel on a chair or against a door frame.', ru: 'Сильнее согните колено или положите пятку поднятой ноги на стул либо обопритесь ею о дверной косяк.' },
@@ -526,7 +526,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop at once if tingling, numbness or pain moves further down the leg or lasts after you finish. New weakness, for example trouble lifting the foot, needs medical advice the same day.',
-      ru: 'Сразу прекратите, если покалывание, онемение или боль спускаются ниже по ноге либо не проходят после упражнения. При новой слабости, например если трудно поднять стопу, обратитесь к врачу в тот же день.'
+      ru: 'Сразу прекратите упражнение, если покалывание, онемение или боль спускаются ниже по ноге либо не проходят после упражнения. При новой слабости, например если трудно поднять стопу, обратитесь к врачу в тот же день.'
     },
     needsAssessment: true,
     dose: { kind: 'reps', sets: 1, reps: 10, restSec: 0 },
@@ -580,7 +580,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Lower down and stop if pain runs further along the leg or if new numbness or tingling appears. Speak to a clinician the same day if the leg has lost strength.',
-      ru: 'Опуститесь и прекратите, если боль проходит дальше по ноге или появились новые онемение либо покалывание. Если в ноге стало меньше силы, свяжитесь с врачом в тот же день.'
+      ru: 'Опуститесь и прекратите упражнение, если боль проходит дальше по ноге или появились новые онемение либо покалывание. Если в ноге стало меньше силы, свяжитесь с врачом в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'hold', sets: 2, reps: 3, holdSec: 8, restSec: 30 },
@@ -604,7 +604,7 @@ export const exercises: Exercise[] = [
       en: 'Train the side of the trunk, which steadies you when you carry, reach or climb stairs.',
       ru: 'Укрепить боковые мышцы корпуса: они удерживают вас, когда вы несёте сумку, тянетесь или идёте по лестнице.'
     },
-    muscles: { en: 'Side abdominals, quadratus lumborum, outer hip, shoulder', ru: 'Косые мышцы живота, квадратная мышца поясницы, наружная поверхность бедра, плечо' },
+    muscles: { en: 'Side abdominals, quadratus lumborum, outer hip, shoulder', ru: 'Косые мышцы живота, квадратная мышца поясницы, средняя ягодичная мышца, мышцы плеча' },
     level: 2,
     equipment: ['mat'],
     minutes: 4,
@@ -634,7 +634,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop if the hold sends pain down the leg, or lower than usual, or if you notice tingling or numbness you did not have. If a leg turns weak, get medical advice that same day.',
-      ru: 'Прекратите, если при удержании боль отдаёт в ногу или опускается ниже обычного либо появились покалывание и онемение, которых не было. Если нога ослабла, получите консультацию врача в тот же день.'
+      ru: 'Прекратите упражнение, если при удержании боль отдаёт в ногу или опускается ниже обычного либо появились покалывание и онемение, которых не было. Если нога ослабла, получите консультацию врача в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'hold', sets: 2, reps: 3, holdSec: 8, restSec: 30, perSide: true },
@@ -684,7 +684,7 @@ export const exercises: Exercise[] = [
     harder: { en: 'Draw small slow squares in the air with the hand and foot, or add one repetition per side.', ru: 'Медленно рисуйте в воздухе небольшие квадраты рукой и ногой или добавьте по одному повторению на сторону.' },
     caution: {
       en: 'Pad your knees and rest on your fists if your wrists hurt. If lifting the leg gives you leg pain, keep the foot on the floor and slide it only.',
-      ru: 'Подложите под колени мягкое, а при боли в запястьях опирайтесь на кулаки. Если подъём ноги вызывает в ней боль, оставляйте стопу на полу и только скользите.'
+      ru: 'Подложите под колени что-нибудь мягкое, а при боли в запястьях опирайтесь на кулаки. Если подъём ноги вызывает в ней боль, оставляйте стопу на полу и только скользите.'
     },
     stop: {
       en: 'Come back to hands and knees and finish there if leg pain spreads lower or if numbness or tingling begins. A new loss of strength means a same-day call to a clinician.',
@@ -725,7 +725,7 @@ export const exercises: Exercise[] = [
       { en: 'Tighten your belly so your lower back rests lightly on the floor.', ru: 'Напрягите живот, чтобы поясница мягко лежала на полу.' },
       { en: 'Slowly lower one arm behind your head and the opposite heel towards the floor.', ru: 'Медленно опускайте одну руку за голову, а противоположную пятку к полу.' },
       { en: 'Go only as far as your back can stay still.', ru: 'Опускайте лишь до того момента, пока спина остаётся неподвижной.' },
-      { en: 'Bring both back to the start, then use the other arm and leg.', ru: 'Верните обе конечности обратно и повторите другой рукой и ногой.' }
+      { en: 'Bring both back to the start, then use the other arm and leg.', ru: 'Верните руку и ногу в исходное положение и повторите другой парой.' }
     ],
     breathing: { en: 'Breathe out while the arm and leg go down, breathe in as they return.', ru: 'Выдыхайте, опуская руку и ногу, вдыхайте, возвращая их.' },
     mistakes: [
@@ -765,14 +765,14 @@ export const exercises: Exercise[] = [
       en: 'Learn to tighten your trunk on purpose and to let it go again. Useful just before you lift something.',
       ru: 'Научиться осознанно напрягать корпус и так же осознанно расслаблять его. Пригодится перед подъёмом тяжестей.'
     },
-    muscles: { en: 'The whole ring of trunk muscles: abdominals, sides and back', ru: 'Всё мышечное кольцо корпуса: живот, бока и спина' },
+    muscles: { en: 'The whole ring of trunk muscles: abdominals, sides and back', ru: 'Весь мышечный корсет: живот, бока и спина' },
     level: 1,
     equipment: ['none'],
     minutes: 2,
-    position: 'lying',
+    position: 'standing',
     setup: {
-      en: 'Learn it lying on your back with knees bent and fingers on the sides of your waist. Once you know the feeling, do it sitting at your desk.',
-      ru: 'Сначала освойте упражнение лёжа на спине, колени согнуты, пальцы на боках у талии. Когда поймёте ощущение, выполняйте его сидя за рабочим столом.'
+      en: 'Stand tall with your feet hip-width apart and your hands on the sides of your waist, fingers pointing forward. Once you know the feeling, you can do it sitting at your desk with your hands free.',
+      ru: 'Встаньте прямо, стопы на ширине таза, ладони положите на бока у талии пальцами вперёд. Когда поймёте ощущение, можно выполнять упражнение сидя за рабочим столом, без помощи рук.'
     },
     steps: [
       { en: 'Let your belly go soft first.', ru: 'Сначала полностью расслабьте живот.' },
@@ -787,8 +787,8 @@ export const exercises: Exercise[] = [
       { en: 'Bracing at full power.', ru: 'Напрягаться изо всех сил.' },
       { en: 'Staying braced all shift. Your back needs to relax as well.', ru: 'Держать напряжение всю смену. Спине нужно и расслабляться.' }
     ],
-    easier: { en: 'Hold for five seconds, or cough lightly once to find the right muscles.', ru: 'Удерживайте пять секунд или один раз слегка кашляните, чтобы почувствовать нужные мышцы.' },
-    harder: { en: 'Hold the brace while you stand up, lift one foot, or pick up a light bag.', ru: 'Сохраняйте напряжение, когда встаёте, поднимаете одну ногу или берёте лёгкую сумку.' },
+    easier: { en: 'Learn it lying on your back with knees bent, hold for five seconds, or cough lightly once to find the right muscles.', ru: 'Освойте упражнение лёжа на спине с согнутыми коленями, удерживайте по пять секунд или один раз слегка кашляните, чтобы почувствовать нужные мышцы.' },
+    harder: { en: 'Hold the brace while you stand up from a chair, lift one foot, or pick up a light bag.', ru: 'Сохраняйте напряжение, когда встаёте со стула, поднимаете одну ногу или берёте лёгкую сумку.' },
     caution: {
       en: 'Holding your breath while bracing raises blood pressure for a moment, so keep the breath moving, especially if you have heart or blood pressure problems.',
       ru: 'Если при напряжении задерживать дыхание, давление на время повышается. Дышите непрерывно, особенно при болезнях сердца или проблемах с давлением.'
@@ -844,11 +844,11 @@ export const exercises: Exercise[] = [
     harder: { en: 'Rock back, then raise one arm forward without shifting your body.', ru: 'Отведите таз назад и поднимите вперёд одну руку, не смещая корпус.' },
     caution: {
       en: 'Deep knee bending can bother sore knees, so shorten the movement. If you simply want a resting stretch, letting your back round at the end is fine as long as your leg stays calm.',
-      ru: 'При больных коленях глубокое сгибание может быть неприятным, уменьшите амплитуду. Если вам хочется просто отдохнуть в этой позе, спина может и округлиться, лишь бы нога оставалась спокойной.'
+      ru: 'При больных коленях глубокое сгибание может быть неприятным, уменьшите амплитуду. Если вам хочется просто отдохнуть в этой позе, спина может и округлиться, если симптомы в ноге при этом не усиливаются.'
     },
     stop: {
       en: 'Stop if rocking back draws pain further down the leg or brings numbness or tingling you did not have before. New weakness calls for same-day medical advice.',
-      ru: 'Прекратите, если при отведении таза боль тянется ниже по ноге или возникают онемение и покалывание, которых раньше не было. Новая слабость требует консультации врача в тот же день.'
+      ru: 'Прекратите упражнение, если при отведении таза боль тянется ниже по ноге или возникают онемение и покалывание, которых раньше не было. Новая слабость требует консультации врача в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 2, reps: 8, restSec: 30 },
@@ -879,7 +879,7 @@ export const exercises: Exercise[] = [
     position: 'standing',
     setup: {
       en: 'Fix a band or set a cable at chest height. Stand side-on to it, feet shoulder-width apart, knees soft, and hold the handle at your chest with both hands.',
-      ru: 'Закрепите эспандер или установите блок на уровне груди. Встаньте к нему боком, стопы на ширине плеч, колени мягкие, рукоять держите обеими руками у груди.'
+      ru: 'Закрепите эспандер или установите блок на уровне груди. Встаньте к нему боком, стопы на ширине плеч, колени слегка согнуты, рукоять держите обеими руками у груди.'
     },
     steps: [
       { en: 'Step away until you feel a light pull to the side.', ru: 'Отойдите настолько, чтобы почувствовать лёгкую тягу в сторону.' },
@@ -926,7 +926,7 @@ export const exercises: Exercise[] = [
       en: 'Walk upright with weight in one hand. It trains the side of your trunk for real bags and boxes.',
       ru: 'Ходить ровно с весом в одной руке. Готовит боковые мышцы корпуса к настоящим сумкам и коробкам.'
     },
-    muscles: { en: 'Side abdominals, quadratus lumborum, outer hip, grip', ru: 'Косые мышцы живота, квадратная мышца поясницы, наружная поверхность бедра, мышцы кисти' },
+    muscles: { en: 'Side abdominals, quadratus lumborum, outer hip, grip', ru: 'Косые мышцы живота, квадратная мышца поясницы, средняя ягодичная мышца, мышцы кисти' },
     level: 3,
     equipment: ['dumbbell'],
     minutes: 3,
@@ -1062,7 +1062,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop if pain begins to run down the leg or goes lower than before, or if you feel new tingling or numbness. Weakness that is new, such as a knee that gives way, needs a same-day call to a clinician.',
-      ru: 'Прекратите, если боль начинает отдавать в ногу или опускается ниже, чем раньше, либо возникают новые покалывание и онемение. При новой слабости, например если подкашивается колено, позвоните врачу в тот же день.'
+      ru: 'Прекратите упражнение, если боль начинает отдавать в ногу или опускается ниже, чем раньше, либо возникают новые покалывание и онемение. При новой слабости, например если подкашивается колено, позвоните врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 2, reps: 10, restSec: 30, perSide: true },
@@ -1116,7 +1116,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop if lifting the leg brings on pain that travels below where you usually feel it, or if skin feels newly numb or tingly. If you suddenly cannot lift the leg as before, contact a clinician the same day.',
-      ru: 'Прекратите, если при подъёме ноги боль уходит ниже привычного места или кожа начинает неметь либо покалывать. Если вы вдруг не можете поднять ногу так, как раньше, обратитесь к врачу в тот же день.'
+      ru: 'Прекратите упражнение, если при подъёме ноги боль уходит ниже привычного места или кожа начинает неметь либо покалывать. Если вы вдруг не можете поднять ногу так, как раньше, обратитесь к врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 2, reps: 8, restSec: 30, perSide: true },
@@ -1134,7 +1134,7 @@ export const exercises: Exercise[] = [
   },
   {
     id: 'hip-hinge',
-    name: { en: 'Hip hinge with a stick', ru: 'Наклон от тазобедренных суставов с палкой' },
+    name: { en: 'Hip hinge with a stick', ru: 'Наклон в тазобедренных суставах с палкой' },
     category: 'control',
     purpose: {
       en: 'Learn to bend from the hips so your legs share the load. Handy for sinks, low shelves and light lifting.',
@@ -1153,7 +1153,7 @@ export const exercises: Exercise[] = [
       { en: 'Soften your knees and leave them there.', ru: 'Слегка согните колени и сохраняйте этот угол.' },
       { en: 'Push your hips straight back, as if closing a drawer behind you.', ru: 'Отведите таз прямо назад, будто закрываете им ящик.' },
       { en: 'Let your chest tip forward while the stick keeps its three points of contact.', ru: 'Корпус наклоняется вперёд, палка по-прежнему касается трёх точек.' },
-      { en: 'Stop when you feel a light pull in your hamstrings.', ru: 'Остановитесь, когда почувствуете лёгкое натяжение сзади в бёдрах.' },
+      { en: 'Stop when you feel a light pull in your hamstrings.', ru: 'Остановитесь, когда почувствуете лёгкое натяжение по задней поверхности бёдер.' },
       { en: 'Squeeze your buttocks and bring your hips forward to stand.', ru: 'Напрягите ягодицы и верните таз вперёд, выпрямляясь.' }
     ],
     breathing: { en: 'Breathe in as you tip forward, breathe out as you stand up.', ru: 'Наклоняясь, вдыхайте, выпрямляясь, выдыхайте.' },
@@ -1170,7 +1170,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Straighten up and stop if bending drives pain further down the leg or brings on tingling or numbness that is new. A leg that feels newly weak is a reason for a same-day call.',
-      ru: 'Выпрямитесь и прекратите, если при наклоне боль продвигается ниже по ноге или появляются новые покалывание и онемение. Новая слабость в ноге требует звонка врачу в тот же день.'
+      ru: 'Выпрямитесь и прекратите упражнение, если при наклоне боль продвигается ниже по ноге или появляются новые покалывание и онемение. Новая слабость в ноге требует звонка врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 2, reps: 8, restSec: 30 },
@@ -1205,7 +1205,7 @@ export const exercises: Exercise[] = [
     },
     steps: [
       { en: 'Cross your arms over your chest or reach them forward.', ru: 'Скрестите руки на груди или вытяните их вперёд.' },
-      { en: 'Lean your chest forward from the hips until your nose is over your toes.', ru: 'Наклоните корпус вперёд от тазобедренных суставов, пока нос не окажется над носками.' },
+      { en: 'Lean your chest forward from the hips until your nose is over your toes.', ru: 'Наклоните корпус вперёд, сгибаясь в тазобедренных суставах, пока нос не окажется над носками.' },
       { en: 'Push through your whole foot and stand up tall.', ru: 'Оттолкнитесь всей стопой и полностью выпрямитесь.' },
       { en: 'Move your hips back and lower yourself slowly until you touch the chair.', ru: 'Отведите таз назад и медленно опускайтесь, пока не коснётесь стула.' }
     ],
@@ -1229,7 +1229,7 @@ export const exercises: Exercise[] = [
     dose: { kind: 'reps', sets: 2, reps: 8, restSec: 45 },
     doseNote: {
       en: 'An NHS hospital back leaflet uses 8 to 12 repetitions. A general range, not a personal prescription.',
-      ru: 'В памятке одной из больниц NHS по боли в спине указано 8–12 повторений. Это общий диапазон, а не личное назначение.'
+      ru: 'В памятке одной из британских больниц (NHS) по боли в спине указано 8–12 повторений. Это общий диапазон, а не личное назначение.'
     },
     evidenceNote: {
       en: 'It is strength work through a daily task. We found no trial of it alone for back pain; strengthening as a category is supported.',
@@ -1277,7 +1277,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stand up and stop if pain moves further down either leg, or if tingling or numbness appears for the first time. A leg that shakes or gives way far more than the other needs a same-day check.',
-      ru: 'Выпрямитесь и прекратите, если боль опускается ниже по любой ноге или впервые появляются покалывание и онемение. Если одна нога дрожит или подкашивается заметно сильнее другой, покажитесь врачу в тот же день.'
+      ru: 'Выпрямитесь и прекратите упражнение, если боль опускается ниже по любой ноге или впервые появляются покалывание и онемение. Если одна нога дрожит или подкашивается заметно сильнее другой, покажитесь врачу в тот же день.'
     },
     needsAssessment: true,
     dose: { kind: 'reps', sets: 2, reps: 6, restSec: 60, perSide: true },
@@ -1331,13 +1331,13 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop if stepping up brings pain lower into the leg, or new tingling or numbness in the shin or foot. If your toes start to catch on the step, that can be weakness; call a clinician the same day.',
-      ru: 'Прекратите, если при подъёме боль опускается ниже по ноге либо в голени или стопе появляются новые покалывание и онемение. Если носок стал цепляться за ступеньку, это может быть слабость: позвоните врачу в тот же день.'
+      ru: 'Прекратите упражнение, если при подъёме боль опускается ниже по ноге либо в голени или стопе появляются новые покалывание и онемение. Если носок стал цепляться за ступеньку, это может быть слабость: позвоните врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 2, reps: 8, restSec: 45, perSide: true },
     doseNote: {
       en: 'An NHS hospital back leaflet uses 8 to 12 on each leg. A general range, not a personal prescription.',
-      ru: 'В памятке одной из больниц NHS указано 8–12 повторений на каждую ногу. Это общий диапазон, а не личное назначение.'
+      ru: 'В памятке одной из британских больниц (NHS) указано 8–12 повторений на каждую ногу. Это общий диапазон, а не личное назначение.'
     },
     evidenceNote: {
       en: 'It is taught in the later stage of some back programmes. We found no trial of step-ups alone.',
@@ -1384,7 +1384,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Stop if pain spreads down the leg or past the point where you normally feel it, or with new numbness or tingling. If balance on one leg becomes clearly worse, ask a clinician about it the same day.',
-      ru: 'Прекратите, если боль распространяется вниз по ноге или заходит дальше обычного места либо появились новые онемение и покалывание. Если стоять на одной ноге стало явно труднее, сообщите об этом врачу в тот же день.'
+      ru: 'Прекратите упражнение, если боль распространяется вниз по ноге или заходит дальше обычного места либо появились новые онемение и покалывание. Если стоять на одной ноге стало явно труднее, сообщите об этом врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 2, reps: 8, restSec: 45, perSide: true },
@@ -1406,7 +1406,7 @@ export const exercises: Exercise[] = [
     category: 'walking',
     purpose: {
       en: 'Build up regular walking in small steps. It is the habit with the best evidence for keeping back pain from returning soon.',
-      ru: 'Постепенно выработать привычку регулярно ходить. Для неё есть лучшие данные о том, что боль в спине возвращается позже.'
+      ru: 'Постепенно выработать привычку регулярно ходить. Именно у ходьбы самые убедительные данные: боль в спине возвращается позже.'
     },
     muscles: { en: 'Legs, buttocks, trunk muscles, heart and lungs', ru: 'Ноги, ягодичные мышцы, мышцы корпуса, сердце и лёгкие' },
     level: 1,
@@ -1437,8 +1437,8 @@ export const exercises: Exercise[] = [
       ru: 'В основном исследовании в группе ходьбы чаще встречались жалобы на стопы и ноги, поэтому увеличивайте время медленно. Если боль в ноге возникает именно при ходьбе и проходит, когда вы садитесь, расскажите об этом врачу.'
     },
     stop: {
-      en: 'Slow down, then sit, if pain moves further down the leg or your foot becomes numb or tingly. If the foot slaps the ground or you trip over your toes, seek medical advice the same day.',
-      ru: 'Замедлитесь, а затем присядьте, если боль опускается ниже по ноге либо стопа немеет или покалывает. Если стопа шлёпает по земле или вы спотыкаетесь о носок, обратитесь к врачу в тот же день.'
+      en: 'Slow down, then sit, if pain moves further down the leg or your foot becomes numb or tingly. A foot that slaps the ground or toes that keep catching can be new weakness, so seek medical advice the same day.',
+      ru: 'Замедлитесь, а затем присядьте, если боль опускается ниже по ноге либо стопа немеет или покалывает. Если стопа шлёпает по земле или носок цепляется, это может быть новая слабость: обратитесь к врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'time', sets: 1, seconds: 600, restSec: 0 },
@@ -1447,8 +1447,8 @@ export const exercises: Exercise[] = [
       ru: 'В исследовании WalkBack участники стремились к шестому месяцу ходить пять раз в неделю не менее 30 минут, а темп задавал физиотерапевт. Десять минут мы предлагаем как осторожное начало, это общий ориентир, а не личное назначение.'
     },
     evidenceNote: {
-      en: 'Walking itself was tested, together with education. Among 701 people who had recovered from back pain, half had a new limiting episode by 208 days with the programme and by 112 days without it. They did not have confirmed disc-related leg pain.',
-      ru: 'Здесь изучали саму ходьбу вместе с обучением. Из 701 человека, у которых боль в спине прошла, у половины новый ограничивающий эпизод случился к 208-му дню в группе программы и к 112-му дню без неё. Подтверждённой боли в ноге, связанной с диском, у этих людей не было.'
+      en: 'Walking itself was tested, together with education. The trial included 701 people who had recently recovered from back pain. Half of the programme group had a new limiting episode by day 208, and half of the other group by day 112. Their back pain had no specific cause, so results may differ for disc-related leg pain.',
+      ru: 'Здесь изучали саму ходьбу вместе с обучением. Участвовал 701 человек, у которых боль в спине недавно прошла. С программой половина столкнулась с новым эпизодом, мешающим обычным делам, к 208-му дню, а без неё уже к 112-му. Боль у них была неспецифической, поэтому при боли в ноге, связанной с диском, результат может отличаться.'
     },
     refs: ['walkback-lancet', 'who-lbp-2023', 'who-activity-2020'],
     quiet: false,
@@ -1460,7 +1460,7 @@ export const exercises: Exercise[] = [
     category: 'walking',
     purpose: {
       en: 'Get your heart working without impact. A useful option on days when walking is uncomfortable.',
-      ru: 'Дать нагрузку сердцу без ударов по суставам. Хороший вариант в дни, когда ходить неудобно.'
+      ru: 'Потренировать сердце без ударов по суставам. Хороший вариант в дни, когда ходить неудобно.'
     },
     muscles: { en: 'Thighs, buttocks, calves, heart and lungs', ru: 'Мышцы бёдер, ягодичные мышцы, икры, сердце и лёгкие' },
     level: 1,
@@ -1540,7 +1540,7 @@ export const exercises: Exercise[] = [
     harder: { en: 'Add three to five minutes a week, or push the water with open palms as you walk.', ru: 'Добавляйте по три-пять минут в неделю или при ходьбе отталкивайте воду раскрытыми ладонями.' },
     caution: {
       en: 'Skip the pool with an open wound, a fever or seizures that are not controlled, and when you are very sleepy after a night shift. If arching bothers your back, breaststroke may be the stroke to leave until later.',
-      ru: 'Откажитесь от бассейна при открытой ране, температуре, неконтролируемых судорогах и при сильной сонливости после ночной смены. Если прогиб неприятен для поясницы, брасс лучше отложить.'
+      ru: 'Откажитесь от бассейна при открытой ране, повышенной температуре, неконтролируемых судорогах и при сильной сонливости после ночной смены. Если прогиб неприятен для поясницы, брасс лучше отложить.'
     },
     stop: {
       en: 'Move to the edge and get out if pain travels lower in the leg, or if a leg goes numb or tingles. If a leg feels weak, ask for help getting out and call a clinician the same day.',
@@ -1549,12 +1549,12 @@ export const exercises: Exercise[] = [
     needsAssessment: false,
     dose: { kind: 'time', sets: 1, seconds: 900, restSec: 0 },
     doseNote: {
-      en: 'The trial used 60-minute sessions twice a week for 12 weeks, led by trainers. Fifteen easy minutes is our cautious starting point, not a personal prescription.',
-      ru: 'В исследовании занятия под руководством инструкторов длились 60 минут дважды в неделю в течение 12 недель. Пятнадцать спокойных минут мы предлагаем как осторожное начало, это общий ориентир, а не личное назначение.'
+      en: 'The trial used 60-minute sessions twice a week for 12 weeks. Fifteen easy minutes is our cautious starting point, not a personal prescription.',
+      ru: 'В исследовании занимались по 60 минут дважды в неделю в течение 12 недель. Пятнадцать спокойных минут мы предлагаем как осторожное начало, это общий ориентир, а не личное назначение.'
     },
     evidenceNote: {
-      en: 'A supervised water programme was tested in 113 adults with long-lasting back pain. A year later they had less disability than people treated with heat and electrical stimulation. That group did no exercise, so we cannot tell whether water or movement made the difference.',
-      ru: 'Программу занятий в воде под наблюдением проверили у 113 взрослых с хронической болью в спине. Через год ограничений у них было меньше, чем у тех, кого лечили теплом и электростимуляцией. Вторая группа не занималась, поэтому неясно, помогла вода или само движение.'
+      en: 'A 12-week water programme was tested in 113 adults with long-lasting back pain. A year later they had less disability than people treated with heat and electrical stimulation. That group did no exercise, so we cannot tell whether water or movement made the difference.',
+      ru: '12-недельную программу занятий в воде проверили у 113 взрослых с хронической болью в спине. Через год ограничений у них было меньше, чем у тех, кого лечили теплом и электростимуляцией. Вторая группа не занималась, поэтому неясно, помогла вода или само движение.'
     },
     refs: ['peng-2022', 'jospt-2021', 'hayden-2021'],
     quiet: false,
@@ -1578,7 +1578,7 @@ export const exercises: Exercise[] = [
       ru: 'Отодвиньте кресло и встаньте так, чтобы вокруг было свободно на длину вытянутой руки.'
     },
     steps: [
-      { en: 'Stand up and shake out your legs for a few breaths.', ru: 'Встаньте и несколько вдохов и выдохов встряхивайте ноги.' },
+      { en: 'Stand up and shake out your legs for a few breaths.', ru: 'Встаньте и в течение нескольких вдохов и выдохов мягко потряхивайте ногами.' },
       { en: 'Reach both arms overhead, then to each side, for about 30 seconds.', ru: 'Около 30 секунд тянитесь обеими руками вверх, затем в каждую сторону.' },
       { en: 'March on the spot for about a minute, lifting your knees to a comfortable height.', ru: 'Примерно минуту шагайте на месте, поднимая колени на удобную высоту.' },
       { en: 'Finish with two gentle back bends or shoulder rolls.', ru: 'Закончите двумя мягкими прогибами назад или вращениями плеч.' },
@@ -1608,7 +1608,7 @@ export const exercises: Exercise[] = [
     },
     evidenceNote: {
       en: 'Active breaks have been studied, this exact routine has not. One review found moderate-quality evidence that active breaks with a change of posture reduce discomfort. The newer review covers six small trials with 232 people.',
-      ru: 'Активные перерывы изучали, именно этот комплекс не изучали. Один обзор нашёл данные среднего качества о том, что активные перерывы со сменой позы уменьшают дискомфорт. Более новый обзор охватывает шесть небольших исследований с участием 232 человек.'
+      ru: 'Активные перерывы изучали, этот конкретный комплекс не проверяли. Один обзор нашёл данные среднего качества о том, что активные перерывы со сменой позы уменьшают дискомфорт. Более новый обзор охватывает шесть небольших исследований с участием 232 человек.'
     },
     refs: ['radwan-2022', 'waongenngarm-2018'],
     quiet: false,
@@ -1620,7 +1620,7 @@ export const exercises: Exercise[] = [
     category: 'work',
     purpose: {
       en: 'Get your lower legs moving during a standing spell, right at the desk.',
-      ru: 'Разработать голени, пока вы стоите, прямо у рабочего стола.'
+      ru: 'Дать работу голеням, пока вы стоите, прямо у рабочего стола.'
     },
     muscles: { en: 'Calves and small muscles of the feet', ru: 'Икроножные и камбаловидные мышцы, мелкие мышцы стоп' },
     level: 1,
@@ -1628,8 +1628,8 @@ export const exercises: Exercise[] = [
     minutes: 2,
     position: 'standing',
     setup: {
-      en: 'Stand facing your desk with your fingertips on it. Place your feet hip-width apart.',
-      ru: 'Встаньте лицом к столу, кончиками пальцев касайтесь столешницы. Стопы на ширине таза.'
+      en: 'Stand facing your desk or a wall with your fingertips resting on it. Place your feet hip-width apart.',
+      ru: 'Встаньте лицом к столу или стене и слегка касайтесь опоры кончиками пальцев. Стопы на ширине таза.'
     },
     steps: [
       { en: 'Spread your weight over both feet.', ru: 'Распределите вес на обе стопы.' },
@@ -1641,7 +1641,7 @@ export const exercises: Exercise[] = [
     mistakes: [
       { en: 'Rolling onto the outer edge of the feet.', ru: 'Заваливаться на наружный край стоп.' },
       { en: 'Dropping the heels quickly.', ru: 'Резко опускать пятки.' },
-      { en: 'Leaning your weight on the desk.', ru: 'Переносить вес на стол.' }
+      { en: 'Leaning your weight on your hands.', ru: 'Переносить вес на руки.' }
     ],
     easier: { en: 'Sit down and lift your heels from there.', ru: 'Поднимайте пятки сидя.' },
     harder: { en: 'Shift more weight onto one foot, then work towards single-leg raises.', ru: 'Переносите больше веса на одну ногу и постепенно переходите к подъёмам на одной ноге.' },
@@ -1650,8 +1650,8 @@ export const exercises: Exercise[] = [
       ru: 'При боли в ахилловом сухожилии сократите число повторений. Если одна пятка явно поднимается ниже другой, скажите об этом на осмотре: для врача это важная информация о работе нерва.'
     },
     stop: {
-      en: 'Stop if pain moves down towards the calf or foot, or if new tingling or numbness begins there. If you suddenly cannot rise on one foot, get medical advice the same day.',
-      ru: 'Прекратите, если боль опускается к икре или стопе либо там появляются новые покалывание и онемение. Если вы вдруг не можете подняться на носок одной ноги, обратитесь к врачу в тот же день.'
+      en: 'Stop if pain moves further down the leg towards the calf or foot, or if new tingling or numbness begins there. If you suddenly cannot rise on one foot, that is new weakness, so get medical advice the same day.',
+      ru: 'Прекратите упражнение, если боль опускается ниже по ноге, к икре или стопе, либо там появляются новые покалывание и онемение. Если вы вдруг не можете подняться на носок одной ноги, это новая слабость: обратитесь к врачу в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 2, reps: 10, restSec: 30 },
@@ -1704,7 +1704,7 @@ export const exercises: Exercise[] = [
     },
     stop: {
       en: 'Leave it if the movement sends pain further down the leg or brings on tingling or numbness you have not had. Get same-day advice from a clinician for new weakness in the leg.',
-      ru: 'Прекратите, если от движения боль уходит дальше по ноге или возникают покалывание и онемение, которых не было. При новой слабости в ноге получите консультацию врача в тот же день.'
+      ru: 'Прекратите упражнение, если от движения боль уходит дальше по ноге или возникают покалывание и онемение, которых не было. При новой слабости в ноге получите консультацию врача в тот же день.'
     },
     needsAssessment: false,
     dose: { kind: 'reps', sets: 1, reps: 10, restSec: 0 },
@@ -1735,7 +1735,7 @@ export const exercises: Exercise[] = [
     position: 'standing',
     setup: {
       en: 'Stand in a doorway with your elbows bent and at about shoulder height. Rest your forearms on the frame on both sides.',
-      ru: 'Встаньте в дверном проёме, локти согнуты примерно на уровне плеч. Предплечья положите на косяки с обеих сторон.'
+      ru: 'Встаньте в дверном проёме, локти согнуты примерно на уровне плеч. Упритесь предплечьями в косяки с обеих сторон.'
     },
     steps: [
       { en: 'Put one foot forward and tighten your belly a little.', ru: 'Одну ногу поставьте вперёд и слегка напрягите живот.' },
@@ -1832,17 +1832,17 @@ export const exercises: Exercise[] = [
     name: { en: 'Muscle relaxation', ru: 'Прогрессивная мышечная релаксация' },
     category: 'breathing',
     purpose: {
-      en: 'Let go of tension from head to toe by tightening and releasing one area at a time. Good before daytime sleep.',
-      ru: 'Снять напряжение с головы до ног, поочерёдно напрягая и расслабляя разные группы мышц. Хорошо подходит перед дневным сном.'
+      en: 'Let go of tension through your whole body by tightening and releasing one area at a time. Good before daytime sleep.',
+      ru: 'Снять напряжение во всём теле, поочерёдно напрягая и расслабляя разные группы мышц. Хорошо подходит перед дневным сном.'
     },
     muscles: { en: 'Whole body, one group after another', ru: 'Всё тело, группа за группой' },
     level: 1,
-    equipment: ['none'],
+    equipment: ['chair'],
     minutes: 10,
     position: 'lying',
     setup: {
-      en: 'Lie down somewhere dim and quiet, with a pillow under your knees or between them. Put your phone away once the timer is running.',
-      ru: 'Лягте в тихом полутёмном месте, подушку положите под колени или между ними. Запустив таймер, уберите телефон.'
+      en: 'Lie on your back somewhere dim and quiet. Rest your lower legs on a chair seat, or put a pillow under your knees if you are in bed. Put your phone away once the timer is running.',
+      ru: 'Лягте на спину в тихом полутёмном месте. Голени положите на сиденье стула, а в кровати подложите подушку под колени. Запустив таймер, уберите телефон.'
     },
     steps: [
       { en: 'Curl your toes gently for five seconds, then let them go for ten.', ru: 'Мягко сожмите пальцы ног на пять секунд, затем расслабьте на десять.' },
@@ -1952,7 +1952,7 @@ export const exercises: Exercise[] = [
       ru: 'Поставьте лёгкую гирю или гантель на прочную ступеньку или ящик, чтобы рукоять была между коленом и серединой голени. Встаньте вплотную, стопы на ширине таза.'
     },
     steps: [
-      { en: 'Hinge at the hips with soft knees and take hold of the handle.', ru: 'Наклонитесь от тазобедренных суставов, слегка согнув колени, и возьмитесь за рукоять.' },
+      { en: 'Hinge at the hips with soft knees and take hold of the handle.', ru: 'Наклонитесь, отводя таз назад и слегка согнув колени, и возьмитесь за рукоять.' },
       { en: 'Tighten your belly and let your arms hang long.', ru: 'Напрягите живот, руки оставьте прямыми.' },
       { en: 'Push the floor away and stand up, keeping the weight close to your legs.', ru: 'Оттолкнитесь ногами от пола и выпрямитесь, удерживая вес близко к ногам.' },
       { en: 'Stand tall without leaning back.', ru: 'Наверху стойте прямо, не отклоняясь назад.' },
@@ -1968,7 +1968,7 @@ export const exercises: Exercise[] = [
     harder: { en: 'First add repetitions up to ten, then weight, and only then lower the starting height.', ru: 'Сначала увеличьте число повторений до десяти, затем вес и лишь потом уменьшайте высоту.' },
     caution: {
       en: 'This is the most demanding lift in the library for the lower back, so an examination and approval come first. Pick a day when you slept well, and use a weight that feels almost too easy.',
-      ru: 'Из всех упражнений библиотеки это сильнее всего нагружает поясницу, поэтому сначала осмотр и одобрение специалиста. Выберите день, когда вы выспались, и возьмите вес, который кажется почти слишком лёгким.'
+      ru: 'Из всех упражнений библиотеки это сильнее всего нагружает поясницу, поэтому сначала осмотр и одобрение специалиста. Выберите день, когда вы выспались, и возьмите вес, который кажется даже слишком лёгким.'
     },
     stop: {
       en: 'Put it down and finish for the day if pain spreads further into the leg, or if new pins and needles or numbness appear during or after the set. New weakness, such as a foot that drags, needs same-day medical care.',
@@ -1982,7 +1982,7 @@ export const exercises: Exercise[] = [
     },
     evidenceNote: {
       en: 'Deadlifts were tested in 70 people with recurring mechanical back pain. Pain fell about as much as with light motor control exercises, while daily activities improved more in the light exercise group. That is a different group from people with disc-related leg pain.',
-      ru: 'Становую тягу проверяли у 70 человек с повторяющейся механической болью в спине. Боль уменьшилась примерно так же, как при лёгких упражнениях на контроль движений, а повседневная активность больше улучшилась во второй группе. Это другие пациенты, без акцента на боль в ноге, связанную с диском.'
+      ru: 'Становую тягу проверяли у 70 человек с повторяющейся механической болью в спине. Боль уменьшилась примерно так же, как при лёгких упражнениях на контроль движений, а повседневная активность больше улучшилась в группе лёгких упражнений. Участники отличались от людей с болью в ноге, связанной с диском.'
     },
     refs: ['aasa-2015', 'jospt-2021', 'hayden-2021'],
     quiet: false,
@@ -2056,11 +2056,11 @@ export const exercises: Exercise[] = [
     minutes: 4,
     position: 'standing',
     setup: {
-      en: 'Rest one hand and the knee on the same side on a bench or a sturdy chair that cannot slide. The other foot stays on the floor. Hold a light dumbbell in the free hand.',
-      ru: 'Обопритесь ладонью и коленом одной стороны на скамью или устойчивый стул, который не скользит. Другая стопа стоит на полу. В свободной руке держите лёгкую гантель.'
+      en: 'Stand in front of a bench or a sturdy chair that cannot slide, one foot a step behind the other, knees soft. Lean forward and rest one hand on it. Hold a light dumbbell in the free hand.',
+      ru: 'Встаньте перед скамьёй или устойчивым стулом, который не скользит: одна стопа на шаг позади другой, колени слегка согнуты. Наклонитесь и обопритесь на опору одной рукой. В свободной руке держите лёгкую гантель.'
     },
     steps: [
-      { en: 'Bring your trunk close to level, in a comfortable middle position.', ru: 'Наклоните корпус почти до горизонтали, спина в удобном среднем положении.' },
+      { en: 'Hinge at your hips until your trunk is close to level, with your back in a comfortable middle position.', ru: 'Отведите таз назад и наклоните корпус почти до горизонтали, спина в удобном среднем положении.' },
       { en: 'Let the weight hang under your shoulder.', ru: 'Гантель свободно висит под плечом.' },
       { en: 'Draw your elbow back towards your hip.', ru: 'Потяните локоть назад, в сторону таза.' },
       { en: 'Pause for a second, then lower slowly.', ru: 'Задержитесь на секунду и медленно опустите.' },
@@ -2075,8 +2075,8 @@ export const exercises: Exercise[] = [
     easier: { en: 'Lie chest-down on an inclined bench, or pull a band while sitting upright.', ru: 'Лягте грудью на наклонную скамью или тяните эспандер сидя прямо.' },
     harder: { en: 'Add repetitions up to twelve, then take the next dumbbell. Rows without support come later.', ru: 'Доведите число повторений до двенадцати, затем возьмите следующую гантель. Тягу без опоры оставьте на потом.' },
     caution: {
-      en: 'Even with support, leaning forward may disturb a sensitive back, so have it approved after an examination. If kneeling is uncomfortable, keep both feet on the floor and lean on a table.',
-      ru: 'Даже с опорой наклон вперёд может раздражать чувствительную спину, поэтому приступайте после осмотра и с одобрения специалиста. Если стоять на колене неудобно, поставьте обе стопы на пол и обопритесь о стол.'
+      en: 'Even with support, leaning forward may disturb a sensitive back, so have it approved after an examination. If the lean is tiring, rest your hand on something higher, such as a table, so you stand more upright.',
+      ru: 'Даже с опорой наклон вперёд может раздражать чувствительную спину, поэтому приступайте после осмотра и с одобрения специалиста. Если наклон утомляет, выберите опору повыше, например стол, чтобы корпус был ближе к вертикали.'
     },
     stop: {
       en: 'Put the dumbbell down if leaning or pulling sends pain further along the leg, or brings on numbness or tingling that is new. If a leg or an arm has turned weaker, ask a clinician the same day.',
@@ -2145,7 +2145,7 @@ export const exercises: Exercise[] = [
     },
     evidenceNote: {
       en: 'This is practice of a daily skill. We found no trial of it for back pain. Guidelines support staying active, and this makes that easier.',
-      ru: 'Это тренировка бытового навыка. Исследований при боли в спине мы не нашли. Клинические рекомендации советуют сохранять активность, и этот навык помогает.'
+      ru: 'Это тренировка бытового навыка. Исследований при боли в спине мы не нашли. Клинические рекомендации советуют сохранять активность, с этим навыком это проще.'
     },
     refs: ['who-lbp-2023'],
     quiet: false,

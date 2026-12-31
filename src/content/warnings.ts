@@ -1,5 +1,6 @@
 import type { T } from './types';
-/** Warning signs. Emergency and routine tiers follow the NHS sciatica and back pain pages; wording is our own.
+/** Warning signs. Tiers follow the NHS sciatica, back pain and slipped disc pages (read 2026-12-31) in our own words.
+ *  Two items under "today" (one-sided weakness, spreading numbness) and past cancer are our cautious placement, not NHS list items.
  *  This page is safety content: change it only together with its sources and tests. */
 export interface Flag { id: string; tier: 'emergency' | 'urgent' | 'routine'; text: T; short: T }
 const f = (id: string, tier: Flag['tier'], en: string, ru: string, sEn: string, sRu: string): Flag => ({ id, tier, text: { en, ru }, short: { en: sEn, ru: sRu } });
@@ -8,16 +9,19 @@ export const flags: Flag[] = [
   f('bladder', 'emergency', 'Trouble starting to pee, not being able to pee, or losing control of your bladder, when that is not normal for you', 'Трудно начать мочеиспускание, невозможно помочиться или вы не удерживаете мочу, и раньше такого не было', 'Change in bladder control', 'Изменилось мочеиспускание'),
   f('bowel', 'emergency', 'Not feeling when you need to poo, or losing control of your bowels', 'Вы не чувствуете позывов к стулу или не удерживаете кал', 'Change in bowel control', 'Изменился контроль стула'),
   f('both-legs', 'emergency', 'Pain, tingling, weakness or numbness in both legs, or weakness or numbness that is severe or getting worse', 'Боль, покалывание, слабость или онемение в обеих ногах, либо слабость или онемение выраженные или нарастают', 'Both legs affected, or fast worsening', 'Затронуты обе ноги или быстро хуже'),
+  f('no-feeling', 'emergency', 'You have lost feeling in one or both legs', 'Вы перестали чувствовать одну или обе ноги', 'Lost feeling in a leg', 'Нога потеряла чувствительность'),
+  f('sexual', 'emergency', 'A change in sexual function that came with the back pain, such as altered feeling or erection problems', 'Изменения половой функции, появившиеся вместе с болью в спине, например чувствительности или эрекции', 'Change in sexual function', 'Изменилась половая функция'),
   f('trauma', 'emergency', 'Back pain that started after a serious accident', 'Боль в спине началась после серьёзной травмы', 'After a serious accident', 'После серьёзной травмы'),
   f('chest', 'emergency', 'Back pain together with chest pain', 'Боль в спине вместе с болью в груди', 'Chest pain as well', 'Боль и в груди тоже'),
   f('weakness', 'urgent', 'New weakness in one leg or foot: the foot drags, you cannot lift the toes, or you cannot stand on tiptoe', 'Новая слабость в одной ноге или стопе: стопа шлёпает, не поднимаются пальцы, не получается встать на носок', 'New weakness in a leg or foot', 'Новая слабость в ноге или стопе'),
-  f('fever', 'urgent', 'A high temperature, or feeling hot, cold and shivery, together with back pain', 'Высокая температура, жар или озноб вместе с болью в спине', 'Fever with back pain', 'Температура и боль в спине'),
-  f('weight', 'urgent', 'Losing weight without trying, a lump or swelling in your back, or a past cancer diagnosis', 'Вы худеете без причины, есть припухлость или уплотнение на спине, либо раньше был рак', 'Weight loss, a lump, or past cancer', 'Похудение, уплотнение или рак раньше'),
-  f('night', 'urgent', 'Pain that does not ease with rest or is worse at night, or pain high up between your shoulders', 'Боль не проходит в покое или усиливается ночью, либо болит высоко, между лопатками', 'Pain that rest does not ease', 'Боль не проходит в покое'),
-  f('numb-new', 'urgent', 'New or spreading numbness or tingling in one leg', 'Новое или распространяющееся онемение или покалывание в одной ноге', 'New numbness in one leg', 'Новое онемение в одной ноге'),
-  f('weeks', 'routine', 'Pain that has not improved after a few weeks of looking after it at home', 'За несколько недель самостоятельного ухода боль не уменьшилась', 'No better after a few weeks', 'Нет улучшения за несколько недель'),
-  f('worse', 'routine', 'Pain that is getting worse, or pain that stops you doing normal activities', 'Боль усиливается или мешает обычным делам', 'Getting worse or limiting you', 'Хуже или мешает жить'),
-  f('unsure', 'routine', 'You are worried, or you are not sure whether an exercise is right for you', 'Вы беспокоитесь или не уверены, подходит ли вам упражнение', 'Worried or unsure', 'Беспокойство или сомнения'),
+  f('numb-new', 'urgent', 'A new numb patch in one leg, or numbness that is spreading', 'Новый онемевший участок на одной ноге или онемение распространяется', 'New or spreading numbness', 'Новое или растущее онемение'),
+  f('fever', 'urgent', 'Back pain while you feel hot, cold, shivery or generally unwell', 'Боль в спине и при этом жар, озноб или общее недомогание', 'Fever or feeling unwell', 'Температура или недомогание'),
+  f('sudden', 'urgent', 'Severe pain that started suddenly or is quickly getting worse', 'Сильная боль началась внезапно или быстро нарастает', 'Sudden severe pain', 'Внезапная сильная боль'),
+  f('weeks', 'routine', 'No improvement after a few weeks of looking after it at home', 'За несколько недель самостоятельного ухода не стало лучше', 'No better after a few weeks', 'Нет улучшения за несколько недель'),
+  f('worse', 'routine', 'The pain is getting worse, or it stops your normal activities', 'Боль усиливается или мешает обычным делам', 'Getting worse or limiting you', 'Хуже или мешает жить'),
+  f('night', 'routine', 'The pain does not ease with rest or is worse at night, or it sits high up between your shoulder blades', 'Боль не проходит в покое или усиливается ночью, либо болит высоко, между лопатками', 'Pain that rest does not ease', 'Боль не проходит в покое'),
+  f('weight', 'routine', 'You are losing weight without trying, there is a lump or change of shape in your back, or you have had cancer before', 'Вы худеете без причины, на спине появилось уплотнение или изменилась форма, либо раньше у вас был рак', 'Weight loss, a lump, or past cancer', 'Похудение, уплотнение или рак раньше'),
+  f('unsure', 'routine', 'You are worried, struggling to cope, or not sure an exercise is right for you', 'Вы беспокоитесь, вам тяжело справляться или вы не уверены, подходит ли вам упражнение', 'Worried or unsure', 'Беспокойство или сомнения'),
 ];
 export const watch: T[] = [
   { en: 'One-sided leg pain that comes and goes with posture and activity, with normal strength and feeling', ru: 'Боль в одной ноге появляется и проходит в зависимости от позы и нагрузки, сила и чувствительность обычные' },

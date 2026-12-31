@@ -286,18 +286,19 @@ export default function Spine3D({ level = null, onLevel, lang }: Spine3DProps) {
       // HTML labels follow their discs.
       right.setFromMatrixColumn(camera.matrixWorld, 0);
       const screen = (v: Vector3): P => { v.project(camera); return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]; };
+      const lane = Math.max(2, Math.round(w / 2 - 230));                                  // labels stay near the model on wide screens
       const ys = discs.map((_, i) => screen(p3.copy(centre(i)))[1]);
       for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + 44);
       discs.forEach((_, i) => {
         const reach = 17 + 9 * Math.abs(Math.cos(now.turn)), [x, y] = screen(p3.copy(centre(i)).addScaledVector(right, -reach)), ty = ys[i], seen = ty > 6 && ty < h - 6;
         const tag = tags.current[i], l = leads.current[i];
-        if (tag) { tag.style.transform = `translate(2px, ${ty - 22}px)`; tag.style.visibility = seen ? '' : 'hidden'; }
-        if (l) { l.setAttribute('x1', '58'); l.setAttribute('y1', `${ty}`); l.setAttribute('x2', `${Math.max(58, x)}`); l.setAttribute('y2', `${y}`); l.style.visibility = seen ? '' : 'hidden'; }
+        if (tag) { tag.style.transform = `translate(${lane}px, ${ty - 22}px)`; tag.style.visibility = seen ? '' : 'hidden'; }
+        if (l) { l.setAttribute('x1', `${lane + 56}`); l.setAttribute('y1', `${ty}`); l.setAttribute('x2', `${Math.max(lane + 56, x)}`); l.setAttribute('y2', `${y}`); l.style.visibility = seen ? '' : 'hidden'; }
       });
-      const past = Math.max(49 * Math.abs(Math.cos(now.turn)), 68 * Math.sin(now.turn), 20) + 5;                    // clear of the processes on that side
+      const past = Math.max(48 * Math.abs(Math.cos(now.turn)) + 28 * Math.max(0, Math.sin(now.turn)), 68 * Math.sin(now.turn), 20) + 4;                    // clear of the processes on that side
       [...bones.map((b) => b.c), sacrum[1].c].forEach((c, i) => {
         const el = names.current[i], [x, y] = screen(p3.set(0, -c[1], -c[0]).addScaledVector(right, past));
-        if (el) { el.style.transform = `translate(${Math.min(w - 22, x)}px, ${y - 7}px)`; el.style.visibility = y > 8 && y < h - 8 ? '' : 'hidden'; }
+        if (el) { el.style.transform = `translate(${x}px, ${y - 7}px)`; el.style.visibility = x < w - 18 && y > 8 && y < h - 8 ? '' : 'hidden'; }
       });
     };
     const ask = () => { if (!frame) frame = requestAnimationFrame(draw); };

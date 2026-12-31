@@ -130,14 +130,14 @@ export interface SpineSideProps {
 
 export function SpineSide({ level = null, structure = null, onLevel, onStructure, marked = [], lang }: SpineSideProps) {
   const [ref, wide] = useWide(600);
-  const k = wide ? 1.95 : 1.65, ox = wide ? 262 : 92, oy = wide ? 216 : 194, W = wide ? 640 : 320, HGT = wide ? 470 : 408;
+  const k = wide ? 1.95 : 1.65, ox = wide ? 262 : 92, oy = wide ? 216 : 194, W = wide ? 640 : 320, HGT = wide ? 478 : 410;
   const px = (p: P): P => [ox + p[0] * k, oy + p[1] * k];
   const hot = (...ids: StructureId[]) => (structure && ids.includes(structure) ? ' sp-hot' : '');
   const pick = levels.findIndex((l) => l.id === level);
   const spots = ([
-    ['ligament', [8, 20], [150, 40], at(bones[0].top.c, -20, -17.6, 4)],
-    ['vertebra', [8, 66], [150, 96], at(bones[0].c, -20, -10, 5)],
-    ['disc', [8, 385], [150, 430], at(discs[4].c, discs[4].tilt, -13, 0)],
+    ['ligament', [8, 12], [150, 24], at(bones[0].top.c, -20, -17.6, 4)],
+    ['vertebra', [8, 56], [150, 70], at(bones[0].c, -20, -10, 5)],
+    ['disc', [8, 396], [150, 462], at(discs[4].c, discs[4].tilt, -13, 0)],
     ['canal', [222, 38], [440, 60], at(bones[0].top.c, -20, H + 14.6, -2)],
     ['cauda', [222, 105], [440, 126], at(discs[1].c, discs[1].tilt, H + 10.5, -5)],
     ['spinous', [222, 158], [440, 186], at(bones[1].c, bones[1].tilt, 60, 9)],
@@ -148,7 +148,7 @@ export function SpineSide({ level = null, structure = null, onLevel, onStructure
 
   return (
     <figure className="sp-fig" ref={ref}>
-      <svg className={`sp-svg${wide ? ' is-wide' : ''}`} viewBox={`0 0 ${W} ${HGT}`} role="group" aria-label={TXT.aria[lang]}>
+      <svg className={`sp-svg${wide ? ' is-wide' : ''}`} viewBox={`0 -8 ${W} ${HGT + 8}`} role="group" aria-label={TXT.aria[lang]}>
         <defs>
           <linearGradient id="sp-fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#000" /><stop offset=".085" stopColor="#fff" /><stop offset=".93" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient>
           <mask id="sp-side-mask" maskUnits="userSpaceOnUse" x="-60" y="-106" width="180" height="246"><rect x="-60" y="-106" width="180" height="246" fill="url(#sp-fade)" /></mask>
@@ -198,9 +198,8 @@ export function SpineSide({ level = null, structure = null, onLevel, onStructure
             const lit = pick < 0 || i === pick || i === pick + 1;
             return (
               <g key={i} opacity={lit ? 1 : 0.4} className="sp-pick" onClick={() => onStructure('root')}>
-                <path className="sp-rootline" d={d} /><path className="sp-root" d={d} />
+                <path className={`sp-rootline${hot('root')}`} d={d} /><path className="sp-root" d={d} />
                 <circle className="sp-node" cx={ganglia[i][0]} cy={ganglia[i][1]} r={2.5} />
-                {structure === 'root' && <path className="sp-strand sp-hot" d={d} />}
               </g>
             );
           })}

@@ -1,0 +1,67 @@
+import { Printer } from 'lucide-react';
+import { lazy, Suspense, useState } from 'react';
+import { SHAPES, SpineAxial, type DiscShape } from '../components/SpineAxial';
+import { SpineSide } from '../components/SpineSide';
+import { Tabs } from '../components/Tabs';
+import { Btn, Empty, Fold, Head, LinkBtn, Notice, Section, Seg } from '../components/ui';
+import { levels, structures, type LevelId, type StructureId } from '../content/spine';
+import type { T } from '../content/types';
+import { useI18n } from '../lib/i18n';
+import type { HealthRecord } from '../lib/model';
+import { Markdown } from '../lib/markdown';
+import { go, href, useRoute } from '../lib/router';
+import { useStore } from '../lib/store';
+import { diffDays, formatDate } from '../lib/time';
+const Spine3D = lazy(() => import('../components/Spine3D'));
+
+const statusName: Record<string, T> = { similar: { en: 'Similar in both reports', ru: 'Похоже в обоих заключениях' }, undetermined: { en: 'Change cannot be determined', ru: 'Изменения определить нельзя' }, persistent: { en: 'Reported both times', ru: 'Описано оба раза' } };
+const nice = (l: string) => l.replace('-', '–');
+function NoRecord() { const { tr } = useI18n(); return <Empty title={tr('Your record is not on this device', 'Ваших данных на этом устройстве нет')} text={tr('The app ships without anyone’s medical data. Import your private record file and it stays only here.', 'Приложение поставляется без чьих-либо медицинских данных. Импортируйте свой файл, и он останется только здесь.')}><LinkBtn to="settings/data" kind="primary">{tr('Import my record', 'Импортировать мои данные')}</LinkBtn></Empty>; }
+
+function Explorer({ rec }: { rec: HealthRecord | null }) {
+  const { lang, t, tr } = useI18n(); const route = useRoute(); const q = route.query.get('level') as LevelId | null; const level = levels.find((l) => l.id === q) ?? null;
+  const [st, setSt] = useState<StructureId | null>(null); const [view, setView] = useState<'side' | 'above' | '3d'>('side'); const [shape, setShape] = useState<DiscShape>('normal');
+  // The chosen level lives in the address, never in memory, so opening this page from the menu always shows all five levels.
+  const pick = (id: LevelId) => { setSt(null); go(level?.id === id ? 'back' : `back?level=${id}`); }; const s = structures.find((x) => x.id === st); const mine = level && rec?.levels.find((x) => x.level === level.id);
+  const marked = (rec?.levels.filter((x) => Object.values(x.findings).some((f) => f.mm !== undefined)).map((x) => x.level) ?? []) as LevelId[];
+  return <div><div className="split"><div className="stack">
+      <Seg label={tr('View', 'Вид')} value={view} onChange={setView} options={[['side', tr('From the side', 'Сбоку')], ['above', tr('From above', 'Сверху')], ['3d', tr('Turn it in 3D', '3D')]]} />
+      <div className="panel" style={{ padding: 12 }}>{view === 'side' ? <SpineSide level={level?.id ?? null} structure={st} onLevel={pick} onStructure={setSt} marked={marked} lang={lang} /> : view === 'above' ? <SpineAxial structure={st} onStructure={setSt} lang={lang} shape={shape} onShape={setShape} /> : <Suspense fallback={<p className="muted" role="status" style={{ minHeight: 360 }}>{tr('Loading the model…', 'Загружаем модель…')}</p>}><Spine3D level={level?.id ?? null} onLevel={pick} lang={lang} /></Suspense>}</div>
+      <p className="small muted">{tr('A teaching drawing of a typical spine. It is not your MRI and not a model of your back.', 'Учебный рисунок обычного позвоночника. Это не ваш снимок и не модель вашей спины.')}{marked.length > 0 && view === 'side' && ` ${tr('Rings mark levels with a measured finding in your reports.', 'Кольцами отмечены уровни, где в ваших заключениях есть измерение.')}`}</p>
+      {view === 'above' && <p>{t(SHAPES.find((x) => x.id === shape)!.text)}</p>}</div>
+    <div className="stack" aria-live="polite">{s ? <><h2>{t(s.name)}</h2><p>{t(s.what)}</p><p>{t(s.does)}</p><p><strong>{tr('In reports:', 'В заключениях:')}</strong> {t(s.inReports)}</p><Btn kind="quiet" onClick={() => setSt(null)}>{tr('Back to the levels', 'Вернуться к уровням')}</Btn></>
+      : level ? <><h2>{t(level.name)}</h2><p>{t(level.role)}</p>
+        {mine && rec ? <div className="private stack"><h3>{tr('What your reports say', 'Что написано в ваших заключениях')}</h3>{rec.scans.map((x) => <p key={x.id}><strong>{formatDate(x.date, lang)}:</strong> {mine.findings[x.id] ? t(mine.findings[x.id].text) : tr('not described', 'не описано')}</p>)}<p><strong>{t(statusName[mine.status])}.</strong> {t(mine.change)}</p><h3>{tr('What it could mean', 'Что это может значить')}</h3><p>{t(mine.meaning)}</p></div> : null}
+        <Fold title={tr('Nerves at this level', 'Корешки на этом уровне')}><p>{tr(`Passing by: ${level.traversingRoot}. Leaving here: ${level.exitingRoot}.`, `Проходит мимо: ${level.traversingRoot}. Выходит здесь: ${level.exitingRoot}.`)}</p><p>{t(level.rootPattern)}</p></Fold><Fold title={tr('What this cannot tell you', 'Чего по этому нельзя узнать')} open><p>{t(level.cannotTell)}</p></Fold>
+        <p><a href={href('back')}>{tr('Show all five levels', 'Показать все пять уровней')}</a></p></>
+        : <><h2>{tr('Choose a level or a part', 'Выберите уровень или часть')}</h2><p>{tr('Five discs sit between the five lumbar vertebrae and the sacrum. Tap one to see what it does and what your reports say about it.', 'Пять дисков лежат между пятью поясничными позвонками и крестцом. Нажмите на любой, чтобы узнать, что он делает и что о нём сказано в ваших заключениях.')}</p><div className="chips">{levels.map((l) => <button type="button" key={l.id} className="chip" onClick={() => pick(l.id)}>{nice(l.id)}</button>)}</div><p className="muted">{tr('An MRI describes anatomy. The size of a finding does not show how much pain it causes, or whether it causes any.', 'МРТ описывает анатомию. Размер находки не показывает, насколько она болит и болит ли вообще.')}</p></>}</div></div>
+    {rec ? <LevelTable rec={rec} current={level?.id ?? null} /> : <Section title={tr('Your findings', 'Ваши данные')}><NoRecord /></Section>}</div>;
+}
+/** Always lists every level. Selecting one highlights it and never hides the others. */
+export function LevelTable({ rec, current }: { rec: HealthRecord; current?: string | null }) {
+  const { lang, t, tr } = useI18n(); const max = 10;
+  return <Section title={tr('All levels, side by side', 'Все уровни рядом')} lead={tr('Only what the reports state. Small differences can come from the angle of a slice or from who measured.', 'Только то, что указано в заключениях. Небольшая разница может зависеть от угла среза и от того, кто измерял.')}>
+    <div className="scroll private" tabIndex={0} role="region" aria-label={tr('Levels compared', 'Сравнение уровней')}><table className="tbl levels" data-testid="levels" style={{ minWidth: 640 }}><thead><tr><th scope="col">{tr('Level', 'Уровень')}</th>{rec.scans.map((s) => <th scope="col" key={s.id}>{formatDate(s.date, lang)}</th>)}<th scope="col">{tr('Comparison', 'Сравнение')}</th></tr></thead>
+      <tbody>{rec.levels.map((l) => <tr key={l.level} data-level={l.level} style={current === l.level ? { background: 'var(--accent-soft)' } : undefined}><th scope="row"><a href={href(`back?level=${l.level}`)}>{nice(l.level)}</a></th>{rec.scans.map((s) => { const f = l.findings[s.id]; return <td key={s.id}>{f ? <>{f.mm !== undefined && <><strong className="display" style={{ fontSize: '1.375rem' }}>{f.mm.toFixed(1)} {tr('mm', 'мм')}</strong><span className="meter" style={{ display: 'block', width: 90, margin: '4px 0 6px' }} aria-hidden><i style={{ width: `${(f.mm / max) * 100}%`, background: 'var(--disc-strong)' }} /></span></>}<span className="small">{t(f.text)}</span>{f.side && <span className="small muted" style={{ display: 'block' }}>{t(f.side)}</span>}</> : <span className="muted">{tr('not described', 'не описано')}</span>}</td>; })}<td><span className="strong small">{t(statusName[l.status])}</span><span className="small" style={{ display: 'block' }}>{t(l.change)}</span></td></tr>)}</tbody></table></div>
+    <p className="small muted" style={{ marginTop: 8 }}>{tr('Bars show millimetres on a 0 to 10 scale.', 'Полоски показывают миллиметры на шкале от 0 до 10.')}</p></Section>;
+}
+function Reports({ rec }: { rec: HealthRecord }) {
+  const { lang, t, tr } = useI18n(); const labels = [...new Map(rec.scans.flatMap((s) => s.items.map((i) => [i.label.en, i.label] as const))).values()];
+  return <div className="private"><div className="two">{rec.scans.map((s) => <section key={s.id} className="stack"><h2>{formatDate(s.date, lang)}</h2><p>{t(s.title)}. {t(s.coverage)}</p><p><strong>{tr('Conclusion:', 'Заключение:')}</strong> {t(s.conclusion)}</p>{s.recommendation && <p><strong>{tr('Recommended:', 'Рекомендовано:')}</strong> {t(s.recommendation)}</p>}<p className="small muted">{t(s.provenance)}</p>{s.originalText && <Fold title={tr('Original text', 'Исходный текст')}><p lang="ru" style={{ whiteSpace: 'pre-wrap' }}>{s.originalText}</p></Fold>}</section>)}</div>
+    {rec.conflicts.length > 0 && <Section title={tr('Questions the reports leave open', 'Что в заключениях осталось неясным')}><div className="stack">{rec.conflicts.map((c, i) => <Notice key={i} kind="warn"><p className="strong">{t(c.title)}</p><p>{t(c.text)}</p></Notice>)}</div></Section>}
+    <Section title={tr('Line by line', 'Построчно')} lead={tr('“Not stated” does not mean normal.', '«Не указано» не означает «норма».')}><div className="scroll" tabIndex={0} role="region" aria-label={tr('Reports compared', 'Сравнение заключений')}><table className="tbl" style={{ minWidth: 640 }}><thead><tr><th scope="col">{tr('Item', 'Пункт')}</th>{rec.scans.map((s) => <th key={s.id} scope="col">{formatDate(s.date, lang)}</th>)}</tr></thead><tbody>{labels.map((l) => <tr key={l.en}><th scope="row">{t(l)}</th>{rec.scans.map((s) => { const v = s.items.find((i) => i.label.en === l.en); return <td key={s.id}>{v ? t(v.value) : <span className="muted">{tr('not stated', 'не указано')}</span>}</td>; })}</tr>)}</tbody></table></div></Section>
+    <Section title={tr('Limits of this record', 'Ограничения этих данных')}><ul>{rec.limits.map((l, i) => <li key={i}>{t(l)}</li>)}</ul></Section></div>;
+}
+function HistoryTab({ rec }: { rec: HealthRecord }) {
+  const { lang, t, tr } = useI18n(); const ev = [...rec.history.map((h) => ({ d: h.date, x: t(h.text), k: tr('You reported', 'С ваших слов') })), ...rec.scans.map((s) => ({ d: s.date, x: `${t(s.title)}. ${t(s.conclusion)}`, k: tr('Medical document', 'Медицинский документ') }))].sort((a, b) => a.d.localeCompare(b.d)); const today = new Date().toISOString().slice(0, 10);
+  return <div className="private"><p>{tr('Each entry keeps the date it was true. Nothing here is updated by guesswork.', 'Каждая запись хранит дату, на которую она верна. Ничего не обновляется по догадке.')}</p><ol className="list" style={{ marginTop: 12 }}>{ev.map((e, i) => <li key={i} style={{ padding: '14px 0' }}><p className="small muted">{formatDate(e.d, lang)}, {tr(`${Math.max(0, diffDays(e.d, today))} days ago`, `${Math.max(0, diffDays(e.d, today))} дн. назад`)}. {e.k}</p><p>{e.x}</p></li>)}</ol>
+    <Section title={tr('Symptoms and nerve roots', 'Симптомы и корешки')} lead={tr('How well each reported finding fits what you described. Only an examination can settle it.', 'Насколько каждая находка подходит к вашему описанию. Окончательно решает только осмотр.')}>{rec.roots.map((r, i) => <Fold key={i} title={t(r.finding)}><p>{tr('Root:', 'Корешок:')} {r.root}</p><p>{t(r.match)}</p><p><strong>{tr('Confidence:', 'Уверенность:')}</strong> {t(r.confidence)}</p></Fold>)}</Section>
+    <Section title={tr('Ask your doctor', 'Спросите врача')}><ol>{rec.questions.map((x, i) => <li key={i}>{t(x)}</li>)}</ol><p style={{ marginTop: 12 }}><a href={href('doctor')}>{tr('Take them to a visit', 'Взять на приём')}</a></p></Section></div>;
+}
+export function Back({ id }: { id: string }) {
+  const { lang, tr } = useI18n(); const rec = useStore((s) => s.record); const a = rec?.archive;
+  return <div><Head title={tr('My back and MRI', 'Моя спина и МРТ')} lead={id ? undefined : tr('What the reports describe, in plain words, and what they cannot show.', 'Что описано в заключениях, простыми словами, и чего по ним не видно.')} />
+    <Tabs base="back" current={id} label={tr('Record sections', 'Разделы')} items={[['', tr('Spine and levels', 'Позвоночник и уровни')], ['reports', tr('Reports', 'Заключения')], ['history', tr('Timeline', 'История')], ...(a ? [['review', tr('Full review', 'Полный обзор')] as [string, string]] : [])]} />
+    {rec && <div className="no-print" style={{ marginBottom: 16 }}><Btn kind="quiet" onClick={() => window.print()}><Printer size={18} />{tr('Print this page', 'Печать')}</Btn></div>}
+    {id === 'reports' ? (rec ? <Reports rec={rec} /> : <NoRecord />) : id === 'history' ? (rec ? <HistoryTab rec={rec} /> : <NoRecord />) : id === 'review' ? (a ? <div className="private"><Notice kind="warn"><p><strong>{tr(`Written on ${formatDate(a.preparedOn, lang)} and kept unchanged.`, `Составлен ${formatDate(a.preparedOn, lang)} и сохранён без изменений.`)}</strong> {tr('Words like “this week” or “one week ago” refer to that date. Newer evidence is on the Evidence page.', 'Слова «на этой неделе» и «неделю назад» относятся к той дате. Более новые данные находятся в разделе «Доказательства».')}</p></Notice><Markdown text={a.markdown} /></div> : <NoRecord />) : <Explorer rec={rec} />}</div>;
+}

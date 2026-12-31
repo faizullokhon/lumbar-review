@@ -167,8 +167,8 @@ export const ergonomics: GuideTopic[] = [
       },
     ],
     basis: {
-      en: 'Comfort-based. There are small lab studies of footrests during standing, and we have not read them in full.',
-      ru: 'Это вопрос удобства. Есть небольшие лабораторные исследования подставок для работы стоя, полностью мы их не читали.',
+      en: 'Comfort-based. There are lab studies of footrests during standing that we have not read.',
+      ru: 'Это вопрос удобства. Есть лабораторные исследования подставок для работы стоя, но мы их не читали.',
     },
     grade: 'insufficient',
     refs: ['aaos-desk'],
@@ -195,8 +195,8 @@ export const ergonomics: GuideTopic[] = [
       },
     ],
     basis: {
-      en: 'UK workplace guidance and comfort. One study of adjusting workstations found no effect on arm and neck pain, and we found no trial for the lower back.',
-      ru: 'Британские рекомендации по рабочему месту и удобство. В одном исследовании настройка рабочего места не повлияла на боль в руках и шее, а для поясницы исследований мы не нашли.',
+      en: 'UK workplace guidance and comfort. One study of adjusting workstations found no effect on arm pain or discomfort, and we found no trial for the lower back.',
+      ru: 'Британские рекомендации по рабочему месту и удобство. В одном исследовании настройка рабочего места не повлияла на боль и дискомфорт в руках, а для поясницы исследований мы не нашли.',
     },
     grade: 'insufficient',
     refs: ['hse-dse', 'hoe-2018'],
