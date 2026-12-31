@@ -112,8 +112,8 @@ export const activities: Activity[] = [
       { en: 'Pushing through leg pain that keeps growing.', ru: 'Идти дальше, когда боль в ноге всё нарастает.' },
     ],
     stop: {
-      en: 'Turn back if pain spreads down your leg or keeps climbing as you walk. A foot that slaps the ground or catches your toes needs an urgent check.',
-      ru: 'Поверните назад, если боль спускается по ноге или усиливается с каждым шагом. Если стопа шлёпает или носок цепляется за землю, срочно покажитесь врачу.',
+      en: 'Turn back if pain spreads down your leg or keeps climbing as you walk. If your foot slaps the ground or catches your toes, contact a doctor today.',
+      ru: 'Поверните назад, если боль спускается по ноге или усиливается с каждым шагом. Если стопа шлёпает или носок цепляется за землю, свяжитесь с врачом сегодня.',
     },
     clinician: {
       en: 'Tell them how many minutes you can walk and what stops you: your back, your leg or tiredness.',
@@ -153,8 +153,8 @@ export const activities: Activity[] = [
       { en: 'Judging a run only by how it felt during the run.', ru: 'Судить о пробежке только по ощущениям во время бега.' },
     ],
     stop: {
-      en: 'Walk home if pain moves further down your leg or your foot feels numb or clumsy. If the leg is worse the next morning, go back one step.',
-      ru: 'Перейдите на шаг и вернитесь домой, если боль спускается по ноге ниже, стопа немеет или плохо слушается. Если на следующее утро ноге хуже, вернитесь на ступень назад.',
+      en: 'Walk home if pain moves further down your leg. If only the pain is worse the next morning, go back one step. If your foot feels numb, weak or clumsy, stop running and contact a doctor today.',
+      ru: 'Перейдите на шаг и вернитесь домой, если боль спускается по ноге ниже. Если на следующее утро усилилась только боль, вернитесь на ступень назад. Если стопа онемела, ослабла или плохо слушается, прекратите бегать и свяжитесь с врачом сегодня.',
     },
     clinician: {
       en: 'Ask for a check of calf and foot strength before you add speed or hills.',
@@ -194,8 +194,8 @@ export const activities: Activity[] = [
       { en: 'Using a heavy gear with slow, hard pushes.', ru: 'Крутить тяжёлую передачу медленно и с усилием.' },
     ],
     stop: {
-      en: 'Get off and walk if leg pain or tingling builds. Numbness from the saddle that goes away in a few minutes is common, and a saddle change can help. Numbness that stays needs an urgent check.',
-      ru: 'Слезьте и пройдитесь, если нарастает боль или покалывание в ноге. Онемение от седла, которое проходит за несколько минут, встречается часто, и тут помогает другое седло. Если онемение не проходит, срочно обратитесь к врачу.',
+      en: 'Get off and walk if leg pain or tingling builds. Numbness from the saddle that goes away in a few minutes is common, and a saddle change can help. Numbness between the legs that stays after you get off needs emergency care.',
+      ru: 'Слезьте и пройдитесь, если нарастает боль или покалывание в ноге. Онемение от седла, которое проходит за несколько минут, встречается часто, и тут помогает другое седло. Если онемение в промежности не проходит после того, как вы слезли, нужна экстренная помощь.',
     },
     clinician: {
       en: 'Ask whether bending forward for 20 minutes is a good test for you now or better left for later.',
@@ -235,8 +235,8 @@ export const activities: Activity[] = [
       { en: 'Swimming breaststroke with the head held up the whole time.', ru: 'Плыть брассом, всё время держа голову над водой.' },
     ],
     stop: {
-      en: 'Switch strokes or stop if pain runs down your leg. Get out of the water at once if a leg feels weak.',
-      ru: 'Смените стиль или закончите, если боль отдаёт в ногу. Если в ноге появилась слабость, сразу выходите из воды.',
+      en: 'Switch strokes or stop if pain runs down your leg. Get out of the water at once if a leg feels weak or numb, and contact a doctor today.',
+      ru: 'Смените стиль или закончите, если боль отдаёт в ногу. Если в ноге появилась слабость или онемение, сразу выходите из воды и свяжитесь с врачом сегодня.',
     },
     clinician: {
       en: 'Ask which direction bothers your leg more, arching or bending. It tells you which stroke to try first.',
@@ -277,8 +277,8 @@ export const activities: Activity[] = [
       { en: 'Heavy training right before sleep after a night shift.', ru: 'Тяжёлая тренировка прямо перед сном после ночной смены.' },
     ],
     stop: {
-      en: 'End the exercise if pain shoots down your leg. Muscle ache is expected. New numbness or weakness is a reason to stop training and get checked.',
-      ru: 'Прекратите упражнение, если боль простреливает в ногу. Мышечная боль после нагрузки нормальна. Новое онемение или слабость означают, что тренировку нужно закончить и показаться врачу.',
+      en: 'End the exercise if pain shoots down your leg. Muscle ache is expected. With new numbness or weakness, stop training and contact a doctor today.',
+      ru: 'Прекратите упражнение, если боль простреливает в ногу. Мышечная боль после нагрузки нормальна. При новом онемении или слабости закончите тренировку и свяжитесь с врачом сегодня.',
     },
     clinician: {
       en: 'Bring your current programme and ask which two or three exercises to change first.',
@@ -310,8 +310,8 @@ export const activities: Activity[] = [
       { en: 'Breathe and brace gently on light sets, and save hard bracing for heavier ones.', ru: 'В лёгких подходах дышите и слегка напрягайте корпус, а сильное напряжение оставьте для больших весов.' },
     ],
     progress: {
-      en: 'Spend a few weeks at weights you could lift about four more times. Then add small steps. Bring back fast and maximal lifts last.',
-      ru: 'Несколько недель работайте с весом, который могли бы поднять ещё раза четыре. Потом прибавляйте маленькими шагами. Быстрые и предельные подъёмы возвращайте последними.',
+      en: 'Ask a clinician who has examined you before you return to the bar. Then spend a few weeks at weights you could lift about four more times. Then add small steps. Bring back fast and maximal lifts last.',
+      ru: 'Прежде чем вернуться к штанге, спросите специалиста, который вас осматривал. Затем несколько недель работайте с весом, который могли бы поднять ещё раза четыре. Потом прибавляйте маленькими шагами. Быстрые и предельные подъёмы возвращайте последними.',
     },
     mistakes: [
       { en: 'Going back to old numbers because the pain has gone.', ru: 'Возвращаться к прежним весам только потому, что боль прошла.' },
@@ -351,8 +351,8 @@ export const activities: Activity[] = [
       { en: 'Raise your heels on a thin plate if your ankles are stiff.', ru: 'Если голеностопы скованы, подложите под пятки тонкий блин.' },
     ],
     progress: {
-      en: 'Move from sit-to-stand, to box squats, to free squats, and then add weight. Lower the box a few centimetres at a time.',
-      ru: 'Идите по порядку: вставание со стула, приседания на тумбу, обычные приседания, затем вес. Опускайте тумбу по несколько сантиметров.',
+      en: 'Move from sit-to-stand, to box squats, to free squats. Add weight once a clinician who has examined you agrees. Lower the box a few centimetres at a time.',
+      ru: 'Идите по порядку: вставание со стула, приседания на тумбу, обычные приседания. Вес добавляйте, когда согласится специалист, который вас осматривал. Опускайте тумбу по несколько сантиметров.',
     },
     mistakes: [
       { en: 'Forcing full depth on the first day.', ru: 'Стремиться к полной глубине в первый же день.' },
@@ -392,8 +392,8 @@ export const activities: Activity[] = [
       { en: 'Try a sumo stance or trap bar if it feels better.', ru: 'Попробуйте широкую постановку ног или трэп-гриф, если так удобнее.' },
     ],
     progress: {
-      en: 'Two light sets of six to eight, twice a week, is a sensible start. Lower the starting height before you add much weight.',
-      ru: 'Разумное начало: два лёгких подхода по шесть-восемь повторений два раза в неделю. Сначала опускайте высоту старта и только потом заметно прибавляйте вес.',
+      en: 'Start once a clinician who has examined you agrees. Two light sets of six to eight, twice a week, is then a sensible beginning. Lower the starting height before you add much weight.',
+      ru: 'Начинайте, когда согласится специалист, который вас осматривал. Тогда разумное начало: два лёгких подхода по шесть-восемь повторений два раза в неделю. Сначала опускайте высоту старта и только потом заметно прибавляйте вес.',
     },
     mistakes: [
       { en: 'Pulling suddenly from a slack bar.', ru: 'Резко срывать штангу, не выбрав свободный ход.' },
@@ -728,8 +728,8 @@ export const activities: Activity[] = [
       { en: 'Planning a full day right after landing.', ru: 'Планировать насыщенный день сразу после посадки.' },
     ],
     stop: {
-      en: 'Swelling, warmth or pain in one calf can be a blood clot: see a doctor soon. Sudden breathlessness or chest pain is an emergency.',
-      ru: 'Отёк, тепло или боль в одной икре могут означать тромб. Как можно скорее покажитесь врачу. При внезапной одышке или боли в груди вызывайте скорую помощь.',
+      en: 'Swelling, warmth or pain in one calf can be a blood clot: contact a doctor today. Sudden breathlessness or chest pain is an emergency.',
+      ru: 'Отёк, тепло или боль в одной икре могут означать тромб. Свяжитесь с врачом сегодня. При внезапной одышке или боли в груди вызывайте скорую помощь.',
     },
     clinician: {
       en: 'Before a long flight, ask about clot risk if you have had a clot, recent surgery or a clotting disorder in the family.',
@@ -810,8 +810,8 @@ export const activities: Activity[] = [
       { en: 'Spending the whole day in bed to rest your back.', ru: 'Целый день лежать в постели, чтобы дать спине отдохнуть.' },
     ],
     stop: {
-      en: 'See a clinician soon if pain wakes you every time you sleep and no position helps, or if you also have fever or unexplained weight loss.',
-      ru: 'В ближайшее время обратитесь к врачу, если боль каждый раз будит вас и не помогает ни одна поза, а также если есть температура или вы худеете без причины.',
+      en: 'Book an appointment if pain wakes you every time you sleep and no position helps, or if you are losing weight without trying. With fever or shivering, contact a doctor today.',
+      ru: 'Запишитесь к врачу, если боль каждый раз будит вас и не помогает ни одна поза или если вы худеете без причины. При температуре или ознобе свяжитесь с врачом сегодня.',
     },
     clinician: {
       en: 'Describe how many times you wake and what gets you back to sleep.',
@@ -892,8 +892,8 @@ export const activities: Activity[] = [
       { en: 'Working on a laptop on the floor for hours.', ru: 'Часами работать на полу за ноутбуком.' },
     ],
     stop: {
-      en: 'Change position if your leg tingles. Tingling from pressure fades within a few minutes. If it stays, tell a clinician.',
-      ru: 'Смените позу, если ногу покалывает. Если нога просто затекла, это проходит за несколько минут. Если не проходит, скажите врачу.',
+      en: 'Change position if your leg tingles. Tingling from pressure fades within a few minutes. If a numb patch stays, contact a doctor today.',
+      ru: 'Смените позу, если ногу покалывает. Если нога просто затекла, это проходит за несколько минут. Если онемевший участок остался, свяжитесь с врачом сегодня.',
     },
     clinician: {
       en: 'If floor sitting matters in your family life, make it a goal and practise getting down and up together.',
@@ -933,8 +933,8 @@ export const activities: Activity[] = [
       { en: 'Running down when you are tired after a shift.', ru: 'Сбегать по лестнице, когда вы устали после смены.' },
     ],
     stop: {
-      en: 'Hold on and stop if your knee buckles or your toes catch on the step. New weakness needs an urgent check.',
-      ru: 'Остановитесь и держитесь за перила, если колено подгибается или носок цепляется за ступеньку. При появлении слабости срочно обратитесь к врачу.',
+      en: 'Hold on and stop if your knee buckles or your toes catch on the step, and contact a doctor today: this can be new weakness.',
+      ru: 'Остановитесь и держитесь за перила, если колено подгибается или носок цепляется за ступеньку, и свяжитесь с врачом сегодня: это может быть новая слабость.',
     },
     clinician: {
       en: 'Ask them to compare single-leg calf raises on both sides. Stairs depend on that strength.',
@@ -979,8 +979,8 @@ export const activities: Activity[] = [
       { en: 'Pushing through sharp leg pain to keep every position full.', ru: 'Терпеть острую боль в ноге, чтобы выполнить каждое положение полностью.' },
     ],
     stop: {
-      en: 'Ease out of the position if pain runs down your leg, and continue in an easier one. New weakness, numbness between the legs or trouble passing urine needs emergency care.',
-      ru: 'Мягко выйдите из положения, если боль отдаёт в ногу, и продолжайте в более лёгком. При новой слабости, онемении в промежности или трудностях с мочеиспусканием нужна экстренная помощь.',
+      en: 'Ease out of the position if pain runs down your leg, and continue in an easier one. With new weakness in a leg, contact a doctor today. Numbness between the legs or trouble passing urine needs emergency care.',
+      ru: 'Мягко выйдите из положения, если боль отдаёт в ногу, и продолжайте в более лёгком. При новой слабости в ноге свяжитесь с врачом сегодня. При онемении в промежности или трудностях с мочеиспусканием нужна экстренная помощь.',
     },
     clinician: {
       en: 'Show your physiotherapist the movements and ask which ones to adapt for now. Whether an adapted position is valid is a religious question, so ask a scholar you trust.',

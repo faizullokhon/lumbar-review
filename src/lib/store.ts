@@ -1,15 +1,17 @@
 import { useSyncExternalStore } from 'react';
 import * as db from './db';
+import { recordProblems } from './record';
+import { cleanRow, cleanSettings } from './shape';
 import { defaultSettings, type Appointment, type CheckIn, type Doc, type HealthRecord, type Journal, type Med, type Questionnaire, type Session, type Settings, type Shift, type Sleep, type Tried, type VideoState, type Walk } from './model';
 
 export interface Tables {
   shifts: Shift[]; checkins: CheckIn[]; sessions: Session[]; walks: Walk[]; sleep: Sleep[]; journal: Journal[];
   appointments: Appointment[]; meds: Med[]; tried: Tried[]; docs: Doc[]; videos: VideoState[]; questionnaires: Questionnaire[];
 }
-export interface State extends Tables { ready: boolean; error: string | null; settings: Settings; record: HealthRecord | null; toast: { id: number; text: string; undo?: () => void } | null }
+export interface State extends Tables { ready: boolean; error: string | null; /** damaged rows that are stored but not shown */ hidden: number; settings: Settings; record: HealthRecord | null; toast: { id: number; text: string; undo?: () => void } | null }
 
 const empty: Tables = { shifts: [], checkins: [], sessions: [], walks: [], sleep: [], journal: [], appointments: [], meds: [], tried: [], docs: [], videos: [], questionnaires: [] };
-let state: State = { ...empty, ready: false, error: null, settings: defaultSettings, record: null, toast: null };
+let state: State = { ...empty, ready: false, error: null, hidden: 0, settings: defaultSettings, record: null, toast: null };
 const subs = new Set<() => void>();
 const set = (p: Partial<State>) => { state = { ...state, ...p }; subs.forEach((f) => f()); };
 export const getState = () => state;
@@ -22,18 +24,19 @@ channel?.addEventListener('message', () => { void load(); });
 const changed = () => channel?.postMessage('changed');
 
 /** Settings saved by an older version keep their values and gain new defaults. */
-export function mergeSettings(saved: unknown): Settings {
-  return { ...defaultSettings, ...(saved && typeof saved === 'object' ? (saved as Partial<Settings>) : {}) };
-}
+export const mergeSettings = cleanSettings;
 export async function load() {
   try {
-    const all = await db.readAll();
-    const tables = Object.fromEntries(db.STORES.map((s) => [s, all[s] ?? []])) as unknown as Tables;
-    set({ ...tables, settings: mergeSettings(all.settings), record: (all.record as HealthRecord) ?? null, ready: true, error: null });
+    const all = await db.readAll(); let hidden = 0;
+    const tables = Object.fromEntries(db.STORES.map((s) => { const raw = (all[s] ?? []) as unknown[], ok = raw.map((r) => cleanRow(s, r)).filter(Boolean); hidden += raw.length - ok.length; return [s, ok]; })) as unknown as Tables;
+    const record = all.record && recordProblems(all.record).length === 0 ? (all.record as HealthRecord) : null;
+    set({ ...tables, settings: cleanSettings(all.settings), record, ready: true, error: null, hidden: hidden + Number(!!all.record && !record) });
   } catch (e) {
     set({ ready: true, error: e instanceof Error ? e.message : String(e) });
   }
 }
+/** True when this browser holds entries or a medical record of a real person, not samples. */
+export const hasOwnData = (s: State) => !s.settings.demo && (db.STORES.some((k) => s[k].length > 0) || (!!s.record && !s.record.demo));
 async function guard(work: Promise<unknown>) {
   try { await work; changed(); } catch (e) {
     set({ error: e instanceof Error ? e.message : String(e) });

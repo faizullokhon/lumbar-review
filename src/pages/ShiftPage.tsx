@@ -10,7 +10,7 @@ import { dayShort, kindHint, kindName } from '../lib/labels';
 import { uid, type BreakKind, type Settings } from '../lib/model';
 import { canNotify, chime, shiftActions as act, useNow } from '../lib/reminders';
 import { href } from '../lib/router';
-import { buildPlan, livePlan, openShift, plannedShift, posture, relevantShift, trackingDay, workedMs } from '../lib/shift';
+import { buildPlan, livePlan, openShift, plannedShift, posture, relevantShift, trackingDay, workedMs, shiftDay } from '../lib/shift';
 import { put, saveSettings, toast, useStore } from '../lib/store';
 import { addDays, clock, duration, formatDate, HOUR, hm, MIN, parseHM } from '../lib/time';
 import type { T } from '../content/types';
@@ -95,7 +95,7 @@ function Guide() {
 function History() {
   const { lang, tr } = useI18n(); const shifts = useStore((x) => x.shifts); const tz = useStore((x) => x.settings.tz); const list = [...shifts].filter((x) => x.endedAt).sort((a, b) => b.startedAt - a.startedAt).slice(0, 60);
   if (!list.length) return <Empty title={tr('No finished shifts yet', 'Завершённых смен пока нет')} text={tr('Start and end a shift to see worked hours, breaks and sitting time here.', 'Начните и завершите смену, чтобы увидеть здесь часы, перерывы и время сидя.')} />;
-  return <ul className="list">{list.map((x) => { const p = posture(x, x.endedAt!); const early = x.plannedEnd - x.endedAt!; return <li key={x.id}><Fold title={<span>{formatDate(x.id, lang, 'weekday')} <span className="muted" style={{ fontWeight: 400 }}>{clock(x.startedAt, tz)} – {clock(x.endedAt!, tz)}</span></span>}>
+  return <ul className="list">{list.map((x) => { const p = posture(x, x.endedAt!); const early = x.plannedEnd - x.endedAt!; return <li key={x.id}><Fold title={<span>{formatDate(shiftDay(x), lang, 'weekday')} <span className="muted" style={{ fontWeight: 400 }}>{clock(x.startedAt, tz)} – {clock(x.endedAt!, tz)}</span></span>}>
     <p>{tr('Worked', 'Отработано')} {duration(workedMs(x, x.endedAt!), lang)}. {early > 10 * MIN ? tr(`Finished ${duration(early, lang)} early.`, `Закончили раньше на ${duration(early, lang)}.`) : early < -10 * MIN ? tr(`${duration(-early, lang)} of overtime.`, `Переработка ${duration(-early, lang)}.`) : ''}</p>
     <p className="muted">{tr('Breaks done', 'Перерывов')}: {x.breaks.filter((b) => b.status === 'done').length}. {tr('Sitting about', 'Сидя около')} {duration(p.sit, lang)}, {tr('standing', 'стоя')} {duration(p.stand, lang)}, {tr('moving', 'в движении')} {duration(p.move, lang)}.</p>
     <Text label={tr('Note', 'Заметка')} value={x.note} maxLength={300} onChange={(note) => put('shifts', { ...x, note })} /></Fold></li>; })}</ul>;

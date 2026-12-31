@@ -35,13 +35,20 @@ export async function putKv(key: 'settings' | 'record', value: unknown) {
 export async function replaceAll(data: Record<string, unknown[]>, kv: { settings?: unknown; record?: unknown }) {
   const d = await db();
   const tx = d.transaction([...STORES, 'kv'], 'readwrite');
-  for (const s of STORES) {
-    await tx.objectStore(s).clear();
-    for (const v of data[s] ?? []) await tx.objectStore(s).put(v);
+  // All or nothing: a bad row must not leave the old data deleted and the new data half written.
+  try {
+    for (const s of STORES) {
+      await tx.objectStore(s).clear();
+      for (const v of data[s] ?? []) await tx.objectStore(s).put(v);
+    }
+    await tx.objectStore('kv').clear();
+    if (kv.settings) await tx.objectStore('kv').put(kv.settings, 'settings');
+    if (kv.record) await tx.objectStore('kv').put(kv.record, 'record');
+  } catch (e) {
+    try { tx.abort(); } catch { /* already aborted by the browser */ }
+    await tx.done.catch(() => undefined);
+    throw e;
   }
-  await tx.objectStore('kv').clear();
-  if (kv.settings) await tx.objectStore('kv').put(kv.settings, 'settings');
-  if (kv.record) await tx.objectStore('kv').put(kv.record, 'record');
   await tx.done;
 }
 export async function wipe() { await replaceAll({}, {}); }

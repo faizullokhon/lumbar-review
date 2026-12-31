@@ -1,6 +1,7 @@
 import { mergeSettings, type State, type Tables } from './store';
 import { STORES } from './db';
 import { recordProblems } from './record';
+import { cleanRow } from './shape';
 import type { Doc, HealthRecord, Settings } from './model';
 
 export interface Backup { format: 'lumbar-backup'; version: 2; exportedAt: string; settings: Settings; record: HealthRecord | null; tables: Record<string, unknown[]> }
@@ -30,19 +31,14 @@ export async function unseal(x: Sealed, pass: string): Promise<unknown> {
   return JSON.parse(new TextDecoder().decode(raw));
 }
 
+/** The largest file the app will open. Export warns before it makes a bigger one. */
+export const MAX_FILE = 300 * 1024 * 1024;
 export type Parsed =
   | { kind: 'record'; record: HealthRecord }
   | { kind: 'backup'; settings: Settings; record: HealthRecord | null; tables: Tables; exportedAt: string; dropped: number }
   | { kind: 'sealed'; sealed: Sealed }
   | { kind: 'error'; problems: string[] };
 
-const has = (r: unknown, ...ks: string[]) => !!r && typeof r === 'object' && ks.every((k) => k in r);
-const required: Record<string, string[]> = {
-  shifts: ['id', 'startedAt', 'plannedStart', 'plannedEnd', 'pauses', 'breaks', 'positions'], checkins: ['id', 'day', 'back', 'leg'],
-  sessions: ['id', 'day', 'items'], walks: ['id', 'day', 'minutes'], sleep: ['id', 'day', 'minutes'], journal: ['id', 'day', 'text'],
-  appointments: ['id', 'when', 'title'], meds: ['id', 'day', 'name'], tried: ['id', 'name'], docs: ['id', 'name', 'base64'],
-  videos: ['id'], questionnaires: ['id', 'day', 'score'],
-};
 /** Reads any Lumbar file. Unknown or damaged rows are counted and left out, never guessed. */
 export function parseFile(text: string): Parsed {
   let x: unknown;
@@ -61,16 +57,14 @@ export function parseValue(x: unknown): Parsed {
     if (b.version !== 2 || !b.tables) return { kind: 'error', problems: ['This backup version is not supported.'] };
     if (b.record) { const pr = recordProblems(b.record); if (pr.length) return { kind: 'error', problems: pr }; }
     let dropped = 0;
+    const blobOf = (r: unknown) => { const { base64, ...d } = r as Doc & { base64: string }; return { ...d, blob: new Blob([unb64(base64) as BlobPart], { type: d.type }) }; };
     const tables = Object.fromEntries(STORES.map((k) => {
-      const rows = Array.isArray(b.tables[k]) ? b.tables[k] : [];
-      const ok = rows.filter((r) => has(r, ...required[k]));
-      dropped += rows.length - ok.length;
-      return [k, k === 'docs' ? ok.map((r) => {
-        const { base64, ...d } = r as Doc & { base64: string };
-        return { ...d, blob: new Blob([unb64(base64) as BlobPart], { type: d.type }) };
-      }) : ok];
+      const raw = Array.isArray(b.tables[k]) ? b.tables[k] : []; const seen = new Set<unknown>();
+      const ok = raw.map((r) => { try { return cleanRow(k, k === 'docs' ? blobOf(r) : r); } catch { return null; } }).filter((r): r is Record<string, unknown> => !!r && !seen.has(r.id) && !!seen.add(r.id));
+      dropped += raw.length - ok.length; return [k, ok];
     })) as unknown as Tables;
-    return { kind: 'backup', settings: mergeSettings(b.settings), record: b.record ?? null, tables, exportedAt: b.exportedAt, dropped };
+    if (dropped > 0 && !b.record && STORES.every((k) => !tables[k].length)) return { kind: 'error', problems: ['Every entry in this backup is damaged.'] };
+    return { kind: 'backup', settings: mergeSettings(b.settings), record: b.record ?? null, tables, exportedAt: typeof b.exportedAt === 'string' ? b.exportedAt : '', dropped };
   }
   return { kind: 'error', problems: ['This file was not made by Lumbar.'] };
 }

@@ -2,7 +2,7 @@
 
 A private back health companion for people who work nights. It plans movement breaks around a shift that crosses midnight, keeps a short symptom diary, explains lumbar MRI reports in plain words, and prepares a summary for a doctor. English and Russian.
 
-**Your records never leave your device.** There is no account, no server database and no analytics. This repository and every deployment contain only the app and invented sample data.
+**Your records never leave your device.** There is no account, no server database and no analytics. Version 2 ships only the app and invented sample data.
 
 Not a medical device. It does not diagnose or prescribe. The content has not been reviewed by a clinician.
 

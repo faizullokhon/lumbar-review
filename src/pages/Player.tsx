@@ -1,13 +1,15 @@
 import { ChevronLeft, ChevronRight, Maximize, Minimize, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Figure } from '../components/Figure';
+import { WarningBanner } from '../components/WarningBanner';
 import { Btn, Empty, IconBtn, LinkBtn, Meter, Notice, Scale } from '../components/ui';
 import type { Exercise } from '../content/types';
 import { useI18n } from '../lib/i18n';
 import { uid } from '../lib/model';
 import { chime } from '../lib/reminders';
 import { go, useRoute } from '../lib/router';
-import { trackingDay } from '../lib/shift';
+import { entryDay } from '../lib/day';
+import { activeWarning } from '../lib/safety';
 import { put, saveSettings, toast, useStore } from '../lib/store';
 import { byId, doseText, isLocked } from './Exercises';
 
@@ -28,8 +30,8 @@ export function buildSteps(list: Exercise[]): Step[] {
   return out;
 }
 export function Player() {
-  const { lang, t, tr } = useI18n(); const route = useRoute(); const settings = useStore((s) => s.settings); const one = route.query.get('one');
-  const list = useMemo(() => (one ? [one] : settings.plan).map((i) => byId.get(i)).filter((e): e is Exercise => !!e && (!isLocked(e, settings.approved) || !!one)), [one, settings.plan, settings.approved]);
+  const { lang, t, tr } = useI18n(); const route = useRoute(); const settings = useStore((s) => s.settings); const checkins = useStore((s) => s.checkins); const one = route.query.get('one');
+  const list = useMemo(() => (one ? [one] : settings.plan).map((i) => byId.get(i)).filter((e): e is Exercise => !!e && !isLocked(e, settings.approved)), [one, settings.plan, settings.approved]);
   const steps = useMemo(() => buildSteps(list), [list]);
   const [stage, setStage] = useState<'ready' | 'run' | 'done'>('ready'); const [i, setI] = useState(0); const [left, setLeft] = useState<number | null>(null); const [run, setRun] = useState(true); const [reps, setReps] = useState(0); const [ok, setOk] = useState(false);
   const [done, setDone] = useState<Record<string, number>>({}); const [full, setFull] = useState(false); const start = useRef(0); const box = useRef<HTMLDivElement>(null); const until = useRef(0);
@@ -53,20 +55,22 @@ export function Player() {
   useEffect(() => { if (stage === 'run') box.current?.focus(); }, [stage]);
   const jump = (d: 1 | -1) => { const cur = step!.ex; const n = d > 0 ? steps.findIndex((s) => s.ex === cur + 1) : steps.findIndex((s) => s.ex === (steps[i - 1]?.ex === cur ? cur : Math.max(0, cur - 1))); if (n < 0) goTo(steps.length, false); else goTo(n, false); };
 
-  if (!list.length) return <Empty title={tr('Nothing to run yet', 'Пока нечего выполнять')} text={tr('Add two or three exercises to your session first.', 'Сначала добавьте в тренировку два-три упражнения.')}><LinkBtn to="exercises/mine" kind="primary">{tr('Build my session', 'Собрать тренировку')}</LinkBtn></Empty>;
+  const wanted = one ? byId.get(one) : undefined;
+  if (wanted && isLocked(wanted, settings.approved)) return <div className="stack"><h1>{tr('Ask a clinician first', 'Сначала спросите специалиста')}</h1><p>{tr('This movement suits some backs and irritates others, so it opens after a clinician who examined you has agreed to it.', 'Одним это движение подходит, у других усиливает симптомы. Оно откроется, когда с ним согласится специалист, который вас осматривал.')}</p><div className="row"><LinkBtn to={`exercises/${wanted.id}`} kind="primary">{tr('Back to the exercise', 'К упражнению')}</LinkBtn></div></div>;
+  if (!list.length) return <div><h1>{tr('Session', 'Тренировка')}</h1><Empty title={tr('Nothing to run yet', 'Пока нечего выполнять')} text={tr('Add two or three exercises to your session first.', 'Сначала добавьте в тренировку два-три упражнения.')}><LinkBtn to="exercises/mine" kind="primary">{tr('Build my session', 'Собрать тренировку')}</LinkBtn></Empty></div>;
+  if (stage === 'ready' && activeWarning(checkins, settings)) return <div className="stack"><h1>{tr('Not today', 'Не сегодня')}</h1><WarningBanner exercise /></div>;
   if (stage === 'ready') return <div className="stack" style={{ maxWidth: 640, '--gap': '20px' } as React.CSSProperties}><h1>{tr('Before you start', 'Перед началом')}</h1>
-    <Notice kind="danger"><p className="strong">{tr('Do not exercise today if any of these is new:', 'Не занимайтесь сегодня, если появилось что-то из этого:')}</p><ul><li>{tr('numbness between your legs, or a change in bladder or bowel control', 'онемение в промежности, изменения мочеиспускания или стула')}</li><li>{tr('weakness in a leg or foot, or symptoms in both legs', 'слабость в ноге или стопе, симптомы в обеих ногах')}</li><li>{tr('fever with back pain, or a recent serious fall', 'температура вместе с болью в спине, недавнее серьёзное падение')}</li></ul><p><a href="#/warning">{tr('What to do instead', 'Что делать')}</a></p></Notice>
-    {list.some((x) => isLocked(x, settings.approved)) && <Notice kind="warn"><p>{tr('This exercise is one to try only after an examination.', 'Это упражнение стоит пробовать только после осмотра.')}</p></Notice>}
+    <Notice kind="danger"><p className="strong">{tr('Do not exercise today if any of these is new:', 'Не занимайтесь сегодня, если появилось что-то из этого:')}</p><ul><li>{tr('numbness between your legs, or a change in bladder or bowel control', 'онемение в промежности, изменения мочеиспускания или стула')}</li><li>{tr('weakness or a numb patch in a leg or foot, or symptoms in both legs', 'слабость или онемевший участок в ноге или стопе, симптомы в обеих ногах')}</li><li>{tr('fever with back pain, or a recent serious fall', 'температура вместе с болью в спине, недавнее серьёзное падение')}</li></ul><p><a href="#/warning">{tr('What to do instead', 'Что делать')}</a></p></Notice>
     <ul className="list">{list.map((x) => <li key={x.id}><div className="item"><span className="grow strong">{t(x.name)}</span><span className="muted small">{doseText(x.dose, tr)}</span></div></li>)}</ul>
     <label className="row"><input type="checkbox" checked={ok} onChange={(v) => setOk(v.target.checked)} style={{ width: 24, height: 24 }} /><span className="grow">{tr('None of these is new for me today.', 'Ничего из этого у меня сегодня не появилось.')}</span></label>
     <div className="row"><Btn kind="primary big" disabled={!ok} onClick={() => { start.current = Date.now(); setStage('run'); setI(0); setLeft(steps[0].seconds); if (sound) chime(); }}><Play size={20} />{tr('Start', 'Начать')}</Btn><LinkBtn to="exercises/mine">{tr('Change exercises', 'Изменить набор')}</LinkBtn></div></div>;
   if (stage === 'done') {
     const minutes = Math.max(1, Math.round((Date.now() - start.current) / 60000)); const count = Object.keys(done).length;
-    const save = () => { void put('sessions', { id: uid(), at: Date.now(), day: trackingDay(Date.now(), settings), minutes, items: list.map((x) => ({ exerciseId: x.id, done: !!done[x.id], sets: done[x.id] ?? 0 })), legChange: leg, back, leg: legPain, note: '' }); toast(tr('Session saved.', 'Тренировка сохранена.')); go('today'); };
+    const save = () => { void put('sessions', { id: uid(), at: Date.now(), day: entryDay(), minutes, items: list.map((x) => ({ exerciseId: x.id, done: !!done[x.id], sets: done[x.id] ?? 0 })), legChange: leg, back, leg: legPain, note: '' }); toast(tr('Session saved.', 'Тренировка сохранена.')); go('today'); };
     return <div className="stack" style={{ maxWidth: 640, '--gap': '24px' } as React.CSSProperties}><h1>{tr('Session finished', 'Тренировка закончена')}</h1><p>{tr(`${count} of ${list.length} exercises, about ${minutes} min.`, `Упражнений: ${count} из ${list.length}, около ${minutes} мин.`)}</p>
       <ul className="list">{list.map((x) => <li key={x.id}><div className="item"><span className="grow">{t(x.name)}</span><span className="muted small">{done[x.id] ? tr(`${done[x.id]} of ${x.dose.sets} sets`, `подходов: ${done[x.id]} из ${x.dose.sets}`) : tr('not done', 'не сделано')}</span></div></li>)}</ul>
       <fieldset><legend>{tr('Leg symptoms compared with before', 'Симптомы в ноге по сравнению с началом')}</legend><div className="chips">{([['better', tr('Less, or higher up', 'Меньше или выше')], ['same', tr('Same, or none', 'Так же или нет')], ['worse', tr('More, or further down', 'Больше или ниже')]] as const).map(([k, l]) => <button type="button" key={k} className="chip" aria-pressed={leg === k} onClick={() => setLeg(k)}>{l}</button>)}</div></fieldset>
-      {leg === 'worse' && <Notice kind="warn"><p>{tr('Leave out the movement that did it and go back to the easier version next time. If pain keeps travelling further down, or you notice numbness or weakness, stop and arrange an examination.', 'Уберите движение, которое это вызвало, и в следующий раз возьмите вариант проще. Если боль продолжает спускаться ниже или появились онемение либо слабость, остановитесь и запишитесь на осмотр.')}</p></Notice>}
+      {leg === 'worse' && <Notice kind="warn"><p>{tr('Leave out the movement that did it and go back to the easier version next time. If pain keeps travelling further down, book an examination. With new numbness or weakness in one leg, contact a doctor today. If both legs are affected, or you notice numbness between the legs or a change in bladder or bowel control, get emergency care now.', 'Уберите движение, которое это вызвало, и в следующий раз возьмите вариант проще. Если боль продолжает спускаться ниже, запишитесь на осмотр. При новом онемении или слабости в одной ноге свяжитесь с врачом сегодня. Если затронуты обе ноги, появилось онемение в промежности или изменились мочеиспускание либо стул, нужна экстренная помощь.')}</p></Notice>}
       <Scale label={tr('Back pain now', 'Боль в спине сейчас')} value={back} onChange={setBack} low={tr('none', 'нет')} high={tr('worst imaginable', 'худшая возможная')} /><Scale label={tr('Leg pain now', 'Боль в ноге сейчас')} value={legPain} onChange={setLegPain} low={tr('none', 'нет')} high={tr('worst imaginable', 'худшая возможная')} />
       <p className="small muted">{tr('Tomorrow matters more than right now. If you wake up clearly worse, do less next time.', 'Завтрашнее самочувствие важнее сегодняшнего. Если утром явно хуже, в следующий раз сделайте меньше.')}</p>
       <div className="row"><Btn kind="primary big" onClick={save}>{tr('Save session', 'Сохранить')}</Btn><Btn onClick={() => { go('today'); }}>{tr('Leave without saving', 'Выйти без сохранения')}</Btn></div></div>;

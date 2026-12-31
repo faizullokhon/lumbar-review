@@ -7,7 +7,7 @@ import { useNow } from '../lib/reminders';
 import { href } from '../lib/router';
 import { useStore } from '../lib/store';
 import { addDays, diffDays, formatDate, HOUR, type DateKey } from '../lib/time';
-import { posture, trackingDay } from '../lib/shift';
+import { posture, trackingDay, shiftDay } from '../lib/shift';
 
 function weekly(rows: Day[], v: (d: Day) => number | null, how: 'mean' | 'sum') {
   const out: { day: DateKey; value: number | null }[] = [];
@@ -30,7 +30,7 @@ export function Progress() {
     [compare(rows, (d) => (medWalk ? d.walk >= medWalk : null), pain, 'walk'), tr('More walking', 'Больше ходьбы'), tr('Less walking', 'Меньше ходьбы')],
     [compare(rows, (d) => (medSit && d.sit ? d.sit > medSit : null), pain, 'sit'), tr('More sitting', 'Больше сидели'), tr('Less sitting', 'Меньше сидели')],
   ];
-  const readyComps = comps.filter((c): c is [Comparison, string, string] => 'a' in c[0]); const shiftsIn = s.shifts.filter((x) => x.id >= from && x.id <= to && x.endedAt); const sum = (f: (d: Day) => number) => rows.reduce((n, d) => n + f(d), 0);
+  const readyComps = comps.filter((c): c is [Comparison, string, string] => 'a' in c[0]); const shiftsIn = s.shifts.filter((x) => shiftDay(x) >= from && shiftDay(x) <= to && x.endedAt); const sum = (f: (d: Day) => number) => rows.reduce((n, d) => n + f(d), 0);
   const dl = backs.map((x) => x.day); const unit = long ? tr('Each point is one week.', 'Каждая точка: одна неделя.') : ''; const say = (x: typeof tb, name: string) => x && <li>{name}: {tr(`average ${round1(x.newer)} in the newer half, ${round1(x.older)} in the older half`, `в среднем ${round1(x.newer)} в новой половине периода и ${round1(x.older)} в старой`)}{Math.abs(x.newer - x.older) < 1 ? tr(' (little change)', ' (почти без изменений)') : ''}</li>;
   return <div><Head title={tr('Progress', 'Динамика')} />
     <div className="two" style={{ marginBottom: 8 }}><Select label={tr('Period', 'Период')} value={span} onChange={setSpan} options={[['7', tr('7 days', '7 дней')], ['14', tr('14 days', '14 дней')], ['30', tr('30 days', '30 дней')], ['90', tr('90 days', '90 дней')], ['182', tr('6 months', '6 месяцев')], ['365', tr('12 months', '12 месяцев')], ['own', tr('My own dates', 'Свои даты')]]} />

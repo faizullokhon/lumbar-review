@@ -80,9 +80,9 @@ function useAppearance() {
   }, [theme, motion, privacy, lang, ready]);
 }
 function HideScreen({ onBack }: { onBack: () => void }) {
-  const now = useNow(1000); const { tr } = useI18n(); const tz = useStore((s) => s.settings.tz); const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => { const old = document.title; document.title = tr('Clock', 'Часы'); ref.current?.focus(); return () => { document.title = old; }; }, [tr]);
-  return <button type="button" ref={ref} className="hide-screen" onClick={onBack} aria-label={tr('Clock. Press to return.', 'Часы. Нажмите, чтобы вернуться.')}><span className="clocky">{clock(now, tz)}</span></button>;
+  const now = useNow(1000); const { tr } = useI18n(); const tz = useStore((s) => s.settings.tz); const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { const old = document.title; document.title = tr('Clock', 'Часы'); if (ref.current && !ref.current.open) ref.current.showModal(); return () => { document.title = old; }; }, [tr]);
+  return <dialog ref={ref} className="hide-dialog" aria-label={tr('Clock', 'Часы')} onCancel={(e) => { e.preventDefault(); onBack(); }}><button type="button" autoFocus className="hide-screen" onClick={onBack} aria-label={tr('Clock. Press to return.', 'Часы. Нажмите, чтобы вернуться.')}><span className="clocky">{clock(now, tz)}</span></button></dialog>;
 }
 
 export function App() {
@@ -99,7 +99,7 @@ export function App() {
   useEffect(() => { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); main.current?.focus({ preventScroll: true }); }, [route.path, route.id, needsSetup]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(true); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!document.querySelector('.hide-dialog')) setSearch(true); }
       if (e.altKey && e.code === 'KeyH') { e.preventDefault(); setHide((v) => !v); }
     };
     const on = () => setOffline(!navigator.onLine);

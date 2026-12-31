@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultSettings, type Settings, type Shift } from '../../src/lib/model';
-import { buildPlan, dayPeriod, dueItem, livePlan, nextItem, openShift, phase, plannedShift, posture, relevantShift, startShift, trackingDay, workedMs } from '../../src/lib/shift';
+import { buildPlan, currentDay, dayPeriod, dueItem, lastReset, livePlan, nextItem, openShift, phase, plannedShift, posture, relevantShift, shiftDay, startShift, trackingDay, workedMs } from '../../src/lib/shift';
+import { days } from '../../src/lib/analytics';
 import { at, clock, dateKey, HOUR, MIN, weekday } from '../../src/lib/time';
 const tz = 'Asia/Dushanbe'; const s: Settings = { ...defaultSettings, tz }; const T = (d: string, h: string) => at(d, h, tz);
 // 2026-01-05 is a Monday, 2026-01-10 a Saturday, 2026-01-11 a Sunday.
@@ -38,3 +39,35 @@ describe('reminders', () => {
   it('never pile up when breaks were missed', () => { const x = begin('2026-01-05'); const now = start + 3 * HOUR; const overdue = livePlan(s, x, now).filter((i) => i.at <= now && i.generated); expect(dueItem(s, x, now)).not.toBeNull(); const y = act(x, { breaks: [{ at: now, kind: 'move', status: 'done', minutes: 2 }] }); expect(overdue.length).toBeGreaterThan(1); expect(livePlan(s, y, now + MIN).filter((i) => i.generated && i.at <= now + MIN)).toHaveLength(0); });
 });
 describe('sitting estimate', () => { it('splits time between sitting, standing and moving without pauses', () => { const x = act(begin('2026-01-05'), { positions: [{ at: T('2026-01-05', '17:00'), pos: 'sit' }, { at: T('2026-01-05', '19:00'), pos: 'stand' }, { at: T('2026-01-05', '20:00'), pos: 'sit' }], pauses: [{ from: T('2026-01-05', '20:30'), to: T('2026-01-05', '21:00') }], endedAt: T('2026-01-05', '22:00') }); const p = posture(x, 0); expect(p.stand / HOUR).toBe(1); expect(p.sit / HOUR).toBe(3.5); expect(openShift([x])).toBeNull(); }); });
+
+describe('two shifts close together', () => {
+  const early: Settings = { ...s, overrides: { '2026-01-06': { start: '08:00', end: '16:00' } } };
+  const monday = act(begin('2026-01-05'), { endedAt: T('2026-01-06', '03:00') });
+  it('starts Tuesday morning as its own shift after a Monday night', () => {
+    const now = T('2026-01-06', '08:05'), x = startShift(early, now, [monday]);
+    expect(x.id).toBe('2026-01-06'); expect(clock(x.plannedEnd, tz)).toBe('16:00'); expect(phase(now, early, [monday])).toBe('shift'); expect(dayPeriod(now, early, [monday])).toBe('start');
+  });
+  it('lets the planned shift start after an extra one on the same day', () => {
+    const extra = act(startShift(s, T('2026-01-05', '10:30'), []), { endedAt: T('2026-01-05', '14:00') });
+    expect(extra.id).not.toBe('2026-01-05'); expect(shiftDay(extra)).toBe('2026-01-05');
+    const main = startShift(s, T('2026-01-05', '17:00'), [extra]); expect(main.id).toBe('2026-01-05'); expect(clock(main.plannedEnd, tz)).toBe('03:00');
+    expect(startShift(s, T('2026-01-05', '10:40'), [extra]).id).not.toBe(extra.id);
+  });
+  it('counts both in the same day', () => {
+    const extra = act(startShift(s, T('2026-01-05', '10:30'), []), { endedAt: T('2026-01-05', '14:00') });
+    const [d] = days({ checkins: [], walks: [], sessions: [], sleep: [], shifts: [extra, monday] }, s, '2026-01-05', '2026-01-05'); expect(d.worked).toBeCloseTo(13.5, 5);
+  });
+});
+describe('shift arithmetic at the edges', () => {
+  it('stays quiet in sleep hours once the planned end has passed', () => { const z = { ...s, sleepStart: '04:00', sleepEnd: '12:00' }, x = begin('2026-01-05'); expect(dueItem(z, x, T('2026-01-06', '06:00'))).toBeNull(); expect(dueItem(z, x, T('2026-01-06', '02:00'))).not.toBeNull(); });
+  it('clips pauses to the shift', () => {
+    const x = act(begin('2026-01-05'), { endedAt: T('2026-01-06', '03:00') });
+    expect(workedMs(act(x, { pauses: [{ from: T('2026-01-06', '03:10'), to: null }] }), 0) / HOUR).toBe(10);
+    expect(workedMs(act(x, { pauses: [{ from: T('2026-01-06', '02:00'), to: T('2026-01-06', '09:00') }] }), 0) / HOUR).toBe(9);
+  });
+  it('does not count a skipped break as moving, but does not repeat it at once', () => {
+    const t = T('2026-01-05', '18:00'), x = act(begin('2026-01-05'), { breaks: [{ at: t, kind: 'move', status: 'skipped', minutes: 0 }] });
+    expect(lastReset(x)).toBe(x.startedAt); expect(dueItem(s, x, t + 5 * MIN)).toBeNull();
+  });
+  it('keeps overtime entries on the day of the open shift', () => { const z = { ...s, sleepStart: '04:00', sleepEnd: '12:00' }, x = begin('2026-01-05'), late = T('2026-01-06', '08:01') - 2 * MIN; expect(currentDay(late, z, [x])).toBe('2026-01-05'); const over = T('2026-01-06', '07:55'); expect(currentDay(over, { ...z, sleepStart: '03:00', sleepEnd: '11:00' }, [x])).toBe('2026-01-05'); expect(currentDay(T('2026-01-06', '12:00'), z, [x])).toBe('2026-01-06'); });
+});

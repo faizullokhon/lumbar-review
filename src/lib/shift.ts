@@ -32,6 +32,8 @@ export function trackingDay(now: number, s: Settings): DateKey {
   return dateKey(now - rolloverMinutes(s) * MIN, s.tz);
 }
 
+/** The date a shift started on. An extra shift on the same day carries a suffix, such as 2026-01-05.x1. */
+export const shiftDay = (x: Pick<Shift, 'id'>): DateKey => x.id.slice(0, 10);
 export const openShift = (shifts: Shift[]) => shifts.find((x) => x.endedAt === null) ?? null;
 export const isPaused = (x: Shift) => x.pauses.some((p) => p.to === null);
 export const isQuiet = (x: Shift, now: number) => (x.quietUntil ?? 0) > now;
@@ -46,25 +48,23 @@ export function relevantShift(now: number, s: Settings): Planned | null {
   return null;
 }
 
+export function inSleep(now: number, s: Settings): boolean {
+  if (!s.sleepStart || !s.sleepEnd) return false;
+  const mins = Math.floor((now - at(dateKey(now, s.tz), '00:00', s.tz)) / MIN), a = parseHM(s.sleepStart), b = parseHM(s.sleepEnd);
+  return a <= b ? mins >= a && mins < b : mins >= a || mins < b;
+}
 export function phase(now: number, s: Settings, shifts: Shift[]): Phase {
   if (openShift(shifts)) return 'shift';
-  const today = trackingDay(now, s);
-  const p = plannedShift(s, today);
-  if (s.sleepStart && s.sleepEnd) {
-    const mins = (() => { const k = dateKey(now, s.tz); return Math.floor((now - at(k, '00:00', s.tz)) / MIN); })();
-    const a = parseHM(s.sleepStart), b = parseHM(s.sleepEnd);
-    if (a <= b ? mins >= a && mins < b : mins >= a || mins < b) return 'sleep';
-  }
-  if (!p) return 'off';
-  if (now < p.start) return 'before';
-  const rec = shifts.find((x) => x.id === today);
-  if (rec?.endedAt || now >= p.end) return 'after';
-  return 'shift';
+  if (inSleep(now, s)) return 'sleep';
+  const due = relevantShift(now, s);
+  if (due && now >= due.start) return shifts.some((x) => x.id === due.id && x.endedAt) ? 'after' : 'shift';
+  const p = plannedShift(s, trackingDay(now, s));
+  return !p ? 'off' : now < p.start ? 'before' : 'after';
 }
 
 /** Which part of the routine fits now. Uses planned hours when a shift is due but was not started. */
 export function dayPeriod(now: number, s: Settings, shifts: Shift[]): RoutinePeriod {
-  const ph = phase(now, s, shifts), open = openShift(shifts), p = plannedShift(s, trackingDay(now, s));
+  const ph = phase(now, s, shifts), open = openShift(shifts), p = relevantShift(now, s);
   if (ph === 'off') return 'day-off';
   if (ph === 'sleep') return 'before-sleep';
   if (ph === 'after') return 'after-work';
@@ -74,25 +74,29 @@ export function dayPeriod(now: number, s: Settings, shifts: Shift[]): RoutinePer
   return h < 1 ? 'start' : h > len - 2 ? 'final' : h > len * 0.4 && h < len * 0.7 ? 'middle' : 'during';
 }
 
-export function startShift(s: Settings, now: number): Shift {
-  // Starting within 6 hours of a planned start attaches to it; otherwise it is an extra shift.
+/** Starting within 6 hours of a planned start attaches to that shift. Anything else is an extra shift with its own id. */
+export const START_WINDOW = 6 * HOUR;
+export function startShift(s: Settings, now: number, shifts: Shift[] = []): Shift {
+  const taken = (id: string) => shifts.some((x) => x.id === id);
+  const p = relevantShift(now, s), near = p && now > p.start - START_WINDOW && !taken(p.id) ? p : null;
   const day = trackingDay(now, s);
-  const p = plannedShift(s, day);
-  const near = p && now < p.end && now > p.start - 6 * HOUR ? p : null;
+  let id = near?.id ?? day;
+  if (!near && (taken(day) || plannedShift(s, day))) for (let n = 1; ; n++) { id = `${day}.x${n}`; if (!taken(id)) break; }
   const length = parseHM(s.shiftEnd) - parseHM(s.shiftStart);
   const dur = ((length + 1440) % 1440 || 1440) * MIN;
   return {
-    id: day, plannedStart: near?.start ?? now, plannedEnd: near?.end ?? now + dur,
+    id, plannedStart: near?.start ?? now, plannedEnd: near?.end ?? now + dur,
     startedAt: now, endedAt: null, pauses: [], breaks: [], positions: [{ at: now, pos: 'sit' }],
     snoozeUntil: null, quietUntil: null, note: '',
   };
 }
 
 const MOVING: BreakKind[] = ['move', 'walk', 'meal', 'mobility', 'exercise'];
-/** Last time the person left the chair. Setting up the desk or checking in does not count. */
-export const lastReset = (x: Shift) => Math.max(
-  x.startedAt, ...x.breaks.filter((b) => MOVING.includes(b.kind)).map((b) => b.at), ...x.pauses.map((p) => p.to ?? 0),
+const lastBreak = (x: Shift, skipped: boolean) => Math.max(
+  x.startedAt, ...x.breaks.filter((b) => MOVING.includes(b.kind) && (skipped || b.status === 'done')).map((b) => b.at), ...x.pauses.map((p) => p.to ?? 0),
 );
+/** Last time the person left the chair. Skipping, setting up the desk or checking in does not count. */
+export const lastReset = (x: Shift) => lastBreak(x, false);
 
 /** Projected plan. Movement breaks are counted from the last time the person actually moved,
  *  so doing one early pushes the next one back and nothing piles up as "missed". */
@@ -119,7 +123,7 @@ export function livePlan(s: Settings, x: Shift, now: number): PlanItem[] {
   const end = Math.max(x.plannedEnd, now + 2 * HOUR * Number(now > x.plannedEnd));
   const moved = x.breaks.filter((b) => b.kind === 'move' || b.kind === 'walk').length;
   const handled = new Set(x.breaks.map((b) => b.itemId));
-  return buildPlan(s, lastReset(x), x.plannedStart, end, moved)
+  return buildPlan(s, lastBreak(x, true), x.plannedStart, end, moved)
     .filter((i) => !handled.has(i.id) || i.generated)
     // A fixed item that passed more than 45 minutes ago is dropped quietly.
     .filter((i) => i.generated || i.at > now - 45 * MIN);
@@ -129,6 +133,7 @@ export interface Due { item: PlanItem; since: number }
 /** What should be on screen now: an item that is due and not snoozed, paused or in a meeting. */
 export function dueItem(s: Settings, x: Shift, now: number): Due | null {
   if (x.endedAt || isPaused(x) || isQuiet(x, now) || (x.snoozeUntil ?? 0) > now) return null;
+  if (now > x.plannedEnd && inSleep(now, s)) return null; // a forgotten shift must not wake anyone
   const item = livePlan(s, x, now).find((i) => i.at <= now);
   return item ? { item, since: item.at } : null;
 }
@@ -141,7 +146,8 @@ export function nextItem(s: Settings, x: Shift, now: number): PlanItem | null {
 }
 
 export function pausedMs(x: Shift, now: number) {
-  return x.pauses.reduce((n, p) => n + ((p.to ?? Math.min(now, x.endedAt ?? now)) - p.from), 0);
+  const end = x.endedAt ?? now;
+  return x.pauses.reduce((n, p) => n + Math.max(0, Math.min(p.to ?? end, end) - Math.max(p.from, x.startedAt)), 0);
 }
 export function workedMs(x: Shift, now: number) {
   return Math.max(0, (x.endedAt ?? now) - x.startedAt - pausedMs(x, now));
@@ -160,3 +166,8 @@ export function posture(x: Shift, now: number): { sit: number; stand: number; mo
   return { sit: Math.max(0, sit - move), stand, move };
 }
 export const looksForgotten = (x: Shift, now: number) => x.endedAt === null && now > x.plannedEnd + 5 * HOUR;
+/** The day a new entry belongs to: the open shift's day, unless that shift was clearly forgotten. */
+export const currentDay = (now: number, s: Settings, shifts: Shift[]): DateKey => {
+  const o = openShift(shifts);
+  return o && !looksForgotten(o, now) ? shiftDay(o) : trackingDay(now, s);
+};

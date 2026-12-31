@@ -25,5 +25,10 @@ export function recordProblems(x: unknown): string[] {
     for (const f of Object.values(l?.findings ?? {})) if (!isT(f?.text) || (f.mm !== undefined && !(f.mm >= 0 && f.mm < 60))) p.push(`Level ${l.level} has an invalid finding.`);
   });
   for (const k of ['conflicts', 'limits', 'history', 'roots', 'questions'] as const) if (!Array.isArray(r[k])) p.push(`Section "${k}" is missing.`);
+  const each = (k: 'conflicts' | 'limits' | 'history' | 'roots' | 'questions', ok: (v: never) => boolean) => { if (Array.isArray(r[k]) && !(r[k] as never[]).every((v) => { try { return ok(v); } catch { return false; } })) p.push(`Section "${k}" has an incomplete entry.`); };
+  each('conflicts', (v: { title: unknown; text: unknown }) => isT(v.title) && isT(v.text)); each('limits', isT); each('questions', isT);
+  each('history', (v: { date: unknown; text: unknown }) => isKey(v.date) && isT(v.text));
+  each('roots', (v: { finding: unknown; root: unknown; match: unknown; confidence: unknown }) => isT(v.finding) && typeof v.root === 'string' && isT(v.match) && isT(v.confidence));
+  if (r.archive && (typeof r.archive.markdown !== 'string' || typeof r.archive.title !== 'string' || !isKey(r.archive.preparedOn))) p.push('The archived review is incomplete.');
   return p;
 }

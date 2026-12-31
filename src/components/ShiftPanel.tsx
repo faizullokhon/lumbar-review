@@ -4,9 +4,9 @@ import { useI18n } from '../lib/i18n';
 import { kindHint, kindName } from '../lib/labels';
 import type { Shift } from '../lib/model';
 import { shiftActions as act } from '../lib/reminders';
-import { dueItem, isPaused, isQuiet, lastReset, looksForgotten, nextItem, openShift, plannedShift, posture, relevantShift, startShift, trackingDay, workedMs } from '../lib/shift';
+import { dueItem, isPaused, isQuiet, lastReset, looksForgotten, nextItem, openShift, posture, relevantShift, shiftDay, START_WINDOW, startShift, trackingDay, workedMs } from '../lib/shift';
 import { put, remove, toast, useStore } from '../lib/store';
-import { addDays, at, clock, duration, formatDate, MIN } from '../lib/time';
+import { at, clock, duration, formatDate, HOUR, MIN } from '../lib/time';
 import { go } from '../lib/router';
 import { ShiftSpine } from './ShiftSpine';
 import { Btn, Dialog, LinkBtn, Notice, Seg, Text } from './ui';
@@ -15,10 +15,10 @@ export function EndDialog({ shift, onClose }: { shift: Shift; onClose: () => voi
   const { lang, tr } = useI18n(); const tz = useStore((s) => s.settings.tz); const now = Date.now();
   const [t, setT] = useState(clock(Math.min(now, looksForgotten(shift, now) ? shift.plannedEnd : now), tz));
   // The typed time is read as the first such clock time after the shift began, so 02:00 means the night, not the day before.
-  let when = at(shift.id, t || '00:00', tz); while (when <= shift.startedAt) when += 24 * 60 * MIN;
+  let when = at(shiftDay(shift), t || '00:00', tz); while (when <= shift.startedAt) when += 24 * 60 * MIN;
   const bad = !t || when > now + MIN || when - shift.startedAt > 24 * 60 * MIN;
   return <Dialog title={tr('End this shift', 'Закончить смену')} onClose={onClose}><div className="stack">
-    <p>{tr(`Started ${formatDate(shift.id, lang, 'weekday')} at ${clock(shift.startedAt, tz)}. It stays one shift, even past midnight.`, `Начало: ${formatDate(shift.id, lang, 'weekday')}, ${clock(shift.startedAt, tz)}. Это одна смена, даже если она закончилась после полуночи.`)}</p>
+    <p>{tr(`Started ${formatDate(shiftDay(shift), lang, 'weekday')} at ${clock(shift.startedAt, tz)}. It stays one shift, even past midnight.`, `Начало: ${formatDate(shiftDay(shift), lang, 'weekday')}, ${clock(shift.startedAt, tz)}. Это одна смена, даже если она закончилась после полуночи.`)}</p>
     <Text label={tr('Finished at', 'Время окончания')} type="time" value={t} onChange={setT} error={bad ? tr('Choose a time between the start and now.', 'Укажите время между началом смены и текущим моментом.') : null} />
     <div className="row"><Btn kind="primary" disabled={bad} onClick={() => { void act.end(shift, Math.min(when, Date.now())); onClose(); toast(tr('Shift ended. A quick check-in now shows how the night went.', 'Смена закончена. Короткая отметка сейчас покажет, как прошла ночь.')); go('check?moment=after'); }}>{tr('End shift', 'Закончить смену')}</Btn><Btn onClick={onClose}>{tr('Keep working', 'Продолжить')}</Btn></div>
   </div></Dialog>;
@@ -27,21 +27,23 @@ export function EndDialog({ shift, onClose }: { shift: Shift; onClose: () => voi
 export function ShiftPanel({ now }: { now: number }) {
   const { lang, t, tr } = useI18n(); const settings = useStore((s) => s.settings); const shifts = useStore((s) => s.shifts); const [ending, setEnding] = useState(false);
   const tz = settings.tz, open = openShift(shifts), today = trackingDay(now, settings);
-  const doneToday = shifts.find((x) => x.id === today && x.endedAt);
   if (!open) {
-    const next = doneToday ? (() => { for (let i = 1; i <= 14; i++) { const p = plannedShift(settings, addDays(today, i)); if (p) return p; } return null; })() : relevantShift(now, settings);
-    const isToday = next?.id === today; const begin = () => {
-      const s = startShift(settings, Date.now());
-      if (shifts.some((x) => x.id === s.id)) { const old = shifts.find((x) => x.id === s.id)!; const end = old.endedAt!; void put('shifts', { ...old, endedAt: null, pauses: [...old.pauses, { from: end, to: Date.now() }] }); toast(tr('Shift reopened. The gap counts as a pause.', 'Смена продолжена. Перерыв записан как пауза.')); return; }
+    const up = relevantShift(now, settings), taken = !!up && shifts.some((x) => x.id === up.id), soon = !!up && !taken && now > up.start - START_WINDOW;
+    const last = shifts.filter((x) => x.endedAt && shiftDay(x) === today).sort((a, b) => a.startedAt - b.startedAt).at(-1);
+    const doneToday = soon ? undefined : last, resumable = !!doneToday && now - doneToday.endedAt! < 4 * HOUR;
+    const next = up, isToday = up?.id === today || soon;
+    const begin = () => {
+      if (resumable) { const old = doneToday!; void put('shifts', { ...old, endedAt: null, pauses: [...old.pauses, { from: old.endedAt!, to: Date.now() }] }); toast(tr('Shift reopened. The gap counts as a pause.', 'Смена продолжена. Перерыв записан как пауза.')); return; }
+      const s = startShift(settings, Date.now(), shifts);
       void put('shifts', s); toast(tr('Shift started. First movement break is on its way.', 'Смена началась. Скоро напомню о первой разминке.'), () => { void remove('shifts', s.id); });
     };
     return <section className="panel stack" aria-label={tr('Shift', 'Смена')}>
-      {doneToday && !isToday ? <><h2>{tr('Shift done', 'Смена закончена')}</h2><p>{tr(`You worked ${duration(workedMs(doneToday, now), lang)} and took ${doneToday.breaks.filter((b) => b.status === 'done').length} breaks.`, `Вы отработали ${duration(workedMs(doneToday, now), lang)}, перерывов: ${doneToday.breaks.filter((b) => b.status === 'done').length}.`)}</p><ShiftSpine plan={{ id: doneToday.id, start: doneToday.plannedStart, end: doneToday.plannedEnd }} shift={doneToday} now={now} tz={tz} /></>
+      {doneToday ? <><h2>{tr('Shift done', 'Смена закончена')}</h2><p>{tr(`You worked ${duration(workedMs(doneToday, now), lang)} and took ${doneToday.breaks.filter((b) => b.status === 'done').length} breaks.`, `Вы отработали ${duration(workedMs(doneToday, now), lang)}, перерывов: ${doneToday.breaks.filter((b) => b.status === 'done').length}.`)}</p><ShiftSpine plan={{ id: doneToday.id, start: doneToday.plannedStart, end: doneToday.plannedEnd }} shift={doneToday} now={now} tz={tz} /></>
         : next ? <><div><h2>{isToday ? (now < next.start ? tr(`Shift starts in ${duration(next.start - now, lang)}`, `Смена через ${duration(next.start - now, lang)}`) : tr('Your shift time has begun', 'Время смены началось')) : tr('Day off', 'Выходной')}</h2>
           <p className="muted">{isToday ? `${clock(next.start, tz)} – ${clock(next.end, tz)}` : tr(`Next shift: ${formatDate(next.id, lang, 'weekday')}, ${clock(next.start, tz)}`, `Следующая смена: ${formatDate(next.id, lang, 'weekday')}, ${clock(next.start, tz)}`)}</p></div>
           <ShiftSpine plan={next} shift={null} now={isToday ? now : 0} tz={tz} /></>
         : <><h2>{tr('No shifts planned', 'Смен не запланировано')}</h2><p className="muted">{tr('Choose your working days in the schedule.', 'Выберите рабочие дни в расписании.')}</p></>}
-      <div className="row"><Btn kind={`${isToday ? 'primary big' : ''}`} onClick={begin}><Play size={20} />{doneToday ? tr('Continue this shift', 'Продолжить смену') : isToday ? tr('Start shift', 'Начать смену') : tr('Start an extra shift', 'Начать доп. смену')}</Btn><LinkBtn to="shift/schedule" kind="quiet">{tr('Change schedule', 'Изменить график')}</LinkBtn></div>
+      <div className="row"><Btn kind={`${soon ? 'primary big' : ''}`} onClick={begin}><Play size={20} />{resumable ? tr('Continue this shift', 'Продолжить смену') : soon ? tr('Start shift', 'Начать смену') : tr('Start an extra shift', 'Начать доп. смену')}</Btn><LinkBtn to="shift/schedule" kind="quiet">{tr('Change schedule', 'Изменить график')}</LinkBtn></div>
     </section>;
   }
   const paused = isPaused(open), quiet = isQuiet(open, now), due = dueItem(settings, open, now), next = nextItem(settings, open, now), pos = open.positions.at(-1)?.pos ?? 'sit';
