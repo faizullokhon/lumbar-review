@@ -13,7 +13,7 @@ export const glossary: GlossaryTerm[] = [
   },
   {
     id: 'dicom',
-    term: { en: 'DICOM', ru: 'DICOM' },
+    term: { en: 'DICOM', ru: 'Формат DICOM' },
     plain: {
       en: 'The file format in which the original scan images are stored. Ask for the DICOM files on a disc or by link, because another doctor can study them far better than a photo or a printed film.',
       ru: 'Формат файлов, в котором хранятся исходные снимки. Попросите записать DICOM на диск или прислать ссылку: другому врачу они дадут намного больше, чем фотография или плёнка.',
@@ -34,13 +34,13 @@ export const glossary: GlossaryTerm[] = [
     term: { en: 'T2 image', ru: 'T2-взвешенное изображение' },
     plain: {
       en: 'Another way of taking the pictures. Fluid looks bright, so a disc with plenty of water is light and a drier disc is dark.',
-      ru: 'Другой режим съёмки. Жидкость на нём яркая, поэтому диск с достаточным количеством воды выглядит светлым, а более сухой тёмным.',
+      ru: 'Другой режим съёмки. Жидкость на нём яркая, поэтому диск, в котором много воды, выглядит светлым, а более сухой диск выглядит тёмным.',
     },
     also: ['T2', 'T2-weighted', 'T2W', 'T2-ВИ', 'T2 ВИ', 'Т2', 'Т2-ВИ'],
   },
   {
     id: 'stir',
-    term: { en: 'STIR', ru: 'STIR' },
+    term: { en: 'STIR', ru: 'Режим STIR' },
     plain: {
       en: 'A setting that turns the signal from fat down, so swelling and extra fluid stand out. Radiologists use it to look for bone swelling, inflammation or injury.',
       ru: 'Режим, в котором сигнал от жира подавлен, поэтому отёк и лишняя жидкость хорошо заметны. С его помощью ищут отёк кости, воспаление или травму.',
@@ -155,7 +155,7 @@ export const glossary: GlossaryTerm[] = [
     term: { en: 'Annular fissure', ru: 'Трещина фиброзного кольца' },
     plain: {
       en: 'A gap between the fibres of the outer ring. On T2 images it can show as a small bright spot. It is also seen in people without pain and does not prove an injury.',
-      ru: 'Щель между волокнами фиброзного кольца. На T2 она может выглядеть как маленькая яркая точка. Встречается и у людей без боли, травму не доказывает.',
+      ru: 'Щель между волокнами фиброзного кольца. На T2 она может выглядеть как маленькая яркая точка. Встречается и у людей без боли и травму не доказывает.',
     },
     also: ['annular tear', 'HIZ', 'high-intensity zone', 'разрыв фиброзного кольца', 'надрыв фиброзного кольца', 'зона высокой интенсивности'],
   },
@@ -182,7 +182,7 @@ export const glossary: GlossaryTerm[] = [
     term: { en: 'Pfirrmann grade', ru: 'Степень по Pfirrmann' },
     plain: {
       en: 'A scale from I to V for how a disc looks on T2 images. Grade I is bright and tall, grade V is dark and flat. It describes appearance and says nothing about pain.',
-      ru: 'Шкала от I до V, по которой оценивают вид диска на T2. Степень I означает яркий и высокий диск, степень V тёмный и плоский. Шкала описывает внешний вид и ничего не говорит о боли.',
+      ru: 'Шкала от I до V, по которой оценивают вид диска на T2. Степень I означает яркий и высокий диск, степень V означает тёмный и плоский. Шкала описывает внешний вид и ничего не говорит о боли.',
     },
     also: ['Pfirrmann', 'Пфиррман', 'по Пфирману', 'степень дегенерации'],
   },
@@ -217,8 +217,8 @@ export const glossary: GlossaryTerm[] = [
     id: 'extrusion',
     term: { en: 'Extrusion', ru: 'Экструзия' },
     plain: {
-      en: 'A herniation in which the part outside the disc is wider than its neck, or reaches above or below the disc. Extrusions shrink over time more often than protrusions do.',
-      ru: 'Грыжа, у которой вышедшая часть шире своего основания или заходит выше либо ниже диска. Экструзии со временем уменьшаются чаще, чем протрузии.',
+      en: 'A herniation in which the part outside the disc is wider than its base. Extrusions shrink over time more often than protrusions do.',
+      ru: 'Грыжа, у которой вышедшая часть шире своего основания. Экструзии со временем уменьшаются чаще, чем протрузии.',
     },
     also: ['extruded disc', 'экструзия диска', 'экструдированная грыжа'],
   },
@@ -292,7 +292,7 @@ export const glossary: GlossaryTerm[] = [
     term: { en: 'Modic changes', ru: 'Изменения Modic' },
     plain: {
       en: 'Signal changes in the bone next to a disc. Type 1 looks like swelling, type 2 like fat, type 3 like denser bone. Their link with pain is debated, and they do not decide treatment on their own.',
-      ru: 'Изменения сигнала в кости рядом с диском. Тип 1 похож на отёк, тип 2 на жир, тип 3 на уплотнение кости. Об их связи с болью спорят, сами по себе лечение они не определяют.',
+      ru: 'Изменения сигнала в кости рядом с диском. Тип 1 выглядит как отёк, тип 2 как жир, тип 3 как уплотнение кости. Их связь с болью остаётся спорной, и сами по себе они не определяют лечение.',
     },
     also: ['Modic', 'Modic 1', 'Modic 2', 'Modic 3', 'Модик', 'изменения по типу Modic'],
   },

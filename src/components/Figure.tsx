@@ -77,7 +77,9 @@ function camera(set: PoseSet) {
   const ball = (c: V3, r: number): Blob => { const [x, y] = at(c), m = (r * k) ** 2; return [x, y, m, 0, m]; };
   const box = (x: readonly [number, number], y: readonly [number, number], z: readonly [number, number]) =>
     poly(hull([0, 1, 2, 3, 4, 5, 6, 7].map((i) => at([x[i & 1], y[(i >> 1) & 1], z[i >> 2]]))));
-  return { k, at, ell, ball, box, ground: gy };
+  /** How squarely a direction points at the viewer, 0 to 1. */
+  const facing = (v: V3) => Math.abs(-Math.sin(ya) * Math.cos(pi) * v[0] + Math.sin(pi) * v[1] + Math.cos(ya) * Math.cos(pi) * v[2]);
+  return { k, at, ell, ball, box, facing, ground: gy };
 }
 type Camera = ReturnType<typeof camera>;
 const scale = (v: V3, k: number): V3 => [v[0] * k, v[1] * k, v[2] * k];
@@ -137,7 +139,8 @@ function headPath(cam: Camera, s: Skeleton): string {
 
 /** Five vertebrae with their discs, the last one resting on the sacrum. */
 function spinePaths(cam: Camera, s: Skeleton) {
-  const plate = (o: V3, f: Frame, a: number, w: number) => cam.ell(o, scale(f.front, a), scale(side(f), w), scale(f.up, 0.55));
+  // Seen from the front, thinner plates keep the discs between the vertebrae visible.
+  const plate = (o: V3, f: Frame, a: number, w: number) => cam.ell(o, scale(f.front, a * (1 - 0.8 * cam.facing(f.front))), scale(side(f), w), scale(f.up, 0.55));
   const blocks: string[] = [];
   let discs = '', processes = '';
   const low: Blob[] = [], high: Blob[] = [];
@@ -337,17 +340,19 @@ export function FigureStill({ set, at, ghost }: { set: PoseSet; at: Keyframe; gh
   const mask = useId();
   const outline = useMemo(() => (ghost ? paint(set, ghost).filter((s) => s.body).map((s) => s.d).join('') : ''), [set, ghost]);
   const shapes = useMemo(() => paint(set, at), [set, at]);
+  const front = Math.max(0, shapes.findIndex((s) => s.body));
   return (
     <>
-      {shapes.map(draw)}
+      {shapes.slice(0, front).map(draw)}
       {outline && (
         <>
           <mask id={mask} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
-            <path d={outline} fill="#000" stroke="#fff" strokeWidth={2.2} strokeLinejoin="round" paintOrder="stroke" />
+            <path d={outline} fill="#000" stroke="#fff" strokeWidth={2.4} strokeLinejoin="round" paintOrder="stroke" />
           </mask>
           <rect width={W} height={H} fill={C.far} mask={`url(#${mask})`} />
         </>
       )}
+      {shapes.slice(front).map(draw)}
     </>
   );
 }
