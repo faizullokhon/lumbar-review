@@ -30,7 +30,7 @@ export function buildSteps(list: Exercise[]): Step[] {
   return out;
 }
 export function Player() {
-  const { lang, t, tr } = useI18n(); const route = useRoute(); const settings = useStore((s) => s.settings); const checkins = useStore((s) => s.checkins); const one = route.query.get('one');
+  const { lang, t, tr } = useI18n(); const route = useRoute(); const settings = useStore((s) => s.settings); const one = route.query.get('one');
   const list = useMemo(() => (one ? [one] : settings.plan).map((i) => byId.get(i)).filter((e): e is Exercise => !!e && !isLocked(e, settings.approved)), [one, settings.plan, settings.approved]);
   const steps = useMemo(() => buildSteps(list), [list]);
   const [stage, setStage] = useState<'ready' | 'run' | 'done'>('ready'); const [i, setI] = useState(0); const [left, setLeft] = useState<number | null>(null); const [run, setRun] = useState(true); const [reps, setReps] = useState(0); const [ok, setOk] = useState(false);
@@ -58,7 +58,7 @@ export function Player() {
   const wanted = one ? byId.get(one) : undefined;
   if (wanted && isLocked(wanted, settings.approved)) return <div className="stack"><h1>{tr('Ask a clinician first', 'Сначала спросите специалиста')}</h1><p>{tr('This movement suits some backs and irritates others, so it opens after a clinician who examined you has agreed to it.', 'Одним это движение подходит, у других усиливает симптомы. Оно откроется, когда с ним согласится специалист, который вас осматривал.')}</p><div className="row"><LinkBtn to={`exercises/${wanted.id}`} kind="primary">{tr('Back to the exercise', 'К упражнению')}</LinkBtn></div></div>;
   if (!list.length) return <div><h1>{tr('Session', 'Тренировка')}</h1><Empty title={tr('Nothing to run yet', 'Пока нечего выполнять')} text={tr('Add two or three exercises to your session first.', 'Сначала добавьте в тренировку два-три упражнения.')}><LinkBtn to="exercises/mine" kind="primary">{tr('Build my session', 'Собрать тренировку')}</LinkBtn></Empty></div>;
-  if (stage === 'ready' && activeWarning(checkins, settings)) return <div className="stack"><h1>{tr('Not today', 'Не сегодня')}</h1><WarningBanner exercise /></div>;
+  if (stage === 'ready' && activeWarning(settings.flagged)) return <div className="stack"><h1>{tr('Not today', 'Не сегодня')}</h1><WarningBanner exercise /></div>;
   if (stage === 'ready') return <div className="stack" style={{ maxWidth: 640, '--gap': '20px' } as React.CSSProperties}><h1>{tr('Before you start', 'Перед началом')}</h1>
     <Notice kind="danger"><p className="strong">{tr('Do not exercise today if any of these is new:', 'Не занимайтесь сегодня, если появилось что-то из этого:')}</p><ul><li>{tr('numbness between your legs, or a change in bladder or bowel control', 'онемение в промежности, изменения мочеиспускания или стула')}</li><li>{tr('weakness or a numb patch in a leg or foot, or symptoms in both legs', 'слабость или онемевший участок в ноге или стопе, симптомы в обеих ногах')}</li><li>{tr('fever with back pain, or a recent serious fall', 'температура вместе с болью в спине, недавнее серьёзное падение')}</li></ul><p><a href="#/warning">{tr('What to do instead', 'Что делать')}</a></p></Notice>
     <ul className="list">{list.map((x) => <li key={x.id}><div className="item"><span className="grow strong">{t(x.name)}</span><span className="muted small">{doseText(x.dose, tr)}</span></div></li>)}</ul>

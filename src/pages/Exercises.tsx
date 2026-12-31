@@ -7,6 +7,7 @@ import { Btn, Dialog, Empty, Head, IconBtn, LinkBtn, Notice, Section } from '../
 import { exercises } from '../content/exercises';
 import type { Dose, Exercise, T, Video } from '../content/types';
 import videosJson from '../content/videos.json';
+import { afterStop } from '../content/warnings';
 import { useI18n } from '../lib/i18n';
 import { categoryWords, equipmentWords } from '../lib/labels';
 import { href } from '../lib/router';
@@ -64,7 +65,7 @@ function Detail({ e }: { e: Exercise }) {
       <div className="stack"><dl className="facts"><div><dt>{tr('Start with', 'Начните с')}</dt><dd>{doseText(e.dose, tr)}</dd></div><div><dt>{tr('Takes about', 'Займёт около')}</dt><dd>{e.minutes} {tr('min', 'мин')}</dd></div><div><dt>{tr('Effort', 'Нагрузка')}</dt><dd>{t(levelName[e.level - 1])}</dd></div><div><dt>{tr('You need', 'Понадобится')}</dt><dd>{e.equipment.map((x) => t(equipmentWords[x])).join(', ')}</dd></div><div><dt>{tr('Works', 'Работают')}</dt><dd>{t(e.muscles)}</dd></div></dl><p className="small muted">{t(e.doseNote)}</p></div></div>
     <div className="split"><Section title={tr('How to do it', 'Как выполнять')}><p style={{ marginBottom: 12 }}>{t(e.setup)}</p><ol>{e.steps.map((x, i) => <li key={i}>{t(x)}</li>)}</ol><p style={{ marginTop: 12 }}><strong>{tr('Breathing:', 'Дыхание:')}</strong> {t(e.breathing)}</p></Section>
       <Section title={tr('Adjust it', 'Подберите под себя')}><dl className="stack"><div><dt className="strong">{tr('Easier', 'Проще')}</dt><dd>{t(e.easier)}</dd></div><div><dt className="strong">{tr('Harder', 'Сложнее')}</dt><dd>{t(e.harder)}</dd></div><div><dt className="strong">{tr('Common mistakes', 'Частые ошибки')}</dt><dd><ul>{e.mistakes.map((x, i) => <li key={i}>{t(x)}</li>)}</ul></dd></div></dl></Section></div>
-    <Section title={tr('Safety', 'Безопасность')}><div className="stack"><Notice kind="danger"><p><strong>{tr('Stop if:', 'Остановитесь, если:')}</strong> {t(e.stop)} <a href={href('warning')}>{tr('Warning signs', 'Тревожные признаки')}</a></p></Notice><p><strong>{tr('Take care:', 'Осторожно:')}</strong> {t(e.caution)}</p></div></Section>
+    <Section title={tr('Safety', 'Безопасность')}><div className="stack"><Notice kind="danger"><p><strong>{tr('Stop if:', 'Остановитесь, если:')}</strong> {t(e.stop)} {t(afterStop)} <a href={href('warning')}>{tr('Warning signs', 'Тревожные признаки')}</a></p></Notice><p><strong>{tr('Take care:', 'Осторожно:')}</strong> {t(e.caution)}</p></div></Section>
     <Section title={tr('What the evidence says', 'Что говорят исследования')}><p>{t(e.evidenceNote)}</p><Refs ids={e.refs} /></Section>
     {vids.length > 0 && <Section title={tr('Watch it', 'Посмотреть')}><ul className="list">{vids.map((v) => <li key={v.id}><a className="item" href={href(`videos/${v.id}`)}><Play size={20} aria-hidden /><span className="grow"><span className="strong">{v.title}</span><span className="muted small" style={{ display: 'block' }}>{v.channel}</span></span></a></li>)}</ul></Section>}
   </article>;

@@ -166,8 +166,10 @@ export function posture(x: Shift, now: number): { sit: number; stand: number; mo
   return { sit: Math.max(0, sit - move), stand, move };
 }
 export const looksForgotten = (x: Shift, now: number) => x.endedAt === null && now > x.plannedEnd + 5 * HOUR;
-/** The day a new entry belongs to: the open shift's day, unless that shift was clearly forgotten. */
+/** The day a new entry belongs to: the open shift's day, or that of a shift ended within the last hour. A shift left open by mistake does not count. */
 export const currentDay = (now: number, s: Settings, shifts: Shift[]): DateKey => {
   const o = openShift(shifts);
-  return o && !looksForgotten(o, now) ? shiftDay(o) : trackingDay(now, s);
+  if (o) return looksForgotten(o, now) ? trackingDay(now, s) : shiftDay(o);
+  const just = shifts.find((x) => x.endedAt !== null && now >= x.endedAt && now - x.endedAt < HOUR && x.endedAt - x.plannedEnd < 5 * HOUR);
+  return just ? shiftDay(just) : trackingDay(now, s);
 };

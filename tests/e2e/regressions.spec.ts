@@ -66,3 +66,15 @@ test('hiding the screen covers an open dialog', async ({ page, isMobile }) => {
   test.skip(isMobile, 'needs a keyboard'); await demo(page); await page.getByRole('button', { name: 'Add', exact: true }).first().click(); await expect(page.getByRole('dialog', { name: 'Add a walk' })).toBeVisible(); await page.keyboard.press('Alt+KeyH');
   await expect(page.getByRole('button', { name: /Clock. Press to return/ })).toBeVisible(); expect(await page.evaluate(() => [[0.5, 0.5], [0.02, 0.02], [0.5, 0.9]].every(([x, y]) => !!document.elementFromPoint(innerWidth * x, innerHeight * y)?.closest('.hide-dialog')))).toBe(true); await page.keyboard.press('Escape'); await expect(page.getByRole('dialog', { name: 'Add a walk' })).toBeVisible();
 });
+test('a reported sign survives leaving the form, undo and a second report', async ({ page }) => {
+  await setup(page); await open(page, 'check'); await page.getByText('Is anything new or unusual?').click(); await page.getByRole('button', { name: 'Numbness between the legs' }).click(); await page.keyboard.press('Escape'); await open(page, 'today');
+  const banner = page.getByRole('heading', { name: 'You reported a sign that needs emergency care now' }); await expect(banner).toBeVisible();
+  await open(page, 'check'); await page.getByRole('radiogroup', { name: 'Low back pain right now' }).getByRole('radio', { name: '3' }).click(); await page.getByRole('radiogroup', { name: 'Leg pain right now' }).getByRole('radio', { name: '0', exact: true }).click(); await page.getByText('Add more detail (optional)').click(); await page.getByRole('switch', { name: 'Numb patch' }).click(); await page.getByRole('button', { name: 'Save and see what to do' }).click(); await page.getByRole('button', { name: 'Undo' }).click();
+  await open(page, 'today'); await expect(banner).toBeVisible(); await expect(page.getByText('A new numb patch in one leg')).toBeVisible();
+});
+test('a failed read never looks like an empty device', async ({ page }) => {
+  await page.addInitScript(() => { if (sessionStorage.getItem('fail')) { sessionStorage.removeItem('fail'); IDBObjectStore.prototype.getAll = () => { throw new Error('read failed'); }; } });
+  await setup(page); await page.getByRole('button', { name: 'Add', exact: true }).first().click(); await page.getByRole('button', { name: 'Save walk' }).click(); await expect(page.getByText('10 of 20 min')).toBeVisible();
+  await page.evaluate(() => sessionStorage.setItem('fail', '1')); await page.reload(); await expect(page.getByRole('heading', { name: /Lumbar could not open/ })).toBeVisible(); await expect(page.getByRole('button', { name: /sample data|Set it up/ })).toHaveCount(0);
+  await page.getByRole('button', { name: /Reload/ }).click(); await expect(page.getByText('10 of 20 min')).toBeVisible();
+});

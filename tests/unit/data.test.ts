@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { putItem } from '../../src/lib/db';
-import { activeWarning } from '../../src/lib/safety';
+import { activeWarning, reportSign, signsAssessed, withdrawSign } from '../../src/lib/safety';
 import { getState, hasOwnData, load, mergeSettings, put, remove, replaceEverything, saveSettings, wipeEverything } from '../../src/lib/store';
 import { addDays } from '../../src/lib/time';
 const settings = { ...defaultSettings, tz: 'Asia/Dushanbe', onboarded: true }; const now = Date.UTC(2026, 0, 20, 9);
@@ -26,7 +26,7 @@ describe('backup', () => {
     await replaceEverything({ ...p.tables, docs: [] }, p.settings, p.record); expect(getState().checkins).toHaveLength(n); expect(getState().shifts).toEqual(before.shifts); expect(getState().record?.levels).toHaveLength(5);
   });
   it('opens an encrypted file only with the right passphrase', async () => { const x = await seal({ a: 1 }, 'four random words here'); expect(JSON.stringify(x)).not.toContain('"a"'); expect(await unseal(x, 'four random words here')).toEqual({ a: 1 }); await expect(unseal(x, 'wrong')).rejects.toThrow(); expect(parseValue(x).kind).toBe('sealed'); });
-  it('refuses foreign, broken and damaged files without guessing', () => { expect(parseFile('nope').kind).toBe('error'); expect(parseFile('{}').kind).toBe('error'); expect(parseFile('null').kind).toBe('error'); expect(parseValue({ format: 'lumbar-record', version: 1 }).kind).toBe('error'); const p = parseValue({ format: 'lumbar-backup', version: 2, exportedAt: '2026-01-01', settings: {}, record: null, tables: { walks: [{ id: 'a', day: '2026-01-01', minutes: 5 }, { nope: 1 }, null] } }); expect(p.kind === 'backup' && p.dropped).toBe(2); });
+  it('refuses foreign, broken and damaged files without guessing', () => { expect(parseFile('nope').kind).toBe('error'); expect(parseFile('{}').kind).toBe('error'); expect(parseFile('null').kind).toBe('error'); expect(parseValue({ format: 'lumbar-record', version: 1, demo: true }).kind).toBe('error'); const p = parseValue({ format: 'lumbar-backup', version: 2, exportedAt: '2026-01-01', settings: {}, record: null, tables: { walks: [{ id: 'a', day: '2026-01-01', minutes: 5 }, { nope: 1 }, null] } }); expect(p.kind === 'backup' && p.dropped).toBe(2); });
   it('writes CSV that a spreadsheet will not run as a formula', () => { const t = csv([{ a: '=1+1', b: 'x,"y"', c: -3 }]); expect(t).toContain("'=1+1"); expect(t).toContain('"x,""y"""'); expect(t).toContain(',-3'); });
 });
 describe('damaged data', () => {
@@ -40,14 +40,20 @@ describe('damaged data', () => {
   it('keeps everything when a restore fails half way', async () => { await put('walks', { id: 'mine', at: 1, day: '2026-01-05', minutes: 12 }); await expect(replaceEverything({ walks: [{ id: 'new', at: 1, day: '2026-01-05', minutes: 1 }, { id: null as unknown as string, at: 1, day: '2026-01-05', minutes: 1 }] }, settings, null)).rejects.toThrow(); await load(); expect(getState().walks.map((w) => w.id)).toEqual(['mine']); });
   it('opens even if a damaged row is already stored', async () => { await putItem('shifts', { ...shift, pauses: null }); await load(); expect(getState().shifts).toHaveLength(0); expect(getState().ready).toBe(true); });
   it('knows when the device holds real entries', async () => { expect(hasOwnData(getState())).toBe(false); await put('walks', { id: 'mine', at: 1, day: '2026-01-05', minutes: 12 }); expect(hasOwnData(getState())).toBe(true); await saveSettings({ demo: true }); expect(hasOwnData(getState())).toBe(false); });
+  it('counts choices and hidden rows as real data', async () => { await saveSettings({ restrictions: 'No deadlifts' }); expect(hasOwnData(getState())).toBe(true); await wipeEverything(); expect(hasOwnData(getState())).toBe(false); await putItem('walks', { id: 'bad', at: 1, day: '', minutes: 1 }); await load(); expect(getState().hidden).toBe(1); expect(hasOwnData(getState())).toBe(true); });
+  it('refuses to store a row that could not be read back', async () => { await put('tried', { id: 't', name: 'Swimming', from: '', to: '', effect: 'unsure', note: '' }); expect(getState().tried).toHaveLength(0); expect(getState().error).toMatch(/missing date/); await load(); expect(getState().hidden).toBe(0); });
 });
 describe('reported warning signs', () => {
-  const c = (at: number, flags: string[]) => ({ ...demoTables(settings, now).checkins[0], id: String(at), at, flags });
-  it('stay until a professional has looked at them', () => { const s = { flagged: null, flagsClearedAt: 0 }; expect(activeWarning([c(1, []), c(2, ['weeks'])], s)).toBeNull(); expect(activeWarning([c(1, ['numb-new']), c(2, [])], s)?.tier).toBe('urgent'); expect(activeWarning([c(1, ['saddle']), c(9, [])], s)?.tier).toBe('emergency'); expect(activeWarning([c(1, ['saddle'])], { ...s, flagsClearedAt: 1 })).toBeNull(); expect(activeWarning([], { flagged: { ids: ['bladder'], at: 5 }, flagsClearedAt: 1 })?.tier).toBe('emergency'); });
+  it('add up, and stay until they are assessed', async () => {
+    expect(activeWarning([])).toBeNull(); expect(activeWarning(['weeks', 'unknown'])).toBeNull();
+    expect(reportSign('saddle')).toBe(true); expect(reportSign('numb-new')).toBe(true); expect(reportSign('numb-new')).toBe(false); expect(reportSign('weeks')).toBe(false);
+    expect(activeWarning(getState().settings.flagged)).toEqual({ tier: 'emergency', ids: ['saddle', 'numb-new'] }); await load(); expect(activeWarning(getState().settings.flagged)?.tier).toBe('emergency');
+    await withdrawSign('saddle'); expect(activeWarning(getState().settings.flagged)?.tier).toBe('urgent'); await signsAssessed(); expect(activeWarning(getState().settings.flagged)).toBeNull();
+  });
 });
 describe('privacy check', () => {
   const run = (name: string, text: string) => { const d = mkdtempSync(join(tmpdir(), 'pc-')); writeFileSync(join(d, name), text); try { return spawnSync('node', ['scripts/privacy-check.mjs', d]).status; } finally { rmSync(d, { recursive: true }); } };
-  it('finds a pasted record or patient notes in any text file', () => { expect(run('a.ts', `export const r = { ${'for'}mat: 'lumbar-record', version: 1, demo: false };`)).toBe(1); expect(run('notes.md', ['Patient name', ' Test Person'].join(':'))).toBe(1); expect(run('mri.txt', ['ФИО', ' Тест'].join(':'))).toBe(1); expect(run('ok.md', 'Lumbar keeps a record on the device.')).toBe(0); });
+  it('finds a pasted record or patient notes in any text file', () => { expect(run('a.ts', `export const r = { ${'for'}mat: 'lumbar-record', version: 1, demo: false };`)).toBe(1); expect(run('notes.md', ['Patient name', ' Test Person'].join(':'))).toBe(1); expect(run('b.ts', `export const r = { ${'for'}mat: 'lumbar-record', version: 1, label: 'x' };`)).toBe(1); expect(run('c.md', ['Patient', ' T. Person'].join(':'))).toBe(1); expect(run('mri.txt', ['ФИО', ' Тест'].join(':'))).toBe(1); expect(run('ok.md', 'Lumbar keeps a record on the device.')).toBe(0); });
 });
 describe('medical record', () => {
   it('needs all sections and known levels', () => { expect(recordProblems(demoRecord)).toEqual([]); expect(recordProblems({ ...demoRecord, levels: [{ ...demoRecord.levels[0], level: 'L9-S9' }] }).length).toBeGreaterThan(0); expect(recordProblems({ ...demoRecord, scans: [demoRecord.scans[0], demoRecord.scans[0]] }).join()).toContain('share an id'); });

@@ -10,7 +10,7 @@ export const flags: Flag[] = [
   f('bladder', 'emergency', 'Trouble starting to pee, not being able to pee, or losing control of your bladder, when that is not normal for you', 'Трудно начать мочеиспускание, невозможно помочиться или вы не удерживаете мочу, и раньше такого не было', 'Change in bladder control', 'Изменилось мочеиспускание'),
   f('bowel', 'emergency', 'Not feeling when you need to poo, or losing control of your bowels', 'Вы не чувствуете позывов к стулу или не удерживаете кал', 'Change in bowel control', 'Изменился контроль стула'),
   f('both-legs', 'emergency', 'Pain, tingling, weakness or numbness in both legs', 'Боль, покалывание, слабость или онемение в обеих ногах', 'Both legs affected', 'Затронуты обе ноги'),
-  f('fast', 'emergency', 'Weakness or numbness in a leg that is severe or getting worse over hours or days, for example you can hardly walk on it', 'Слабость или онемение в ноге сильные либо нарастают за часы или дни, например на ногу трудно опереться', 'Fast-worsening weakness or numbness', 'Слабость или онемение быстро нарастает'),
+  f('fast', 'emergency', 'Weakness or numbness in a leg that is severe or getting worse over hours or days, for example you can hardly walk on it', 'Слабость или онемение в ноге сильные либо нарастают за часы или дни, например вы едва можете на неё наступать', 'Fast-worsening weakness or numbness', 'Слабость или онемение быстро нарастает'),
   f('no-feeling', 'emergency', 'You have lost feeling in one or both legs', 'Вы перестали чувствовать одну или обе ноги', 'Lost feeling in a leg', 'Нога потеряла чувствительность'),
   f('sexual', 'emergency', 'A change in sexual function that came with the back pain, such as altered feeling or erection problems', 'Изменения половой функции, появившиеся вместе с болью в спине, например чувствительности или эрекции', 'Change in sexual function', 'Изменилась половая функция'),
   f('trauma', 'emergency', 'Back pain that started after a serious accident', 'Боль в спине началась после серьёзной травмы', 'After a serious accident', 'После серьёзной травмы'),
@@ -26,6 +26,8 @@ export const flags: Flag[] = [
   f('weight', 'routine', 'You are losing weight without trying, or there is a lump or change of shape in your back', 'Вы худеете без причины, на спине появилось уплотнение или изменилась её форма', 'Weight loss or a lump', 'Похудение или уплотнение'),
   f('unsure', 'routine', 'You are worried, struggling to cope, or not sure an exercise is right for you', 'Вы беспокоитесь, вам тяжело справляться или вы не уверены, подходит ли вам упражнение', 'Worried or unsure', 'Беспокойство или сомнения'),
 ];
+/** Shown with every exercise, next to its own stop rule. */
+export const afterStop: T = { en: 'If weakness or a numb patch is still there after you stop, contact a doctor today.', ru: 'Если после остановки слабость или онемение не проходят, свяжитесь с врачом сегодня.' };
 export const watch: T[] = [
   { en: 'One-sided leg pain that comes and goes with posture and activity, with normal strength and feeling', ru: 'Боль в одной ноге появляется и проходит в зависимости от позы и нагрузки, сила и чувствительность обычные' },
   { en: 'Stiffness after waking or after long sitting that eases once you move', ru: 'Скованность после сна или долгого сидения, которая проходит при движении' },

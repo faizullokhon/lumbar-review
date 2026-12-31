@@ -10,7 +10,7 @@ if (!existsSync(root)) { console.error(`privacy-check: ${root} does not exist`);
 const terms = process.env.PRIVATE_TERMS && existsSync(process.env.PRIVATE_TERMS) ? readFileSync(process.env.PRIVATE_TERMS, 'utf8').split('\n').map((x) => x.trim().toLowerCase()).filter((x) => x.length > 3) : [];
 const v1 = new Set(['source.md', 'review.md', 'data.js']); const scans = new Set(['.dcm', '.dicom', '.bmp', '.zip', '.lumbar', '.pdf', '.tif', '.tiff', '.nii']);
 /* Labels that appear on real reports. This is a safety net, not a proof: read what you commit. */
-const personal = [/\b(patient(?:'s)? name|date of birth|medical record (?:number|no))\s*[:=]\s*\S/i, /(?:^|\n)\s*(?:Ф\.?\s?И\.?\s?О\.?|Пациент(?:ка)?|Дата рождения|Год рождения)\s*:\s*\S/i];
+const personal = [/\b(patient(?:'s)? name|date of birth|medical record (?:number|no))\s*[:=]\s*\S/i, /(?:^|\n)\s*patient\s*:\s*\S/i, /(?:^|\n)\s*(?:Ф\.?\s?И\.?\s?О\.?|Пациент(?:ка)?|Дата рождения|Год рождения)\s*:\s*\S/i];
 const files = walk(root);
 for (const f of files) {
   const name = basename(f), ext = extname(f).toLowerCase(), rel = relative(root, f) || f;
@@ -19,7 +19,8 @@ for (const f of files) {
   if (/private|my-record|lumbar-backup/i.test(name) ) problems.push(`${rel}: file name looks like a private export`);
   if (statSync(f).size > 5_000_000 || /\.(png|woff2|ico|jpg|webp)$/i.test(name)) continue;
   const text = readFileSync(f, 'utf8');
-  if (/format["']?\s*:\s*["'`]lumbar-record["'`][\s\S]{0,300}?demo["']?\s*:\s*(false|!1)\b/.test(text)) problems.push(`${rel}: contains a medical record that is not marked as sample data`);
+  const rec = /format["']?\s*:\s*["'`]lumbar-record["'`]([\s\S]{0,300})/.exec(text);
+  if (rec && !/demo["']?\s*:\s*(true|!0|boolean)\b/.test(rec[1])) problems.push(`${rel}: contains a medical record that is not marked as sample data`);
   if (personal.some((x) => x.test(text))) problems.push(`${rel}: looks like patient details`);
   if (/["']?format["']?\s*:\s*["'`]lumbar-(record|backup|sealed)["'`]/.test(text) && ext === '.json') problems.push(`${rel}: contains an exported record`);
   if (/\bwindow\.REVIEW\b/.test(text)) problems.push(`${rel}: contains version 1 review data`);

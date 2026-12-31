@@ -1,6 +1,7 @@
 import { Activity, BookOpen, CalendarClock, ChartLine, ClipboardList, Dumbbell, Eye, EyeOff, HeartPulse, House, LampDesk, Library, Menu, MoonStar, NotebookPen, OctagonAlert, PersonStanding, Pill, Play, ScanLine, Search, Settings as Cog, SquareLibrary, Stethoscope, MonitorOff, type LucideIcon } from 'lucide-react';
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { T } from './content/types';
+import { Failed } from './components/Crash';
 import { Logo } from './components/Logo';
 import { Btn, Dialog, IconBtn, LinkBtn, Notice } from './components/ui';
 import { useI18n } from './lib/i18n';
@@ -81,13 +82,13 @@ function useAppearance() {
 }
 function HideScreen({ onBack }: { onBack: () => void }) {
   const now = useNow(1000); const { tr } = useI18n(); const tz = useStore((s) => s.settings.tz); const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { const old = document.title; document.title = tr('Clock', 'Часы'); if (ref.current && !ref.current.open) ref.current.showModal(); return () => { document.title = old; }; }, [tr]);
+  useEffect(() => { if (ref.current && !ref.current.open) ref.current.showModal(); }, []);
   return <dialog ref={ref} className="hide-dialog" aria-label={tr('Clock', 'Часы')} onCancel={(e) => { e.preventDefault(); onBack(); }}><button type="button" autoFocus className="hide-screen" onClick={onBack} aria-label={tr('Clock. Press to return.', 'Часы. Нажмите, чтобы вернуться.')}><span className="clocky">{clock(now, tz)}</span></button></dialog>;
 }
 
 export function App() {
   const route = useRoute(); const { t, tr } = useI18n(); useAppearance(); useReminders();
-  const { ready, error, settings, toast } = useStore((s) => s);
+  const { ready, error, settings, toast, broken, hidden: damaged } = useStore((s) => s);
   const [menu, setMenu] = useState(false); const [search, setSearch] = useState(false); const [hide, setHide] = useState(false); const [offline, setOffline] = useState(!navigator.onLine);
   const main = useRef<HTMLElement>(null); const first = useRef(true);
   const page = all.find((x) => x.path === route.path);
@@ -95,7 +96,7 @@ export function App() {
   const current = needsSetup ? all.find((x) => x.path === 'welcome')! : page;
   const title = current ? t(current.name) : tr('Page not found', 'Страница не найдена');
 
-  useEffect(() => { document.title = settings.privacy ? tr('Notes', 'Заметки') : `${title} · Lumbar`; }, [title, settings.privacy, tr]);
+  useEffect(() => { document.title = hide ? tr('Clock', 'Часы') : settings.privacy ? tr('Notes', 'Заметки') : `${title} · Lumbar`; }, [title, settings.privacy, tr, hide]);
   useEffect(() => { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); main.current?.focus({ preventScroll: true }); }, [route.path, route.id, needsSetup]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -107,6 +108,7 @@ export function App() {
     return () => { removeEventListener('keydown', k); removeEventListener('online', on); removeEventListener('offline', on); };
   }, []);
 
+  if (broken) return <Failed />;
   if (!ready) return <div className="main" aria-busy="true"><p className="muted" role="status">{tr('Opening your records…', 'Открываем ваши записи…')}</p></div>;
   const tools = <>
     <IconBtn label={tr('Search', 'Поиск')} onClick={() => setSearch(true)}><Search size={21} /></IconBtn>
@@ -126,7 +128,8 @@ export function App() {
           <div className="page">
             {settings.demo && !needsSetup && <div style={{ marginBottom: 20 }} className="no-print"><Notice kind="warn"><p><strong>{tr('Sample data.', 'Пример данных.')}</strong> {tr('Everything you see is invented. Nothing here belongs to a real person.', 'Всё, что вы видите, вымышлено и не относится к реальному человеку.')} <a href={href('settings/data')}>{tr('Clear it and start', 'Очистить и начать')}</a></p></Notice></div>}
             {offline && <p className="small muted no-print" role="status" style={{ marginBottom: 12 }}>{tr('You are offline. Everything except videos still works.', 'Нет сети. Работает всё, кроме видео.')}</p>}
-            {error && <div style={{ marginBottom: 20 }}><Notice kind="danger"><p>{tr('Your last change could not be saved on this device. Free some storage, then try again.', 'Последнее изменение не сохранилось на устройстве. Освободите место и попробуйте снова.')}</p><p className="small muted">{error}</p><Btn kind="quiet" onClick={() => { clearError(); void load(); }}>{tr('Reload my records', 'Перечитать записи')}</Btn></Notice></div>}
+            {error && <div style={{ marginBottom: 20 }}><Notice kind="danger"><p>{tr('Your last change could not be saved. If the device is full, free some storage, then try again.', 'Последнее изменение не сохранилось. Если на устройстве мало места, освободите его и попробуйте снова.')}</p><p className="small muted">{error}</p><Btn kind="quiet" onClick={() => { clearError(); void load(); }}>{tr('Reload my records', 'Перечитать записи')}</Btn></Notice></div>}
+            {damaged > 0 && <div style={{ marginBottom: 20 }} className="no-print"><Notice kind="warn"><p>{tr(`Damaged entries that cannot be shown: ${damaged}. They stay in this browser but are not part of backups.`, `Повреждённых записей, которые нельзя показать: ${damaged}. Они остаются в этом браузере, но не попадают в резервные копии.`)}</p></Notice></div>}
             <Boundary key={route.path} label={tr('This page ran into a problem. Your records are safe on this device.', 'На странице произошла ошибка. Ваши записи на устройстве не пострадали.')} retry={tr('Reload', 'Перезагрузить')}>
               <Suspense fallback={<p className="muted" role="status">{tr('Loading…', 'Загрузка…')}</p>}>
                 {Page ? <Page id={route.id} /> : <div className="stack"><h1>{title}</h1><p>{tr('This link does not lead anywhere in version 2.', 'В версии 2 такой страницы нет.')}</p><LinkBtn to="today" kind="primary">{tr('Go to Today', 'На главную')}</LinkBtn></div>}

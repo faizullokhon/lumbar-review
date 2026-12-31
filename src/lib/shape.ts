@@ -43,7 +43,7 @@ const settings: Record<keyof Settings, Check> = {
   sleepStart: nul(hm), sleepEnd: nul(hm), breakEvery: one(20, 30, 45, 60), walkEvery: between(0, 50), mealAfterMin: num, routine: list(obj({ id, title: str, kind, offsetMin: num, durationMin: num, enabled: bool })),
   notifications: bool, sound: bool, walkGoalMin: between(0, 600), goals: list(str), activityLevel: one('', 'low', 'some', 'regular'), experience: one('', 'new', 'some', 'regular'), equipment: list(str), minutesPerDay: num, restrictions: str,
   approved: list(str), favourites: list(str), plan: list(str), savedVideos: list(str), privacy: bool, demo: bool, emergency: str, setup: (v) => !!v && typeof v === 'object' && Object.values(v).every((x) => typeof x === 'boolean'),
-  flagged: nul(obj({ ids: list(str), at: num })), flagsClearedAt: num,
+  flagged: list(str),
 };
 /** Saved values win when they are usable. Anything missing or of the wrong kind falls back to the default. */
 export function cleanSettings(saved: unknown): Settings {

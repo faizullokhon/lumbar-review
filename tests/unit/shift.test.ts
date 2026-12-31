@@ -69,5 +69,6 @@ describe('shift arithmetic at the edges', () => {
     const t = T('2026-01-05', '18:00'), x = act(begin('2026-01-05'), { breaks: [{ at: t, kind: 'move', status: 'skipped', minutes: 0 }] });
     expect(lastReset(x)).toBe(x.startedAt); expect(dueItem(s, x, t + 5 * MIN)).toBeNull();
   });
+  it('files the check-in after a late finish under the shift that just ended', () => { const z = { ...s, sleepStart: '04:00', sleepEnd: '11:00' }, x = act(begin('2026-01-05'), { endedAt: T('2026-01-06', '07:40') }); expect(currentDay(T('2026-01-06', '07:41'), z, [x])).toBe('2026-01-05'); expect(currentDay(T('2026-01-06', '09:00'), z, [x])).toBe('2026-01-06'); });
   it('keeps overtime entries on the day of the open shift', () => { const z = { ...s, sleepStart: '04:00', sleepEnd: '12:00' }, x = begin('2026-01-05'), late = T('2026-01-06', '08:01') - 2 * MIN; expect(currentDay(late, z, [x])).toBe('2026-01-05'); const over = T('2026-01-06', '07:55'); expect(currentDay(over, { ...z, sleepStart: '03:00', sleepEnd: '11:00' }, [x])).toBe('2026-01-05'); expect(currentDay(T('2026-01-06', '12:00'), z, [x])).toBe('2026-01-06'); });
 });

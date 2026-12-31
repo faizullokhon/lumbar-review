@@ -29,7 +29,7 @@ There are no environment variables and no secrets.
 | `src/content` | All medical and learning text, bilingual, each claim tied to `references.json` |
 | `src/components`, `src/pages` | Interface |
 | `tests` | Unit tests, browser tests, regression tests for version 1 bugs |
-| `docs` | [Architecture and privacy](docs/ARCHITECTURE.md), [changes and rollback](docs/CHANGES.md), [recommendations](docs/RECOMMENDATIONS.md), [research](docs/research) |
+| `docs` | [Architecture and privacy](docs/ARCHITECTURE.md), [changes and rollback](docs/CHANGES.md), [test report](docs/TEST-REPORT.md), [recommendations](docs/RECOMMENDATIONS.md), [research](docs/research) |
 
 ## Rules for contributors
 

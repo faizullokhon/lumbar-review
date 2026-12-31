@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { BodyMap, spots } from '../components/BodyMap';
 import { Tabs } from '../components/Tabs';
 import { Area, Btn, Chips, Dialog, Empty, Fold, Head, IconBtn, LinkBtn, Notice, Scale, Section, Switch, Text } from '../components/ui';
@@ -11,7 +11,8 @@ import { go, href, useRoute } from '../lib/router';
 import { entryDay } from '../lib/day';
 import { phase, trackingDay } from '../lib/shift';
 import { functionScore, suggestions } from '../lib/rmdq';
-import { put, remove, saveSettings, toast, useStore } from '../lib/store';
+import { reportSign, withdrawSign } from '../lib/safety';
+import { put, remove, toast, useStore } from '../lib/store';
 import { addDays, clock, diffDays, formatDate, toKey, weekday } from '../lib/time';
 import { dayShort } from '../lib/labels';
 
@@ -21,12 +22,14 @@ function Form({ existing, onDone }: { existing?: CheckIn; onDone?: () => void })
   const [c, set] = useState<CheckIn>(() => existing ?? { id: uid(), at: Date.now(), day: entryDay(), moment: guess(), back: -1, leg: -1, side: null, stiffness: null, numb: false, tingling: false, weak: false, spots: [], legReach: '', better: [], worse: [], sitTolerance: null, walkTolerance: null, limits: '', note: '', flags: [] });
   const up = (p: Partial<CheckIn>) => set((x) => ({ ...x, ...p })); const [warn, setWarn] = useState<string | null>(null);
   const ready = c.back >= 0 && c.leg >= 0; const num = (v: string) => (v === '' ? null : Math.max(0, Math.min(600, Math.round(Number(v) || 0))));
-  const setFlags = (f: string[]) => { up({ flags: f }); const added = f.find((x) => !c.flags.includes(x)); const tier = flags.find((x) => x.id === added)?.tier; if (tier === 'emergency' || tier === 'urgent') setWarn(added!); };
+  /** Signs this form put on the list, or that the edited entry held. Only these may be taken off again from here. */
+  const mine = useRef(new Set(existing?.flags ?? [])); const report = (id: string) => { if (reportSign(id)) mine.current.add(id); }; const withdraw = (id: string) => { if (mine.current.delete(id)) void withdrawSign(id); };
+  const setFlags = (f: string[]) => { up({ flags: f }); c.flags.filter((x) => !f.includes(x)).forEach(withdraw); const added = f.find((x) => !c.flags.includes(x)); if (added && flags.find((x) => x.id === added)?.tier !== 'routine') { report(added); setWarn(added); } };
   /** An answer that is itself a warning sign is recorded as one, so it cannot slip past in the details. */
-  const raise = (id: string, p: Partial<CheckIn>) => { up({ ...p, flags: [...new Set([...c.flags, id])] }); setWarn(id); };
-  const drop = (id: string, p: Partial<CheckIn>) => up({ ...p, flags: c.flags.filter((x) => x !== id) });
+  const raise = (id: string, p: Partial<CheckIn>) => { up({ ...p, flags: [...new Set([...c.flags, id])] }); report(id); setWarn(id); };
+  const drop = (id: string, p: Partial<CheckIn>) => { up({ ...p, flags: c.flags.filter((x) => x !== id) }); withdraw(id); };
   const undoOf: Record<string, Partial<CheckIn>> = { 'both-legs': c.side === 'both' ? { side: null } : {}, 'numb-new': { numb: false }, weakness: { weak: false } };
-  const see = () => { if (ready) return save(); void saveSettings({ flagged: { ids: c.flags, at: Date.now() } }); go('warning'); };
+  const see = () => { if (ready) save(); else go('warning'); };
   const save = () => {
     const clean: CheckIn = { ...c, side: c.leg > 0 ? c.side : null, legReach: c.leg > 0 ? c.legReach : '' };
     void put('checkins', clean); toast(existing ? tr('Entry updated.', 'Запись обновлена.') : tr('Saved. Thank you for checking in.', 'Сохранено. Спасибо за отметку.'), existing ? undefined : () => { void remove('checkins', clean.id); });
