@@ -41,6 +41,7 @@ export interface Settings {
   demo: boolean;                   // sample data is loaded
   emergency: string;               // local emergency number chosen by the person
   setup: Record<string, boolean>;  // workstation checklist
+  toured: boolean;                 // the first-run tour was shown, so it never opens by itself again
   flagged: string[];               // warning signs reported and not yet assessed by a professional
 }
 
@@ -128,6 +129,6 @@ export const defaultSettings: Settings = {
     { id: 'checkin', title: '', kind: 'checkin', offsetMin: -15, durationMin: 1, enabled: true },
   ],
   notifications: false, sound: true, walkGoalMin: 20, goals: [], activityLevel: '', experience: '', equipment: [],
-  minutesPerDay: 15, restrictions: '', approved: [], favourites: [], plan: [], savedVideos: [], privacy: false, demo: false, emergency: '', setup: {}, flagged: [],
+  minutesPerDay: 15, restrictions: '', approved: [], favourites: [], plan: [], savedVideos: [], privacy: false, demo: false, emergency: '', setup: {}, flagged: [], toured: false,
 };
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);

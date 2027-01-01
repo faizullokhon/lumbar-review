@@ -2,6 +2,8 @@
 
 **First time.** Open the site and choose Set it up. If you have a private record file, import it in step 1. Check the time zone in step 2: it should be the city your shift follows, even if the computer is set to another country. Then add the app to your Home Screen (iPhone: share menu in Safari) or install it from the address bar (Chrome, Edge).
 
+**The quick tour.** After set-up, six short cards point at the main parts of the app. It appears once in each browser, and Skip closes it. To see it again: Settings, More settings, Show the quick tour again.
+
 **A working night**
 
 1. Press **Start shift**. The spine at the top fills hour by hour. The discs between are your breaks.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultSettings, type Settings, type Shift } from '../../src/lib/model';
-import { buildPlan, currentDay, dayPeriod, dueItem, lastReset, livePlan, nextItem, openShift, phase, plannedShift, posture, relevantShift, shiftDay, startShift, trackingDay, workedMs } from '../../src/lib/shift';
+import { buildPlan, currentDay, dayPeriod, dueItem, isTodays, lastReset, livePlan, nextItem, openShift, phase, plannedShift, posture, relevantShift, shiftDay, startShift, trackingDay, workedMs } from '../../src/lib/shift';
 import { days } from '../../src/lib/analytics';
 import { at, clock, dateKey, HOUR, MIN, weekday } from '../../src/lib/time';
 const tz = 'Asia/Dushanbe'; const s: Settings = { ...defaultSettings, tz }; const T = (d: string, h: string) => at(d, h, tz);
@@ -17,6 +17,11 @@ describe('a shift that crosses midnight', () => {
   it('follows the chosen zone even when the device is elsewhere', () => { expect(new Date(plannedShift(s, '2026-01-05')!.start).toISOString()).toBe('2026-01-05T12:00:00.000Z'); expect(new Date(plannedShift({ ...s, tz: 'America/Chicago' }, '2026-01-05')!.start).toISOString()).toBe('2026-01-05T23:00:00.000Z'); });
   it('survives a clock change in zones that have one', () => { const c = { ...s, tz: 'America/Chicago' }; const p = plannedShift(c, '2026-03-07')!; expect(clock(p.end, c.tz)).toBe('03:00'); expect((p.end - p.start) / HOUR).toBe(9); });
   it('uses sleep hours for the day change when they are set', () => { const z = { ...s, sleepStart: '04:00', sleepEnd: '12:00' }; expect(trackingDay(T('2026-01-06', '07:59'), z)).toBe('2026-01-05'); expect(trackingDay(T('2026-01-06', '08:01'), z)).toBe('2026-01-06'); expect(phase(T('2026-01-06', '05:00'), z, [])).toBe('sleep'); });
+});
+describe('whether the next shift is today', () => {
+  const on = (now: number) => { const p = relevantShift(now, s)!; return [p.id, isTodays(p, now, s)]; };
+  it('calls tonight\'s shift today\'s from the morning on', () => { expect(on(T('2026-01-09', '06:28'))).toEqual(['2026-01-09', true]); expect(on(T('2026-01-09', '15:00'))).toEqual(['2026-01-09', true]); });
+  it('keeps the running night, and still sees Sunday as off', () => { expect(on(T('2026-01-10', '01:00'))).toEqual(['2026-01-09', true]); expect(on(T('2026-01-11', '06:00'))).toEqual(['2026-01-12', false]); expect(on(T('2026-01-11', '18:00'))).toEqual(['2026-01-12', false]); });
 });
 describe('advice for the part of the day', () => {
   const z = { ...s, sleepStart: '04:30', sleepEnd: '11:45' };

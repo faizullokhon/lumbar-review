@@ -48,6 +48,9 @@ export function relevantShift(now: number, s: Settings): Planned | null {
   return null;
 }
 
+/** In the morning the tracking day is still yesterday, but a shift on tonight's date is today's shift, not the one after a day off. */
+export const isTodays = (p: Planned, now: number, s: Settings) => p.id === trackingDay(now, s) || p.id === dateKey(now, s.tz);
+
 export function inSleep(now: number, s: Settings): boolean {
   if (!s.sleepStart || !s.sleepEnd) return false;
   const mins = Math.floor((now - at(dateKey(now, s.tz), '00:00', s.tz)) / MIN), a = parseHM(s.sleepStart), b = parseHM(s.sleepEnd);
