@@ -34,3 +34,8 @@ test('the tour speaks Russian', async ({ page }) => {
   await page.goto('/'); await page.getByRole('button', { name: 'Русский' }).click(); await page.getByRole('button', { name: 'Настроить' }).click(); for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Дальше' }).click(); await page.getByRole('button', { name: 'Открыть «Сегодня»' }).click();
   await expect(page.getByRole('dialog', { name: 'Смена начинается здесь' })).toBeVisible(); await expect(page.getByText('Короткий обзор, 1 из 6')).toBeVisible();
 });
+test('in the morning the shift card names tonight\'s shift, and its hour labels never touch', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'sets its own widths'); await page.clock.install({ time: new Date('2027-01-01T06:28:00-06:00') }); await page.setViewportSize({ width: 600, height: 900 }); await demo(page);
+  await expect(page.getByRole('heading', { name: 'Day off' })).toHaveCount(0); await expect(page.getByRole('heading', { name: /^Shift starts in/ })).toBeVisible();
+  for (const width of [360, 520, 600, 760, 1100, 1440]) { await page.setViewportSize({ width, height: 900 }); await page.waitForTimeout(150); const gaps = await page.locator('main svg.spine-row').first().evaluate((svg) => { const b = [...svg.querySelectorAll('text')].map((t) => t.getBoundingClientRect()), o = svg.getBoundingClientRect(); return { gap: Math.min(...b.slice(1).map((r, i) => r.left - b[i].right)), left: b[0].left - o.left }; }); expect(gaps.gap, `${width} px`).toBeGreaterThan(4); expect(gaps.left, `${width} px`).toBeGreaterThanOrEqual(0); }
+});

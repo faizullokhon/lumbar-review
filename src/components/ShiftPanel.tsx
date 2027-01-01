@@ -4,7 +4,7 @@ import { useI18n } from '../lib/i18n';
 import { kindHint, kindName } from '../lib/labels';
 import type { Shift } from '../lib/model';
 import { shiftActions as act } from '../lib/reminders';
-import { dueItem, isPaused, isQuiet, lastReset, looksForgotten, nextItem, openShift, posture, relevantShift, shiftDay, START_WINDOW, startShift, trackingDay, workedMs } from '../lib/shift';
+import { dueItem, isPaused, isQuiet, isTodays, lastReset, looksForgotten, nextItem, openShift, posture, relevantShift, shiftDay, START_WINDOW, startShift, trackingDay, workedMs } from '../lib/shift';
 import { put, remove, toast, useStore } from '../lib/store';
 import { at, clock, duration, formatDate, HOUR, MIN } from '../lib/time';
 import { go } from '../lib/router';
@@ -31,7 +31,7 @@ export function ShiftPanel({ now }: { now: number }) {
     const up = relevantShift(now, settings), taken = !!up && shifts.some((x) => x.id === up.id), soon = !!up && !taken && now > up.start - START_WINDOW;
     const last = shifts.filter((x) => x.endedAt && shiftDay(x) === today).sort((a, b) => a.startedAt - b.startedAt).at(-1);
     const doneToday = soon ? undefined : last, resumable = !!doneToday && now - doneToday.endedAt! < 4 * HOUR;
-    const next = up, isToday = up?.id === today || soon;
+    const next = up, isToday = !!up && (isTodays(up, now, settings) || soon);
     const begin = () => {
       if (resumable) { const old = doneToday!; void put('shifts', { ...old, endedAt: null, pauses: [...old.pauses, { from: old.endedAt!, to: Date.now() }] }); toast(tr('Shift reopened. The gap counts as a pause.', 'Смена продолжена. Перерыв записан как пауза.')); return; }
       const s = startShift(settings, Date.now(), shifts);

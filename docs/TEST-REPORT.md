@@ -7,7 +7,7 @@
 | Check | Result |
 |---|---|
 | Types and build | Pass |
-| Unit tests | 65 of 65 (69 of 69 since the quick tour was added) |
+| Unit tests | 65 of 65 (71 of 71 since the quick tour was added) |
 | Privacy check on the build and on the repository | Pass |
 | Dependency audit | No known vulnerabilities |
 | Browser tests on GitHub: Chromium, Firefox, WebKit, Android-size and iPhone-size profiles | See the pull request for the latest run |
@@ -17,6 +17,8 @@ The browser tests cover 39 pages for script errors, sideways scroll and automate
 ## Quick tour, added 1 January 2027
 
 On a desktop and a phone profile: all six steps point at something visible and the card never covers it, the card stays on screen, the main button has the keyboard focus, a reload in the middle does not bring the tour back, Esc and Skip close it, Settings replays it, clearing the samples does not repeat it, and automated accessibility rules pass on every step in light and dark. Looked at by eye with sample data in English and Russian at five screen sizes. On a phone held sideways the card covers part of the first two highlighted areas, because there is no room beside them.
+
+Fixed at the same time: in the morning the shift card said "Day off" although a shift was planned for that evening, and the first two hour labels touched at some widths.
 
 ## Speed and accessibility (Lighthouse, local server with production headers)
 

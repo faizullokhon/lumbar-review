@@ -43,7 +43,7 @@ export function ShiftSpine({ plan, shift, now, tz }: { plan: Planned; shift: Shi
         {h < n - 1 && <g transform={`translate(${dx} ${dy}) rotate(${slope(dx)})`}>
           <rect x={-step * 0.085} y={-bodyH * 0.46} width={step * 0.17} height={bodyH * 0.92} rx={step * 0.085} fill={k ? 'var(--disc)' : 'var(--disc-soft)'} stroke="var(--disc-strong)" strokeWidth={1} />
         </g>}
-        {h % every === 0 && <text x={x - step / 2 + 2} y={H - 6} textAnchor={h === 0 ? 'start' : 'middle'}>{clock(t0, tz)}</text>}
+        {h % every === 0 && <text x={Math.max(18, x - step / 2 + 2)} y={H - 6} textAnchor="middle">{clock(t0, tz)}</text>}
       </g>;
     })}
     {!shift?.endedAt && now > plan.start && now < end && (() => { const x = pad + ((now - plan.start) / HOUR) * step; return <line x1={x} x2={x} y1={2} y2={H - 24} stroke="var(--accent)" strokeWidth={2.5} strokeLinecap="round" />; })()}
