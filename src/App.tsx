@@ -3,10 +3,12 @@ import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentT
 import type { T } from './content/types';
 import { Failed } from './components/Crash';
 import { Logo } from './components/Logo';
+import { Tour } from './components/Tour';
 import { Btn, Dialog, IconBtn, LinkBtn, Notice } from './components/ui';
 import { useI18n } from './lib/i18n';
 import { useNow, useReminders } from './lib/reminders';
 import { href, useRoute } from './lib/router';
+import { activeWarning } from './lib/safety';
 import { clearError, dismissToast, load, saveSettings, useStore } from './lib/store';
 import { clock } from './lib/time';
 import { Today } from './pages/Today';
@@ -49,13 +51,13 @@ const SearchDialog = lazy(async () => ({ default: (await import('./pages/Search'
 
 function NavList({ items, current, onGo }: { items: Nav[]; current: string; onGo?: () => void }) {
   const { t } = useI18n();
-  return <>{items.map((i) => <a key={i.path} className={`nav-item ${i.path === 'warning' ? 'alert' : ''}`} href={href(i.path)} onClick={onGo} aria-current={current === i.path ? 'page' : undefined}><i.icon size={20} aria-hidden />{t(i.name)}</a>)}</>;
+  return <>{items.map((i) => <a key={i.path} data-tour={`nav-${i.path}`} className={`nav-item ${i.path === 'warning' ? 'alert' : ''}`} href={href(i.path)} onClick={onGo} aria-current={current === i.path ? 'page' : undefined}><i.icon size={20} aria-hidden />{t(i.name)}</a>)}</>;
 }
 function Groups({ current, onGo }: { current: string; onGo?: () => void }) {
   const { tr } = useI18n();
   return <><div>
     <NavList items={daily} current={current} onGo={onGo} /></div>
-    <div><h2>{tr('My record', 'Мои данные')}</h2><NavList items={mine} current={current} onGo={onGo} /></div>
+    <div data-tour="mine"><h2>{tr('My record', 'Мои данные')}</h2><NavList items={mine} current={current} onGo={onGo} /></div>
     <div><h2>{tr('Learn', 'Справочник')}</h2><NavList items={learn} current={current} onGo={onGo} /></div>
     <div><NavList items={always} current={current} onGo={onGo} /></div></>;
 }
@@ -90,12 +92,17 @@ export function App() {
   const route = useRoute(); const { t, tr } = useI18n(); useAppearance(); useReminders();
   const { ready, error, settings, toast, broken, hidden: damaged } = useStore((s) => s);
   const [menu, setMenu] = useState(false); const [search, setSearch] = useState(false); const [hide, setHide] = useState(false); const [offline, setOffline] = useState(!navigator.onLine);
-  const main = useRef<HTMLElement>(null); const first = useRef(true);
+  const [tour, setTour] = useState(false); const main = useRef<HTMLElement>(null); const first = useRef(true);
   const page = all.find((x) => x.path === route.path);
   const needsSetup = ready && !settings.onboarded && !['welcome', 'warning'].includes(route.path);
   const current = needsSetup ? all.find((x) => x.path === 'welcome')! : page;
   const title = current ? t(current.name) : tr('Page not found', 'Страница не найдена');
 
+  // Opens once, on the first visit to Today after the set-up. It is marked as shown at that moment, so a reload does not bring it back.
+  // A reported warning sign always comes first.
+  const tourDue = ready && !broken && settings.onboarded && !settings.toured && route.path === 'today' && !activeWarning(settings.flagged);
+  useEffect(() => { if (tourDue) { setTour(true); void saveSettings({ toured: true }); } }, [tourDue]);
+  useEffect(() => { if (route.path !== 'today') setTour(false); }, [route.path]);
   useEffect(() => { document.title = hide ? tr('Clock', 'Часы') : settings.privacy ? tr('Notes', 'Заметки') : `${title} · Lumbar`; }, [title, settings.privacy, tr, hide]);
   useEffect(() => { if (first.current) { first.current = false; return; } window.scrollTo(0, 0); main.current?.focus({ preventScroll: true }); }, [route.path, route.id, needsSetup]);
   useEffect(() => {
@@ -112,8 +119,8 @@ export function App() {
   if (!ready) return <div className="main" aria-busy="true"><p className="muted" role="status">{tr('Opening your records…', 'Открываем ваши записи…')}</p></div>;
   const tools = <>
     <IconBtn label={tr('Search', 'Поиск')} onClick={() => setSearch(true)}><Search size={21} /></IconBtn>
-    <IconBtn label={tr('Office privacy: blur my values', 'Приватный режим: размыть мои данные')} pressed={settings.privacy} onClick={() => saveSettings({ privacy: !settings.privacy })}>{settings.privacy ? <EyeOff size={21} /> : <Eye size={21} />}</IconBtn>
-    <IconBtn label={tr('Hide the screen now (Alt+H)', 'Скрыть экран (Alt+H)')} onClick={() => setHide(true)}><MonitorOff size={21} /></IconBtn>
+    <IconBtn data-tour="office" label={tr('Office privacy: blur my values', 'Приватный режим: размыть мои данные')} pressed={settings.privacy} onClick={() => saveSettings({ privacy: !settings.privacy })}>{settings.privacy ? <EyeOff size={21} /> : <Eye size={21} />}</IconBtn>
+    <IconBtn data-tour="office" label={tr('Hide the screen now (Alt+H)', 'Скрыть экран (Alt+H)')} onClick={() => setHide(true)}><MonitorOff size={21} /></IconBtn>
   </>;
   const Page = current?.page;
   return <>
@@ -122,7 +129,7 @@ export function App() {
       <aside className="side"><a className="brand" href={href('today')}><Logo />Lumbar</a>{!needsSetup && <nav aria-label={tr('Main', 'Основное меню')}><Groups current={route.path} /></nav>}</aside>
       <div>
         <header className="top"><a className="brand grow" style={{ padding: 0 }} href={href('today')}><Logo size={26} />Lumbar</a>{tools}
-          <a className="icon" style={{ color: 'var(--danger)' }} href={href('warning')} aria-label={tr('Warning signs', 'Тревожные признаки')}><OctagonAlert size={22} /></a></header>
+          <a className="icon" data-tour="top-warning" style={{ color: 'var(--danger)' }} href={href('warning')} aria-label={tr('Warning signs', 'Тревожные признаки')}><OctagonAlert size={22} /></a></header>
         <main className="main" id="main" tabIndex={-1} ref={main}>
           <div className="desk-tools">{tools}</div>
           <div className="page">
@@ -141,10 +148,11 @@ export function App() {
     </div>
     {!needsSetup && <nav className="tabbar" aria-label={tr('Quick menu', 'Быстрое меню')}>
       {([['today', tr('Today', 'Сегодня'), House], ['shift', tr('Shift', 'Смена'), CalendarClock], ['check', tr('Check in', 'Отметка'), HeartPulse], ['exercises', tr('Exercises', 'Упражн.'), Dumbbell]] as const).map(([p, l, I]) => <a key={p} href={href(p)} aria-current={route.path === p ? 'page' : undefined}><I size={22} aria-hidden /><span>{l}</span></a>)}
-      <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog"><Menu size={22} aria-hidden /><span>{tr('More', 'Ещё')}</span></button></nav>}
+      <button type="button" data-tour="more" onClick={() => setMenu(true)} aria-haspopup="dialog"><Menu size={22} aria-hidden /><span>{tr('More', 'Ещё')}</span></button></nav>}
     {menu && <Dialog title={tr('All pages', 'Все разделы')} onClose={() => setMenu(false)}><nav className="stack" aria-label={tr('All pages', 'Все разделы')}><Groups current={route.path} onGo={() => setMenu(false)} /></nav></Dialog>}
     {search && <Suspense fallback={null}><SearchDialog onClose={() => setSearch(false)} /></Suspense>}
     {toast && <div className="toast" role="status"><span>{toast.text}</span>{toast.undo && <button type="button" onClick={() => { toast.undo?.(); dismissToast(); }}>{tr('Undo', 'Отменить')}</button>}</div>}
+    {tour && !needsSetup && <Tour onDone={() => setTour(false)} />}
     {hide && <HideScreen onBack={() => setHide(false)} />}
   </>;
 }

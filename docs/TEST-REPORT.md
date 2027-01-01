@@ -7,12 +7,16 @@
 | Check | Result |
 |---|---|
 | Types and build | Pass |
-| Unit tests | 65 of 65 |
+| Unit tests | 65 of 65 (69 of 69 since the quick tour was added) |
 | Privacy check on the build and on the repository | Pass |
 | Dependency audit | No known vulnerabilities |
 | Browser tests on GitHub: Chromium, Firefox, WebKit, Android-size and iPhone-size profiles | See the pull request for the latest run |
 
 The browser tests cover 39 pages for script errors, sideways scroll and automated accessibility rules in light and dark, plus these journeys: a shift across midnight, early finish, day off, snooze and meeting mode, encrypted and plain backups, damaged files, warning signs, the exercise lock, a full session, dark mode, hiding the screen, and no contact with other sites until play is pressed.
+
+## Quick tour, added 1 January 2027
+
+On a desktop and a phone profile: all six steps point at something visible and the card never covers it, the card stays on screen, the main button has the keyboard focus, a reload in the middle does not bring the tour back, Esc and Skip close it, Settings replays it, clearing the samples does not repeat it, and automated accessibility rules pass on every step in light and dark. Looked at by eye with sample data in English and Russian at five screen sizes. On a phone held sideways the card covers part of the first two highlighted areas, because there is no room beside them.
 
 ## Speed and accessibility (Lighthouse, local server with production headers)
 

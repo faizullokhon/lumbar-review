@@ -53,10 +53,10 @@ export function Today() {
   return <div>
     <header className="head"><p className="small">{formatDate(dateKey(now, settings.tz), lang, 'weekday')}, {clock(now, settings.tz)}</p><h1>{hello}{settings.name && <span className="private">, {settings.name}</span>}</h1></header>
     <WarningBanner />
-    <ShiftPanel now={now} />
+    <div data-tour="shift"><ShiftPanel now={now} /></div>
     <div className="split">
       <Section title={tr('Today', 'На сегодня')}>
-        <ul className="list">
+        <ul className="list" data-tour="today">
           {item(checks.length > 0, tr('Check in', 'Отметить самочувствие'), checks.length ? tr(`Last: back ${checks.at(-1)!.back}, leg ${checks.at(-1)!.leg}`, `Последняя: спина ${checks.at(-1)!.back}, нога ${checks.at(-1)!.leg}`) : tr('Back and leg, about 10 seconds', 'Спина и нога, около 10 секунд'), <LinkBtn to="check" kind={checks.length ? 'quiet' : ''}><HeartPulse size={18} />{checks.length ? tr('Again', 'Ещё раз') : tr('Check in', 'Отметить')}</LinkBtn>, true)}
           {item(d.walk >= settings.walkGoalMin, tr('Walk', 'Пройтись'), tr(`${d.walk} of ${settings.walkGoalMin} min`, `${d.walk} из ${settings.walkGoalMin} мин`), <Btn kind="quiet" onClick={() => setWalk(true)}><Footprints size={18} />{tr('Add', 'Добавить')}</Btn>)}
           {item(d.sessions > 0, tr('Exercises', 'Упражнения'), d.sessions ? tr(`${d.exercises} done`, `Выполнено: ${d.exercises}`) : plan ? plural(plan, lang, ['exercise in your session', 'exercises in your session'], ['упражнение в тренировке', 'упражнения в тренировке', 'упражнений в тренировке']) : tr('Choose two or three to begin', 'Выберите два-три для начала'), <LinkBtn to={plan ? 'session' : 'exercises'} kind="quiet">{plan ? tr('Start', 'Начать') : tr('Choose', 'Выбрать')}<ChevronRight size={18} /></LinkBtn>)}
